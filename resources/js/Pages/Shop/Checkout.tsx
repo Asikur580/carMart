@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Head, Link, router, usePage } from "@inertiajs/react";
+import { Link, router, usePage } from "@inertiajs/react";
+import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -126,6 +127,7 @@ export default function Checkout({
     if (items.length === 0) {
         return (
             <ShopLayout>
+                <SeoHead title="Checkout | CarMart" robots="noindex, nofollow" />
                 <div className="min-h-[60vh] flex flex-col items-center justify-center p-4">
                     <ShoppingBag className="h-16 w-16 text-gray-200 mb-4" />
                     <h2 className="text-2xl font-black italic uppercase">
@@ -141,7 +143,7 @@ export default function Checkout({
 
     return (
         <ShopLayout>
-            <Head title="Checkout | CarMart" />
+            <SeoHead title="Checkout | CarMart" robots="noindex, nofollow" />
 
             <div className="bg-muted/50 py-12">
                 <div className="max-w-7xl mx-auto px-4">

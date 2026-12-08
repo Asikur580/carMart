@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\HasSeoMetadata;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
 
 class Product extends Model
 {
-    use HasFactory;
+    use HasFactory, HasSeoMetadata;
 
     protected $fillable = [
         'category_id',
@@ -25,6 +25,14 @@ class Product extends Model
         'is_active',
         'stock',
         'low_stock_alert',
+        'meta_title',
+        'meta_description',
+        'canonical_url',
+        'meta_robots',
+        'og_title',
+        'og_description',
+        'og_image',
+        'schema_data',
     ];
 
     protected $casts = [
@@ -34,15 +42,9 @@ class Product extends Model
         'stock' => 'integer',
     ];
 
-    protected static function boot()
+    protected static function seoPathPrefix(): string
     {
-        parent::boot();
-
-        static::saving(function (Product $product) {
-            if (empty($product->slug)) {
-                $product->slug = Str::slug($product->name);
-            }
-        });
+        return '/product/';
     }
 
     public function category()

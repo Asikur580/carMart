@@ -1,5 +1,6 @@
 import React from "react";
-import { Head, Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
+import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { ChevronRight } from "lucide-react";
 
@@ -17,7 +18,7 @@ interface BrandsPageProps {
 const BrandsPage = ({ brands }: BrandsPageProps) => {
     return (
         <ShopLayout>
-            <Head title="Official Partners | OrenMart" />
+            <SeoHead title="Official Partners | CarMart" />
 
             <div className="bg-[#F8F9FA] py-8 border-b">
                 <div className="max-w-[100rem] mx-auto px-4">

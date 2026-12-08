@@ -2,10 +2,12 @@
 
 namespace App\Http\Requests\Brand;
 
+use App\Http\Requests\Concerns\HasSeoValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateBrandRequest extends FormRequest
 {
+    use HasSeoValidationRules;
     public function authorize(): bool
     {
         return true;
@@ -22,6 +24,7 @@ class UpdateBrandRequest extends FormRequest
             'description' => ['nullable', 'string'],
             'is_active' => ['sometimes', 'boolean'],
             'order' => ['sometimes', 'integer', 'min:0'],
+            ...$this->seoRules(),
         ];
     }
 

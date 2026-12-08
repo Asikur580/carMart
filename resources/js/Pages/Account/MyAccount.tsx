@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, Head, router, useForm } from "@inertiajs/react";
+import { Link, router, useForm } from "@inertiajs/react";
+import { SeoHead } from "@/components/seo/SeoHead";
 import {
     User,
     Lock,
@@ -249,7 +250,7 @@ export default function MyAccount(props: Props) {
 
     return (
         <ShopLayout>
-            <Head title="My Account | CarMart" />
+            <SeoHead title="My Account | CarMart" robots="noindex, nofollow" />
             <div className="min-h-screen bg-muted py-6 px-3 sm:px-4 md:px-8">
                 {/* Breadcrumb */}
                 <div className="max-w-7xl mx-auto mb-4 flex items-center gap-2 text-sm text-muted-foreground">

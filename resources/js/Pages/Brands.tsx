@@ -54,6 +54,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { BrandCard } from "@/components/brands/BrandCard";
 import { useAuth } from "@/hooks/useAuth";
+import { SeoFieldsSection } from "@/components/seo/SeoFieldsSection";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -80,6 +81,12 @@ interface Brand {
     description: string | null;
     is_active: boolean;
     order: number;
+    meta_title?: string | null;
+    meta_description?: string | null;
+    canonical_url?: string | null;
+    meta_robots?: string | null;
+    og_title?: string | null;
+    og_description?: string | null;
 }
 
 interface BrandsProps {
@@ -121,6 +128,12 @@ const Brands = ({ initialBrands, filters }: BrandsProps) => {
         description: "",
         is_active: true as boolean,
         order: 0 as number,
+        meta_title: "",
+        meta_description: "",
+        canonical_url: "",
+        meta_robots: "index, follow",
+        og_title: "",
+        og_description: "",
     });
 
     /** When true, the user has manually edited the slug – stop auto-generating. */
@@ -219,6 +232,12 @@ const Brands = ({ initialBrands, filters }: BrandsProps) => {
                 description: brand.description ?? "",
                 is_active: brand.is_active,
                 order: brand.order,
+                meta_title: brand.meta_title ?? "",
+                meta_description: brand.meta_description ?? "",
+                canonical_url: brand.canonical_url ?? "",
+                meta_robots: brand.meta_robots ?? "index, follow",
+                og_title: brand.og_title ?? "",
+                og_description: brand.og_description ?? "",
             });
             setPreviewUrl(brand.logo);
             // Editing an existing brand – slug is already set, treat as manual
@@ -258,6 +277,12 @@ const Brands = ({ initialBrands, filters }: BrandsProps) => {
             description: data.description,
             is_active: data.is_active ? 1 : 0,
             order: data.order,
+            meta_title: data.meta_title,
+            meta_description: data.meta_description,
+            canonical_url: data.canonical_url,
+            meta_robots: data.meta_robots,
+            og_title: data.og_title,
+            og_description: data.og_description,
         };
 
         if (data.logo instanceof File) {
@@ -620,7 +645,7 @@ const Brands = ({ initialBrands, filters }: BrandsProps) => {
 
                 {/* Create / Edit Dialog */}
                 <Dialog open={isDialogOpen} onOpenChange={handleCloseDialog}>
-                    <DialogContent className="max-w-md">
+                    <DialogContent className="max-w-lg">
                         <DialogHeader>
                             <DialogTitle>
                                 {editingBrand ? "Edit Brand" : "Add New Brand"}
@@ -786,6 +811,27 @@ const Brands = ({ initialBrands, filters }: BrandsProps) => {
                                     )}
                                 </div>
                             </div>
+
+                            <SeoFieldsSection
+                                values={{
+                                    slug: data.slug,
+                                    meta_title: data.meta_title,
+                                    meta_description: data.meta_description,
+                                    canonical_url: data.canonical_url,
+                                    meta_robots: data.meta_robots,
+                                    og_title: data.og_title,
+                                    og_description: data.og_description,
+                                }}
+                                onChange={(field, val) => {
+                                    if (field !== "slug") {
+                                        setData(field, val);
+                                    }
+                                }}
+                                errors={errors}
+                                fallbackTitle={data.name}
+                                fallbackDescription={data.description}
+                                pathPrefix="/brand/"
+                            />
                         </div>
 
                         <DialogFooter>

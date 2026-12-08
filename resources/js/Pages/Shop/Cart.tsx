@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Head, Link, router } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
+import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { Button } from "@/components/ui/button";
 import { Trash2, Plus, Minus, ShoppingBag, ArrowLeft } from "lucide-react";
@@ -20,7 +21,7 @@ export default function Cart({ cart }: CartProps) {
     if (!user) {
         return (
             <ShopLayout>
-                <Head title="Shopping Cart | CarMart" />
+                <SeoHead title="Shopping Cart | CarMart" robots="noindex, nofollow" />
                 <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-center px-4">
                     <ShoppingBag className="h-16 w-16 text-gray-200" />
                     <h2 className="text-2xl font-black text-foreground uppercase">
@@ -75,7 +76,7 @@ export default function Cart({ cart }: CartProps) {
 
     return (
         <ShopLayout>
-            <Head title="Shopping Cart | CarMart" />
+            <SeoHead title="Shopping Cart | CarMart" robots="noindex, nofollow" />
 
             <div className="bg-[#DFE0E2] py-6 md:py-12 min-h-screen">
                 <div className="max-w-4xl mx-auto px-4">

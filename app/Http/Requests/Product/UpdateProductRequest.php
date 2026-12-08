@@ -2,10 +2,13 @@
 
 namespace App\Http\Requests\Product;
 
+use App\Http\Requests\Concerns\HasSeoValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateProductRequest extends FormRequest
 {
+    use HasSeoValidationRules;
     public function authorize(): bool
     {
         return true;
@@ -21,6 +24,7 @@ class UpdateProductRequest extends FormRequest
             'unit_id' => ['nullable', 'integer', 'exists:units,id'],
 
             'name' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:255', 'alpha_dash', Rule::unique('products', 'slug')->ignore($id)],
             'description' => ['nullable', 'string'],
             'product_type' => ['required', 'in:simple,variant'],
 
@@ -51,6 +55,7 @@ class UpdateProductRequest extends FormRequest
             // Images
             'variants.*.images' => ['nullable', 'array'],
             'variants.*.images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            ...$this->seoRules(),
         ];
     }
 }

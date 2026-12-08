@@ -1,5 +1,6 @@
 import React from "react";
-import { Head, Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
+import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { ShopHero } from "@/components/shop/ShopHero";
 import { CategoryGrid } from "@/components/shop/CategoryGrid";
@@ -30,7 +31,7 @@ const Index = ({
 }: IndexProps) => {
     return (
         <ShopLayout>
-            <Head title="CarMart | Premium Car Accessories & Ceramic Coating" />
+            <SeoHead title="CarMart | Premium Car Accessories & Ceramic Coating" />
 
             {/* Hero Section */}
             <ShopHero categories={categories} />

@@ -39,6 +39,15 @@
   - [5. Laravel SEO Architecture & Recommendations](#5-laravel-seo-architecture--recommendations)
   - [6. Official SEO Learning & Documentation](#6-official-seo-learning--documentation)
   - [7. Pre-Execution Scoping Questions](#7-pre-execution-scoping-questions)
+- [Part 3: carMart Project SEO Implementation Plan](#part-3-carmart-project-seo-implementation-plan)
+  - [Current Gap Summary (carMart Codebase)](#current-gap-summary-carmart-codebase)
+  - [Phase A: Immediate On-Page, Robots & Brand Fixes (Quick Wins)](#phase-a-immediate-on-page-robots--brand-fixes-quick-wins)
+  - [Phase B: Database SEO Fields & Admin CRUD](#phase-b-database-seo-fields--admin-crud)
+  - [Phase C: Backend SEO Services, Sitemaps, Redirects & Schema](#phase-c-backend-seo-services-sitemaps-redirects--schema)
+  - [Phase D: Inertia Head, Canonical, Noindex & SSR](#phase-d-inertia-head-canonical-noindex--ssr)
+  - [Phase E: Performance, Image SEO & Caching](#phase-e-performance-image-seo--caching)
+  - [Phase F: Content SEO (Blog), Trust Pages & GA4/GSC Tracking](#phase-f-content-seo-blog-trust-pages--ga4gsc-tracking)
+  - [Verification & Testing Checklist](#verification--testing-checklist)
 
 ---
 
@@ -1046,3 +1055,229 @@ SEO কাজ আরও নির্দিষ্ট করতে নিচের
 1. **Product Categories:** Laptop & Computer, Computer Components, Accessories, Mobile & Gadgets, Networking, Gaming Products, Software, Other
 2. **Content Language:** English Only / Bangla Only / English + Bangla
 3. **Estimated Product Count:** Under 100 / 100–500 / 500–2,000 / 2,000–10,000 / 10,000+
+
+---
+
+# Part 3: carMart Project SEO Implementation Plan
+
+এই সেকশনটি **Part 2**-এর Laravel Technical & eCommerce SEO প্ল্যানের ওপর ভিত্তি করে বর্তমান `carMart` (Laravel 12 + Inertia.js + React) কোডবেসের বাস্তব অবস্থা অনুযায়ী ধাপে ধাপে ইমপ্লিমেন্ট করার জন্য তৈরি।
+
+---
+
+## Current Gap Summary (carMart Codebase)
+
+কোডবেস অডিটে পাওয়া প্রধান গ্যাপগুলো:
+
+| Area | Current State in `carMart` | Required Target |
+|---|---|---|
+| Rendering | Inertia CSR only (`vite.config.js` এ SSR নেই, `app.blade.php` এ শুধু `@inertiaHead`) | SSR চালু করা অথবা server-rendered meta/JSON-LD নিশ্চিত করা |
+| URL & Redirects | Slug routes আছে (`routes/web.php`), `.htaccess` এ trailing-slash 301 আছে; কিন্তু slug history redirect, duplicate slug guard, `is_active` চেক (`ShopController::show`, `categoryProducts`) ও `410` নেই | Unique slug guard, `redirects` টেবিল (301), inactive/deleted handling, HTTPS/WWW enforcement |
+| Meta & Headings | `products`/`categories`/`brands` টেবিলে SEO columns নেই; `meta description`, `canonical`, `og:*` নেই; `BrandProductsPage.tsx` এ `<Head>` নেই; `BrandsPage.tsx` ও `NewArrivalsPage.tsx` এ `OrenMart` ও `ShopFooter.tsx` এ `CartMart` টাইপো; `Index.tsx` এ কোনো `<h1>` নেই; `CategoryPage.tsx`, `BrandProductsPage.tsx`, `SearchPage.tsx` এ ২টি করে `<h1>` | সম্পূর্ণ Dynamic SEO fields + Admin UI, প্রতি পেজে ঠিক ১টি `<h1>`, ইউনিক `<title>`, `<meta description>`, `<link rel="canonical">`, Open Graph |
+| Crawling & Indexing | কোনো `sitemap.xml` নেই; `public/robots.txt` খালি (`Disallow:` খালি); filter/search/cart/checkout পেজে `noindex` নেই | Dynamic XML Sitemap Index, সঠিক `robots.txt`, filter/sort/search এর জন্য `canonical` + `noindex` |
+| Structured Data | পুরো প্রজেক্টে কোনো `application/ld+json` Schema নেই | `Organization`, `WebSite`, `Product`+`Offer` (`BDT`), `BreadcrumbList`, `Article` JSON-LD |
+| Performance & Images | Frontend এ `loading="lazy"`, `fetchpriority`, WebP/AVIF conversion ও query caching নেই | WebP/AVIF pipeline, lazy loading, LCP priority, Laravel/Redis cache |
+| Trust, Blog & Analytics | Footer links (`About Us`, `Contact Us`, `Privacy Policy`, `Terms`) `href="#"` হয়ে আছে; Blog ও Review মডিউল নেই; GA4/GTM/GSC নেই | Static Trust/Policy পেজ, Blog মডিউল, GA4 Ecommerce Events + GSC/Bing verification |
+
+---
+
+## Phase A: Immediate On-Page, Robots & Brand Fixes (Quick Wins)
+
+> **Goal:** ডাটাবেস পরিবর্তন ছাড়াই বিদ্যমান বাগ, ব্র্যান্ডিং টাইপো, `H1` স্ট্রাকচার, স্টোরফ্রন্ট অ্যাক্টিভ ফিল্টার এবং `robots.txt` ঠিক করা।
+
+### 1. Brand Name & Title Fixes
+- `resources/js/Pages/BrandsPage.tsx`: `<Head title="Official Partners | OrenMart" />` → `CarMart` করা।
+- `resources/js/Pages/NewArrivalsPage.tsx`: `<Head title="New Arrivals | OrenMart" />` → `CarMart` করা।
+- `resources/js/components/layout/ShopFooter.tsx`: `CartMart` → `CarMart` করা এবং প্লেসহোল্ডার ফোন (`0**********, 01*********`) আসল কনট্যাক্ট তথ্যে আপডেট করা।
+- `resources/js/Pages/Shop/BrandProductsPage.tsx`: মিসিং `<Head title={...} />` যোগ করা।
+
+### 2. Heading Hierarchy (`H1` = 1 per page)
+- `resources/js/Pages/Index.tsx` ও `resources/js/components/shop/ShopHero.tsx`: হোমপেজে একটি প্রধান `<h1>` নিশ্চিত করা (অ্যাক্টিভ স্লাইড বা মূল হিরো হেডিংয়ে `<h1>` ও বাকি স্লাইডে `<h2>` ব্যবহার করা, যাতে একসাথে একাধিক `<h1>` না থাকে)।
+- `resources/js/Pages/CategoryPage.tsx` (lines ~265, ~280): desktop ও mobile দুই জায়গায় `<h1>` না রেখে একটি `<h1>` এবং অন্যটি `<p>`/`<div>` বা রেসপন্সিভ একটাই `<h1>` করা।
+- `resources/js/Pages/Shop/BrandProductsPage.tsx` (lines ~214, ~228): ডুপ্লিকেট `<h1>` সরিয়ে ১টি `<h1>` রাখা।
+- `resources/js/Pages/SearchPage.tsx` (lines ~302, ~318): ডুপ্লিকেট `<h1>` সরিয়ে ১টি `<h1>` রাখা।
+
+### 3. Storefront Query Safety (`ShopController.php`)
+- `app/Http/Controllers/Web/ShopController.php`:
+  - `categoryProducts()`: `->where('is_active', true)` যোগ করা।
+  - `search()`: `->where('is_active', true)` যোগ করা।
+  - `show(Product $product)`: `abort_unless($product->is_active, 404)` (অথবা Redirect/410 চেক) যোগ করা যাতে ইনঅ্যাক্টিভ প্রোডাক্ট ইনডেক্স না হয়।
+
+### 4. `robots.txt` Configuration
+- `public/robots.txt` আপডেট করা:
+  ```text
+  User-agent: *
+  Disallow: /admin/
+  Disallow: /dashboard/
+  Disallow: /pos/
+  Disallow: /cart/
+  Disallow: /checkout/
+  Disallow: /my-account/
+  Disallow: /wishlist/
+  Disallow: /login
+  Disallow: /register
+  Disallow: /search
+
+  Sitemap: https://your-domain.com/sitemap.xml
+  ```
+  *(নোট: Staging/Local এনভায়রনমেন্টে `Disallow: /` অথবা HTTP `X-Robots-Tag: noindex, nofollow` middleware ব্যবহার করা।)*
+
+### 5. Trust & Policy Pages (`ShopFooter.tsx` + `routes/web.php`)
+- `routes/web.php` ও `ShopController` (বা `PageController`) এ পাবলিক রাউট তৈরি করা:
+  - `/about-us`
+  - `/contact-us`
+  - `/privacy-policy`
+  - `/terms-and-conditions`
+  - `/shipping-and-return-policy`
+- `resources/js/Pages/Shop/StaticPage.tsx` (বা আলাদা পেজ) তৈরি করে `ShopFooter.tsx`-এর `href="#"` লিংকগুলো আসল রাউটে কানেক্ট করা।
+
+---
+
+## Phase B: Database SEO Fields & Admin CRUD
+
+> **Goal:** `Product`, `Category`, এবং `Brand`-এর জন্য অ্যাডমিন-এডিটেবল SEO মেটাডাটা যোগ করা।
+
+### 1. Database Migration
+নতুন মাইগ্রেশন তৈরি (`add_seo_fields_to_catalog_tables`):
+- `products`, `categories`, `brands` টেবিলে নিচের কলাম যোগ করা:
+  - `meta_title` (`string(255)->nullable()`)
+  - `meta_description` (`text()->nullable()`)
+  - `canonical_url` (`string(500)->nullable()`)
+  - `meta_robots` (`string(50)->default('index, follow')`)
+  - `og_title` (`string(255)->nullable()`)
+  - `og_description` (`text()->nullable()`)
+  - `og_image` (`string(500)->nullable()`)
+  - `schema_data` (`json()->nullable()`)
+
+### 2. Models & Unique Slug Handling
+- `app/Models/Product.php`, `app/Models/Category.php`, `app/Models/Brand.php`:
+  - `$fillable`-এ সব নতুন SEO ফিল্ড যোগ করা।
+  - `saving` হুকে ইউনিক স্লাগ জেনারেশন হেল্পার ব্যবহার করা (একই স্লাগ থাকলে `-1`, `-2` যোগ করে ডুপ্লিকেট এড়ানো)।
+  - `updating` হুকে `isDirty('slug')` হলে পুরোনো স্লাগ থেকে নতুন স্লাগে `redirects` টেবিলে `301` এন্ট্রি সেভ করা।
+
+### 3. Form Requests & Admin UI
+- Form Requests আপডেট:
+  - `app/Http/Requests/Product/StoreProductRequest.php` ও `UpdateProductRequest.php` (সাথে `slug` ভ্যালিডেশন যোগ করা)
+  - `app/Http/Requests/Category/StoreCategoryRequest.php` ও `UpdateCategoryRequest.php`
+  - `app/Http/Requests/Brand/StoreBrandRequest.php` ও `UpdateBrandRequest.php`
+- Admin Pages-এ কলাপসিবল **SEO Settings** সেকশন যোগ করা:
+  - `resources/js/Pages/CreateProduct.tsx` & `EditProduct.tsx`
+  - `resources/js/Pages/Categories.tsx`
+  - `resources/js/Pages/Brands.tsx`
+  - লাইভ Google SERP Preview (Title character counter ~60, Meta description counter ~155) যুক্ত করা।
+
+---
+
+## Phase C: Backend SEO Services, Sitemaps, Redirects & Schema
+
+> **Goal:** Part 2 Section 5 অনুযায়ী মডুলার Laravel SEO আর্কিটেকচার তৈরি করা।
+
+### 1. `app/Services/SEOService.php`
+প্রতিটি পাবলিক পেজের জন্য স্ট্যান্ডার্ডাইজড `$seo` অ্যারে রিটার্ন করবে:
+- `title` (ফ্যালব্যাক ফর্মুলা: যেমন `{Product Name} Price in Bangladesh | CarMart`)
+- `description` (ফ্যালব্যাক ফর্মুলা: product description থেকে clean plain-text `Str::limit(strip_tags(...), 155)`)
+- `canonical` (query params ছাড়া clean URL, অথবা valid pagination হলে `?page=N`)
+- `robots` (`index, follow` অথবা filter/search/auth/cart পেজে `noindex, follow` / `noindex, nofollow`)
+- `og` (`title`, `description`, `image`, `url`, `type`)
+
+### 2. `app/Services/SchemaService.php`
+JSON-LD পেলোড জেনারেটর:
+- `organizationSchema()` ও `websiteSchema()` (Homepage-এ `SearchAction` সহ)
+- `productSchema(Product $product)`:
+  - `name`, `image`, `description`, `sku`, `brand`
+  - `offers`: `priceCurrency = 'BDT'`, ডায়নামিক `price` (`$product->price`), `availability` (`stock > 0` বা অ্যাক্টিভ ভ্যারিয়েন্ট থাকলে `InStock`, নতুবা `OutOfStock`), `url`
+  - রিভিউ সিস্টেম না থাকা পর্যন্ত **কোনো fake `aggregateRating` দেওয়া হবে না**
+- `breadcrumbSchema(array $items)`: `BreadcrumbList` প্রতিটি category, brand ও product পেজের জন্য
+
+### 3. `app/Services/SitemapService.php` + `SitemapController.php`
+- রাউট (`routes/web.php`):
+  - `GET /sitemap.xml` (Sitemap Index)
+  - `GET /sitemap-products.xml` (শুধু `is_active = true` ও `index` রোবটযুক্ত প্রোডাক্ট)
+  - `GET /sitemap-categories.xml` (শুধু `is_active = true` ক্যাটাগরি)
+  - `GET /sitemap-brands.xml` (শুধু `is_active = true` ব্র্যান্ড)
+  - `GET /sitemap-pages.xml` (হোমপেজ + স্ট্যাটিক পলিসি পেজ)
+- Cache-সহ সার্ভ করা এবং Product/Category/Brand create/update/delete ইভেন্টে cache invalidate করা।
+
+### 4. Redirect Manager & `410` Middleware
+- মাইগ্রেশন: `redirects` টেবিল (`source_path`, `target_path`, `status_code` default `301`, `is_active`, `hits`).
+- `app/Http/Middleware/HandleSeoRedirects.php` (`bootstrap/app.php`-এ `web` middleware-এ যুক্ত):
+  - রিকোয়েস্ট URL `redirects` টেবিলে ম্যাচ করলে `301`/`302`/`410` রেসপন্স রিটার্ন করবে।
+- `public/.htaccess`: প্রোডাকশনের জন্য HTTPS ও `www` ↔ `non-www` (একটি canonical host) রিডাইরেক্ট রুল যোগ করা।
+
+---
+
+## Phase D: Inertia Head, Canonical, Noindex & SSR
+
+> **Goal:** সার্চ ইঞ্জিন ক্রলার যেন HTML-এ সম্পূর্ণ Meta, Canonical, Robots ও JSON-LD পায়।
+
+### 1. Reusable Frontend `<SeoHead />` Component
+নতুন কম্পোনেন্ট: `resources/js/components/seo/SeoHead.tsx`
+- `@inertiajs/react`-এর `<Head>` ব্যবহার করে রেন্ডার করবে:
+  - `<title>`
+  - `<meta name="description" ... />`
+  - `<meta name="robots" ... />`
+  - `<link rel="canonical" ... />`
+  - `<meta property="og:*" ... />` ও `<meta name="twitter:*" ... />`
+  - `<script type="application/ld+json">` (Schema array)
+- স্টোরফ্রন্টের সব পেজে (`Index.tsx`, `CategoryPage.tsx`, `BrandProductsPage.tsx`, `ProductDetails.tsx`, `NewArrivalsPage.tsx`, `FlashSalePage.tsx`, `BrandsPage.tsx`, `SearchPage.tsx`, `Cart.tsx`, `Checkout.tsx`, `StaticPage.tsx`) `<SeoHead seo={seo} schemas={schemas} />` ব্যবহার করা।
+
+### 2. Filter, Sort & Pagination Rules
+- `CategoryPage`, `BrandProductsPage`:
+  - যদি `min_price`, `max_price`, `brands`, `sort` query parameters থাকে → `robots = "noindex, follow"` এবং `canonical` মূল clean category/brand URL-এ পয়েন্ট করবে।
+  - শুধুমাত্র clean `?page=2` ইত্যাদি pagination-এ self-referencing canonical এবং crawlable `<a href>` pagination links থাকবে।
+- `SearchPage`, `Cart`, `Checkout`, `Wishlist`, `Login`, `MyAccount`: `robots = "noindex, nofollow"`।
+
+### 3. Inertia SSR Setup (Server-Rendered HTML)
+- `vite.config.js`-এ `ssr: 'resources/js/ssr.tsx'` যোগ করা।
+- `resources/js/ssr.tsx` তৈরি করা (`createInertiaApp` + `ReactDOMServer.renderToString`).
+- `resources/views/app.blade.php`-এ `@inertiaHead` সার্ভার-রেন্ডার করা মেটা ও JSON-LD আউটপুট করবে, এবং সার্ভার থেকে পূর্ণ HTML body ক্রলারের কাছে যাবে।
+
+---
+
+## Phase E: Performance, Image SEO & Caching
+
+> **Goal:** Core Web Vitals (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`) অর্জন করা।
+
+1. **Image Optimization Pipeline:**
+   - `intervention/image` (বা PHP GD/Imagick) ব্যবহার করে প্রোডাক্ট/ক্যাটাগরি/ব্র্যান্ড আপলোডে অটো WebP ভার্সন তৈরি ও কমপ্রেস করা।
+   - SEO-friendly filename (`Str::slug($product->name) . '-' . $index . '.webp'`) ব্যবহার করা।
+2. **Frontend Image Attributes:**
+   - `ProductCard.tsx`, `CategoryGrid.tsx`, `PopularBrands.tsx`, ও below-the-fold ইমেজে `loading="lazy"`, `decoding="async"`, এবং explicit `width`/`height` (CLS কমাতে) দেওয়া।
+   - `ShopHero.tsx`-এর প্রথম স্লাইড ও `ProductDetails.tsx`-এর main product image-এ `fetchPriority="high"` ও eager loading রাখা।
+   - `ProductDetails.tsx` ও `ProductCard.tsx`-এ অর্থবহ `alt` টেক্সট (`{product.name} - {brand?.name}`) নিশ্চিত করা।
+3. **Query & Response Caching:**
+   - `HandleInertiaRequests.php`-এ `categories` মেনু ট্রি `Cache::remember('nav_categories', ...)` দিয়ে ক্যাশ করা এবং Category/Product আপডেটে clear করা।
+   - `ShopController::index()`-এ `inRandomOrder()` এর বদলে deterministic featured/trending কুয়েরি বা short-TTL ক্যাশ ব্যবহার করা (random order query স্কেলে স্লো হয়)।
+
+---
+
+## Phase F: Content SEO (Blog), Trust Pages & GA4/GSC Tracking
+
+> **Goal:** অর্গানিক ট্রাফিক ও কনভার্সন ট্র্যাকিং সম্পূর্ণ করা।
+
+1. **Blog / Buying Guide Module:**
+   - `blogs` (বা `posts`) মাইগ্রেশন + `Blog` মডেল (`title`, `slug`, `excerpt`, `content`, `featured_image`, `is_published`, `published_at`, + SEO columns)।
+   - অ্যাডমিন CRUD + পাবলিক `/blog` এবং `/blog/{slug}` রাউট + `Article` JSON-LD Schema।
+   - ব্লগের ভেতর থেকে রিলেটেড ক্যাটাগরি ও প্রোডাক্টে Internal Linking।
+2. **Genuine Product Reviews (Optional Phase):**
+   - `product_reviews` টেবিল (শুধু ভেরিফায়েড অর্ডার/কাস্টমার রিভিউ), `ProductDetails.tsx`-এ রিভিউ সেকশন এবং রিভিউ থাকলে `SchemaService`-এ `AggregateRating` যোগ করা।
+3. **GA4, GTM & Search Console:**
+   - `config/services.php` ও `.env`-এ `GA4_MEASUREMENT_ID`, `GTM_ID`, `GSC_VERIFICATION` যোগ করা।
+   - `resources/views/app.blade.php`-এ প্রোডাকশন এনভায়রনমেন্টে GA4/GTM ও verification meta রেন্ডার করা।
+   - ফ্রন্টএন্ডে GA4 Ecommerce Events (`view_item_list`, `select_item`, `view_item`, `add_to_cart`, `begin_checkout`, `purchase`) পাঠানো।
+
+---
+
+## Verification & Testing Checklist
+
+প্রতিটি ফেজ শেষে নিচের ভেরিফিকেশনগুলো চালানো হবে:
+
+- [ ] **Automated Feature Tests (`php artisan test`):**
+  - `GET /sitemap.xml` ও sub-sitemaps `200 OK`, valid XML, এবং শুধু `is_active = true` আইটেম আছে।
+  - `GET /robots.txt` সঠিকভাবে disallow ও sitemap URL রিটার্ন করে।
+  - Slug পরিবর্তনের পর পুরোনো URL `301` রিডাইরেক্ট হয় এবং ডিলিটেড/ইনঅ্যাক্টিভ প্রোডাক্ট `404`/`410` দেয়।
+  - `ShopController` ফিল্টার ও `/search` পেজে `noindex` ও মূল `canonical` থাকে।
+- [ ] **Build & Type Check:** `npm run build` (এবং `npm run build -- --ssr` যদি SSR থাকে) কোনো TypeScript/Vite এরর ছাড়া পাস করে।
+- [ ] **HTML & Schema Inspection:**
+  - `curl` / View Page Source দিয়ে চেক করা যে initial HTML-এ `<title>`, `<meta name="description">`, `<link rel="canonical">`, `og:*`, এবং `application/ld+json` রয়েছে।
+  - [Google Rich Results Test](https://search.google.com/test/rich-results) দিয়ে `Product`, `Offer`, ও `BreadcrumbList` ভ্যালিডেট করা।
+- [ ] **Performance Check:** [PageSpeed Insights](https://pagespeed.web.dev/) / Lighthouse দিয়ে `LCP`, `INP`, `CLS`, ও `<h1>` / `alt` অডিট পাস করা।

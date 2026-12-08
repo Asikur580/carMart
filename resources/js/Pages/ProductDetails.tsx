@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Head, Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
+import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { Button } from "@/components/ui/button";
@@ -210,7 +211,7 @@ export default function ProductDetails({
 
     return (
         <ShopLayout>
-            <Head title={`${product.name} | CarMart`} />
+            <SeoHead title={`${product.name} | CarMart`} />
 
             <div className="bg-muted/50 py-8 md:py-12">
                 <div className="max-w-[100rem] mx-auto px-4">

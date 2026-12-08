@@ -18,6 +18,7 @@ use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\InventoryController;
 use App\Http\Controllers\Web\NotificationController;
 use App\Http\Controllers\Web\OrderController;
+use App\Http\Controllers\Web\PageController;
 use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Web\PosController;
 use App\Http\Controllers\Web\ProductController;
@@ -27,6 +28,7 @@ use App\Http\Controllers\Web\RoleController;
 use App\Http\Controllers\Web\ServiceInvoiceController;
 use App\Http\Controllers\Web\ServiceTypeController;
 use App\Http\Controllers\Web\ShopController;
+use App\Http\Controllers\Web\SitemapController;
 use App\Http\Controllers\Web\SupplierController;
 use App\Http\Controllers\Web\UnitController;
 use App\Http\Controllers\Web\UserController;
@@ -44,6 +46,21 @@ Route::get('/brand/{brand:slug}', [ShopController::class, 'brandProducts'])->nam
 Route::get('/category/{category:slug}', [ShopController::class, 'categoryProducts'])->name('shop.category');
 Route::get('/product/{product:slug}', [ShopController::class, 'show'])->name('shop.product.show');
 Route::get('/search', [ShopController::class, 'search'])->name('shop.search');
+
+// Informational & Policy Pages
+Route::get('/about-us', [PageController::class, 'show'])->name('page.about');
+Route::get('/contact-us', [PageController::class, 'show'])->name('page.contact');
+Route::get('/privacy-policy', [PageController::class, 'show'])->name('page.privacy');
+Route::get('/terms-and-conditions', [PageController::class, 'show'])->name('page.terms');
+Route::get('/shipping-and-return-policy', [PageController::class, 'show'])->name('page.shipping');
+
+// SEO Sitemaps & Robots
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('seo.robots');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap.index');
+Route::get('/sitemap-pages.xml', [SitemapController::class, 'pages'])->name('sitemap.pages');
+Route::get('/sitemap-categories.xml', [SitemapController::class, 'categories'])->name('sitemap.categories');
+Route::get('/sitemap-brands.xml', [SitemapController::class, 'brands'])->name('sitemap.brands');
+Route::get('/sitemap-products.xml', [SitemapController::class, 'products'])->name('sitemap.products');
 
 
 Route::middleware('guest')->group(function () {

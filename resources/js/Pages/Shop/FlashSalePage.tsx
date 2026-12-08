@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { Head, Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
+import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { ChevronRight, Zap, Clock } from "lucide-react";
@@ -41,7 +42,7 @@ const FlashSalePage = ({ products }: FlashSalePageProps) => {
 
     return (
         <ShopLayout>
-            <Head title="Flash Sale | CarMart" />
+            <SeoHead title="Flash Sale | CarMart" />
 
             <div className="bg-[#121212] py-6 lg:py-10 border-b border-white/5 relative overflow-hidden">
                 {/* Decorative blobs */}

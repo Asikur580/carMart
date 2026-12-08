@@ -46,6 +46,13 @@ class BrandController extends Controller implements HasMiddleware
                 'description' => $item->description,
                 'is_active' => $item->is_active,
                 'order' => $item->order,
+                'meta_title' => $item->meta_title,
+                'meta_description' => $item->meta_description,
+                'canonical_url' => $item->canonical_url,
+                'meta_robots' => $item->meta_robots ?? 'index, follow',
+                'og_title' => $item->og_title,
+                'og_description' => $item->og_description,
+                'og_image' => $item->og_image,
             ]),
             'links' => $paginated->linkCollection()->toArray(),
             'meta' => [

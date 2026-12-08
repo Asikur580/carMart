@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { Head, Link, router } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
+import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { ProductCard } from "@/components/shop/ProductCard";
 import {
@@ -280,7 +281,7 @@ const SearchPage = ({
 
     return (
         <ShopLayout>
-            <Head title={`Search: ${searchTerm} | CarMart`} />
+            <SeoHead title={`Search: ${searchTerm} | CarMart`} robots="noindex, follow" />
 
             {/* Desktop Header Section (Hidden on Mobile) */}
             <div className="hidden lg:block bg-[#F8F9FA] py-8 border-b">
@@ -315,9 +316,9 @@ const SearchPage = ({
 
             {/* Mobile Header Section (Sticky) */}
             <div className="lg:hidden sticky top-16 z-30 bg-card border-b px-4 py-4 shadow-sm transform-gpu translate-z-0">
-                <h1 className="text-lg font-black text-foreground mb-4">
+                <p className="text-lg font-black text-foreground mb-4">
                     Search - {searchTerm}
-                </h1>
+                </p>
                 <div className="flex items-center gap-3">
                     {/* Mobile Sort Dropdown */}
                     <DropdownMenu>

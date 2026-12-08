@@ -354,16 +354,29 @@ export function ShopHero({ categories = [] }: ShopHeroProps) {
                                         {s.badge}
                                     </span>
                                 </div>
-                                <h2 className="text-2xl md:text-5xl font-black mb-1 md:mb-2 leading-tight uppercase italic drop-shadow-lg">
-                                    {s.title} <br />
-                                    <span className="text-primary">
-                                        {s.highlight}
-                                    </span>{" "}
-                                    <br className="hidden md:block" />
-                                    <span className="text-xl md:text-3xl font-black opacity-90 block md:inline">
-                                        {s.subtitle}
-                                    </span>
-                                </h2>
+                                {i === 0 ? (
+                                    <h1 className="text-2xl md:text-5xl font-black mb-1 md:mb-2 leading-tight uppercase italic drop-shadow-lg">
+                                        {s.title} <br />
+                                        <span className="text-primary">
+                                            {s.highlight}
+                                        </span>{" "}
+                                        <br className="hidden md:block" />
+                                        <span className="text-xl md:text-3xl font-black opacity-90 block md:inline">
+                                            {s.subtitle}
+                                        </span>
+                                    </h1>
+                                ) : (
+                                    <h2 className="text-2xl md:text-5xl font-black mb-1 md:mb-2 leading-tight uppercase italic drop-shadow-lg">
+                                        {s.title} <br />
+                                        <span className="text-primary">
+                                            {s.highlight}
+                                        </span>{" "}
+                                        <br className="hidden md:block" />
+                                        <span className="text-xl md:text-3xl font-black opacity-90 block md:inline">
+                                            {s.subtitle}
+                                        </span>
+                                    </h2>
+                                )}
                                 <p className="text-gray-200 text-xs md:text-base mb-4 md:mb-6 max-w-md font-medium mt-1 line-clamp-2 md:line-clamp-none">
                                     {s.desc}
                                 </p>

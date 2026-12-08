@@ -1,0 +1,350 @@
+{
+  "node_modules/laravel-vite-plugin/inertia-helpers/index.js": [],
+  "node_modules/react-quill/dist/quill.snow.css": [
+    "/build/assets/RichTextEditor-COaM5o5y.js",
+    "/build/assets/RichTextEditor-DZrYvFpI.css"
+  ],
+  "resources/js/Layouts/DashboardLayout.tsx": [
+    "/build/assets/DashboardLayout-BIIecIG7.js"
+  ],
+  "resources/js/Layouts/ShopLayout.tsx": [
+    "/build/assets/ShopLayout-BBAcxgbO.js"
+  ],
+  "resources/js/Pages/Account/MyAccount.tsx": [
+    "/build/assets/MyAccount-CnNtdRD2.js"
+  ],
+  "resources/js/Pages/Account/OrderDetails.tsx": [
+    "/build/assets/OrderDetails-DO5H2oJI.js"
+  ],
+  "resources/js/Pages/Account/Wishlist.tsx": [
+    "/build/assets/Wishlist-Cy3n830r.js"
+  ],
+  "resources/js/Pages/Accounting/Expenses/Categories.tsx": [
+    "/build/assets/Categories-Dc6nbjqZ.js"
+  ],
+  "resources/js/Pages/Accounting/Expenses/Index.tsx": [
+    "/build/assets/Index-DaelFEhT.js"
+  ],
+  "resources/js/Pages/Accounting/Payments/CustomerDues.tsx": [
+    "/build/assets/CustomerDues-BGg5QhBa.js"
+  ],
+  "resources/js/Pages/Accounting/Payments/Index.tsx": [
+    "/build/assets/Index-BmW9wFNO.js"
+  ],
+  "resources/js/Pages/Accounting/Payments/SupplierDues.tsx": [
+    "/build/assets/SupplierDues-FbK51Ein.js"
+  ],
+  "resources/js/Pages/Accounting/Reports/Cashbook.tsx": [
+    "/build/assets/Cashbook-JHaAeWp3.js"
+  ],
+  "resources/js/Pages/Accounting/Reports/DailySales.tsx": [
+    "/build/assets/DailySales-DLHGMQmb.js"
+  ],
+  "resources/js/Pages/Accounting/Reports/ProfitLoss.tsx": [
+    "/build/assets/ProfitLoss-COzwrXmc.js"
+  ],
+  "resources/js/Pages/AdminLogin.tsx": [
+    "/build/assets/AdminLogin-B0gnA9Tz.js"
+  ],
+  "resources/js/Pages/Attributes/Index.tsx": [
+    "/build/assets/Index-DhA2qTGy.js"
+  ],
+  "resources/js/Pages/Brands.tsx": [
+    "/build/assets/Brands-B9kavgz1.js"
+  ],
+  "resources/js/Pages/BrandsPage.tsx": [
+    "/build/assets/BrandsPage-cKdxYCJJ.js"
+  ],
+  "resources/js/Pages/Categories.tsx": [
+    "/build/assets/Categories-C1gnBc1V.js"
+  ],
+  "resources/js/Pages/CategoryPage.tsx": [
+    "/build/assets/CategoryPage-7Dki1btG.js"
+  ],
+  "resources/js/Pages/CreateProduct.tsx": [
+    "/build/assets/CreateProduct-DhZR29-A.js"
+  ],
+  "resources/js/Pages/Dashboard.tsx": [
+    "/build/assets/Dashboard-C6Q7Wp3U.js"
+  ],
+  "resources/js/Pages/EditProduct.tsx": [
+    "/build/assets/EditProduct-CBS-F4Gb.js"
+  ],
+  "resources/js/Pages/HRM/Attendance/Index.tsx": [
+    "/build/assets/Index-CCMw0wh2.js"
+  ],
+  "resources/js/Pages/HRM/Employees/Index.tsx": [
+    "/build/assets/Index-BVLMjwM5.js"
+  ],
+  "resources/js/Pages/HRM/Leaves/Index.tsx": [
+    "/build/assets/Index-DjxYzhMJ.js"
+  ],
+  "resources/js/Pages/HRM/Payroll/Index.tsx": [
+    "/build/assets/Index-BzqZYov1.js"
+  ],
+  "resources/js/Pages/Index.tsx": [
+    "/build/assets/Index-kkeOGCct.js"
+  ],
+  "resources/js/Pages/Inventory/Adjust.tsx": [
+    "/build/assets/Adjust-D4g4ytVd.js"
+  ],
+  "resources/js/Pages/Inventory/History.tsx": [
+    "/build/assets/History-DL63RlSp.js"
+  ],
+  "resources/js/Pages/Inventory/Restock/Create.tsx": [
+    "/build/assets/Create-w9Kgav5Y.js"
+  ],
+  "resources/js/Pages/Inventory/Restock/Index.tsx": [
+    "/build/assets/Index-ChlJfg8S.js"
+  ],
+  "resources/js/Pages/Inventory/Restock/Show.tsx": [
+    "/build/assets/Show-DDreZ_7z.js"
+  ],
+  "resources/js/Pages/Login.tsx": [
+    "/build/assets/Login-Cz9vBhkj.js"
+  ],
+  "resources/js/Pages/NewArrivalsPage.tsx": [
+    "/build/assets/NewArrivalsPage-BlPnsebf.js"
+  ],
+  "resources/js/Pages/NotFound.tsx": [
+    "/build/assets/NotFound-CZTMKzC9.js"
+  ],
+  "resources/js/Pages/Notifications.tsx": [
+    "/build/assets/Notifications-13EI-6UR.js"
+  ],
+  "resources/js/Pages/Orders/Index.tsx": [
+    "/build/assets/Index-CUizMw0G.js"
+  ],
+  "resources/js/Pages/Orders/Show.tsx": [
+    "/build/assets/Show-D3ldHCu_.js"
+  ],
+  "resources/js/Pages/Permissions.tsx": [
+    "/build/assets/Permissions-Eh4M3rfn.js"
+  ],
+  "resources/js/Pages/Pos/Index.tsx": [
+    "/build/assets/Index-CzMyqnPO.js"
+  ],
+  "resources/js/Pages/ProductDetails.tsx": [
+    "/build/assets/ProductDetails-XVELu6ql.js"
+  ],
+  "resources/js/Pages/Products.tsx": [
+    "/build/assets/Products-C2j90qUs.js"
+  ],
+  "resources/js/Pages/Profile.tsx": [
+    "/build/assets/Profile-CmwxF2R7.js"
+  ],
+  "resources/js/Pages/Register.tsx": [
+    "/build/assets/Register-YzEzVZci.js"
+  ],
+  "resources/js/Pages/Reports/Index.tsx": [
+    "/build/assets/Index-BuyDmIrV.js"
+  ],
+  "resources/js/Pages/RoleAssignment.tsx": [
+    "/build/assets/RoleAssignment-BsjQlGZW.js"
+  ],
+  "resources/js/Pages/Roles.tsx": [
+    "/build/assets/Roles-b4mc35sI.js"
+  ],
+  "resources/js/Pages/SearchPage.tsx": [
+    "/build/assets/SearchPage-CRaS8MTT.js"
+  ],
+  "resources/js/Pages/Service/Create.tsx": [
+    "/build/assets/Create-CNs4Ns__.js"
+  ],
+  "resources/js/Pages/Service/Index.tsx": [
+    "/build/assets/Index-DPxXjRDc.js"
+  ],
+  "resources/js/Pages/Service/Types.tsx": [
+    "/build/assets/Types-ChnUs9rZ.js"
+  ],
+  "resources/js/Pages/Settings.tsx": [
+    "/build/assets/Settings-DNP0qsR-.js"
+  ],
+  "resources/js/Pages/Shop/BrandProductsPage.tsx": [
+    "/build/assets/BrandProductsPage-C0XUlnH3.js"
+  ],
+  "resources/js/Pages/Shop/Cart.tsx": [
+    "/build/assets/Cart-C3h3aCgn.js"
+  ],
+  "resources/js/Pages/Shop/Checkout.tsx": [
+    "/build/assets/Checkout-BEVkCD1R.js"
+  ],
+  "resources/js/Pages/Shop/FlashSalePage.tsx": [
+    "/build/assets/FlashSalePage-t3L_fENN.js"
+  ],
+  "resources/js/Pages/Shop/StaticPage.tsx": [
+    "/build/assets/StaticPage-B2XUdEE4.js"
+  ],
+  "resources/js/Pages/ShowProduct.tsx": [
+    "/build/assets/ShowProduct-DOiXO70t.js"
+  ],
+  "resources/js/Pages/Suppliers/Index.tsx": [
+    "/build/assets/Index-BiA9rFho.js"
+  ],
+  "resources/js/Pages/Units.tsx": [
+    "/build/assets/Units-BXmbgqD1.js"
+  ],
+  "resources/js/Pages/Users.tsx": [
+    "/build/assets/Users-BFKr1bhB.js"
+  ],
+  "resources/js/components/FlashHandler.tsx": [
+    "/build/assets/FlashHandler-Dr8sWV7A.js"
+  ],
+  "resources/js/components/brands/BrandCard.tsx": [
+    "/build/assets/Brands-B9kavgz1.js"
+  ],
+  "resources/js/components/dashboard/StatCard.tsx": [
+    "/build/assets/Dashboard-C6Q7Wp3U.js"
+  ],
+  "resources/js/components/dashboard/TodayOrderCard.tsx": [
+    "/build/assets/Dashboard-C6Q7Wp3U.js"
+  ],
+  "resources/js/components/layout/BottomNav.tsx": [
+    "/build/assets/ShopLayout-BBAcxgbO.js"
+  ],
+  "resources/js/components/layout/NotificationsMenu.tsx": [
+    "/build/assets/DashboardLayout-BIIecIG7.js"
+  ],
+  "resources/js/components/layout/ShopFooter.tsx": [
+    "/build/assets/ShopLayout-BBAcxgbO.js"
+  ],
+  "resources/js/components/layout/ShopNavbar.tsx": [
+    "/build/assets/ShopLayout-BBAcxgbO.js"
+  ],
+  "resources/js/components/layout/Sidebar.tsx": [
+    "/build/assets/DashboardLayout-BIIecIG7.js"
+  ],
+  "resources/js/components/layout/Topbar.tsx": [
+    "/build/assets/DashboardLayout-BIIecIG7.js"
+  ],
+  "resources/js/components/permissions/PermissionCard.tsx": [
+    "/build/assets/Permissions-Eh4M3rfn.js"
+  ],
+  "resources/js/components/products/ProductImageUploader.tsx": [
+    "/build/assets/RichTextEditor-COaM5o5y.js",
+    "/build/assets/RichTextEditor-DZrYvFpI.css"
+  ],
+  "resources/js/components/products/VariantBuilder.tsx": [
+    "/build/assets/RichTextEditor-COaM5o5y.js",
+    "/build/assets/RichTextEditor-DZrYvFpI.css"
+  ],
+  "resources/js/components/seo/SeoFieldsSection.tsx": [
+    "/build/assets/SeoFieldsSection-Cy2V4VUU.js"
+  ],
+  "resources/js/components/seo/SeoHead.tsx": [
+    "/build/assets/SeoHead-B22vpE2p.js"
+  ],
+  "resources/js/components/shop/CategoryGrid.tsx": [
+    "/build/assets/Index-kkeOGCct.js"
+  ],
+  "resources/js/components/shop/FlashSale.tsx": [
+    "/build/assets/Index-kkeOGCct.js"
+  ],
+  "resources/js/components/shop/NewArrivals.tsx": [
+    "/build/assets/Index-kkeOGCct.js"
+  ],
+  "resources/js/components/shop/PopularBrands.tsx": [
+    "/build/assets/Index-kkeOGCct.js"
+  ],
+  "resources/js/components/shop/ProductCard.tsx": [
+    "/build/assets/ProductCard-CeV426Zd.js"
+  ],
+  "resources/js/components/shop/PromotionalBanners.tsx": [
+    "/build/assets/Index-kkeOGCct.js"
+  ],
+  "resources/js/components/shop/Service.tsx": [
+    "/build/assets/Index-kkeOGCct.js"
+  ],
+  "resources/js/components/shop/ShopHero.tsx": [
+    "/build/assets/Index-kkeOGCct.js"
+  ],
+  "resources/js/components/shop/YouMayLike.tsx": [
+    "/build/assets/Index-kkeOGCct.js"
+  ],
+  "resources/js/components/ui/RichTextEditor.tsx": [
+    "/build/assets/RichTextEditor-COaM5o5y.js",
+    "/build/assets/RichTextEditor-DZrYvFpI.css"
+  ],
+  "resources/js/components/ui/alert-dialog.tsx": [
+    "/build/assets/alert-dialog-5d5lxv_x.js"
+  ],
+  "resources/js/components/ui/alert.tsx": [
+    "/build/assets/alert-CaX0lNa4.js"
+  ],
+  "resources/js/components/ui/avatar.tsx": [
+    "/build/assets/FlashHandler-Dr8sWV7A.js"
+  ],
+  "resources/js/components/ui/badge.tsx": [
+    "/build/assets/badge-B8ph6SKh.js"
+  ],
+  "resources/js/components/ui/button.tsx": [
+    "/build/assets/button-2vTAXPs7.js"
+  ],
+  "resources/js/components/ui/card.tsx": [
+    "/build/assets/card-Cu2A6tA2.js"
+  ],
+  "resources/js/components/ui/checkbox.tsx": [
+    "/build/assets/checkbox-BbRoEFe0.js"
+  ],
+  "resources/js/components/ui/collapsible.tsx": [
+    "/build/assets/DashboardLayout-BIIecIG7.js"
+  ],
+  "resources/js/components/ui/dialog.tsx": [
+    "/build/assets/dialog-BOgEMPGl.js"
+  ],
+  "resources/js/components/ui/dropdown-menu.tsx": [
+    "/build/assets/FlashHandler-Dr8sWV7A.js"
+  ],
+  "resources/js/components/ui/input.tsx": [
+    "/build/assets/button-2vTAXPs7.js"
+  ],
+  "resources/js/components/ui/label.tsx": [
+    "/build/assets/label-CNvk9rvV.js"
+  ],
+  "resources/js/components/ui/progress.tsx": [
+    "/build/assets/Dashboard-C6Q7Wp3U.js"
+  ],
+  "resources/js/components/ui/scroll-area.tsx": [
+    "/build/assets/use-toast-CULJV9c_.js"
+  ],
+  "resources/js/components/ui/scroll-wrapper.tsx": [
+    "/build/assets/Roles-b4mc35sI.js"
+  ],
+  "resources/js/components/ui/select.tsx": [
+    "/build/assets/select-D3ugfHV0.js"
+  ],
+  "resources/js/components/ui/separator.tsx": [
+    "/build/assets/separator-CmvoSpP_.js"
+  ],
+  "resources/js/components/ui/sheet.tsx": [
+    "/build/assets/ShopLayout-BBAcxgbO.js"
+  ],
+  "resources/js/components/ui/switch.tsx": [
+    "/build/assets/switch-DeW0MHDm.js"
+  ],
+  "resources/js/components/ui/table.tsx": [
+    "/build/assets/table-C1ooHH3B.js"
+  ],
+  "resources/js/components/ui/tabs.tsx": [
+    "/build/assets/tabs-Dz0iDEW6.js"
+  ],
+  "resources/js/components/ui/textarea.tsx": [
+    "/build/assets/textarea-CG14nmNL.js"
+  ],
+  "resources/js/components/ui/tooltip.tsx": [],
+  "resources/js/hooks/use-mobile.tsx": [
+    "/build/assets/DashboardLayout-BIIecIG7.js"
+  ],
+  "resources/js/hooks/use-toast.ts": [
+    "/build/assets/use-toast-CULJV9c_.js"
+  ],
+  "resources/js/hooks/useAuth.tsx": [
+    "/build/assets/useAuth-BNR2KP9l.js"
+  ],
+  "resources/js/hooks/useNotifications.tsx": [
+    "/build/assets/DashboardLayout-BIIecIG7.js"
+  ],
+  "resources/js/lib/utils.ts": [],
+  "resources/js/ssr.tsx": [],
+  "vendor/tightenco/ziggy/dist/index.js": []
+}

@@ -1,5 +1,6 @@
 import React from "react";
-import { Head, Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
+import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { ChevronRight } from "lucide-react";
@@ -14,7 +15,7 @@ interface NewArrivalsPageProps {
 const NewArrivalsPage = ({ products }: NewArrivalsPageProps) => {
     return (
         <ShopLayout>
-            <Head title="New Arrivals | OrenMart" />
+            <SeoHead title="New Arrivals | CarMart" />
 
             <div className="bg-[#F8F9FA] py-8 border-b">
                 <div className="max-w-[100rem] mx-auto px-4">

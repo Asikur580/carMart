@@ -1,5 +1,6 @@
 import React from "react";
-import { Link, Head, usePage } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
+import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { Heart, ShoppingCart, Trash2, ArrowRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -32,7 +33,7 @@ export default function Wishlist({
 }) {
     return (
         <ShopLayout>
-            <Head title="My Wishlist" />
+            <SeoHead title="My Wishlist | CarMart" robots="noindex, nofollow" />
 
             <div className="bg-card min-h-screen py-12 px-4 md:px-6 lg:px-12">
                 <div className="max-w-7xl mx-auto">

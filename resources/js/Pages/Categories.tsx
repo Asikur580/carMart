@@ -54,6 +54,7 @@ import {
 import { useState, useEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { SeoFieldsSection } from "@/components/seo/SeoFieldsSection";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -81,6 +82,12 @@ interface Category {
     parent_name: string | null;
     is_active: boolean;
     order: number;
+    meta_title?: string | null;
+    meta_description?: string | null;
+    canonical_url?: string | null;
+    meta_robots?: string | null;
+    og_title?: string | null;
+    og_description?: string | null;
 }
 
 interface CategoriesProps {
@@ -108,6 +115,12 @@ const defaultForm = {
     icon: "",
     is_active: true,
     order: 0,
+    meta_title: "",
+    meta_description: "",
+    canonical_url: "",
+    meta_robots: "index, follow",
+    og_title: "",
+    og_description: "",
 };
 
 // ---------------------------------------------------------------------------
@@ -248,6 +261,12 @@ const Categories = ({
                 icon: category.icon ?? "",
                 is_active: category.is_active,
                 order: category.order,
+                meta_title: category.meta_title ?? "",
+                meta_description: category.meta_description ?? "",
+                canonical_url: category.canonical_url ?? "",
+                meta_robots: category.meta_robots ?? "index, follow",
+                og_title: category.og_title ?? "",
+                og_description: category.og_description ?? "",
             });
             setPreviewUrl(category.image);
             slugManuallyEdited.current = true;
@@ -291,6 +310,12 @@ const Categories = ({
             icon: form.icon,
             is_active: form.is_active ? 1 : 0,
             order: form.order,
+            meta_title: form.meta_title,
+            meta_description: form.meta_description,
+            canonical_url: form.canonical_url,
+            meta_robots: form.meta_robots,
+            og_title: form.og_title,
+            og_description: form.og_description,
         };
 
         if (form.image instanceof File) {
@@ -736,7 +761,7 @@ const Categories = ({
 
                 {/* Create / Edit Dialog */}
                 <Dialog open={isDialogOpen} onOpenChange={handleCloseDialog}>
-                    <DialogContent className="max-w-md">
+                    <DialogContent className="max-w-lg">
                         <DialogHeader>
                             <DialogTitle>
                                 {editingCategory
@@ -955,6 +980,26 @@ const Categories = ({
                                     )}
                                 </div>
                             </div>
+
+                            <SeoFieldsSection
+                                values={{
+                                    slug: form.slug,
+                                    meta_title: form.meta_title,
+                                    meta_description: form.meta_description,
+                                    canonical_url: form.canonical_url,
+                                    meta_robots: form.meta_robots,
+                                    og_title: form.og_title,
+                                    og_description: form.og_description,
+                                }}
+                                onChange={(field, val) => {
+                                    if (field !== "slug") {
+                                        setField(field, val);
+                                    }
+                                }}
+                                errors={errors}
+                                fallbackTitle={form.name}
+                                pathPrefix="/category/"
+                            />
                         </div>
 
                         <DialogFooter>

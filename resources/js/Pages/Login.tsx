@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
-import { Head, router, useForm } from "@inertiajs/react";
+import { router, useForm } from "@inertiajs/react";
+import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import {
     Phone,
@@ -101,7 +102,7 @@ const Login = () => {
 
     return (
         <ShopLayout>
-            <Head title="Login - CarMart" />
+            <SeoHead title="Login | CarMart" robots="noindex, nofollow" />
             <main className="min-h-[85vh] flex items-center justify-center p-4 py-16 bg-muted/50">
                 <Card className="w-full max-w-[440px] border-none shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-[2.5rem] overflow-hidden bg-card">
                     <CardContent className="p-8 md:p-12">

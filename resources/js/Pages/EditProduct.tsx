@@ -16,6 +16,7 @@ import { Switch } from "@/components/ui/switch";
 import { ChevronLeft, Save, Type } from "lucide-react";
 import { ProductImageUploader } from "@/components/products/ProductImageUploader";
 import { VariantBuilder } from "@/components/products/VariantBuilder";
+import { SeoFieldsSection } from "@/components/seo/SeoFieldsSection";
 import RichTextEditor from "@/components/ui/RichTextEditor";
 import { useToast } from "@/hooks/use-toast";
 
@@ -73,6 +74,7 @@ export default function EditProduct({
         brand_id: product.brand_id?.toString() || "",
         unit_id: product.unit_id?.toString() || "",
         name: product.name || "",
+        slug: product.slug || "",
         description: product.description || "",
         product_type: product.product_type || "simple",
         base_price: product.base_price?.toString() || "",
@@ -81,6 +83,12 @@ export default function EditProduct({
         barcode: product.barcode || "",
         low_stock_alert: product.low_stock_alert?.toString() || "10",
         is_active: product.is_active === 1 || product.is_active === true,
+        meta_title: product.meta_title || "",
+        meta_description: product.meta_description || "",
+        canonical_url: product.canonical_url || "",
+        meta_robots: product.meta_robots || "index, follow",
+        og_title: product.og_title || "",
+        og_description: product.og_description || "",
         images: initialImages as any[],
         delete_images: [] as number[],
         variants: initialVariants as any[],
@@ -462,6 +470,24 @@ export default function EditProduct({
                             onChange={handleImagesChange}
                         />
                     </div>
+
+                    <SeoFieldsSection
+                        values={{
+                            slug: data.slug,
+                            meta_title: data.meta_title,
+                            meta_description: data.meta_description,
+                            canonical_url: data.canonical_url,
+                            meta_robots: data.meta_robots,
+                            og_title: data.og_title,
+                            og_description: data.og_description,
+                        }}
+                        onChange={(field, val) => setData(field, val)}
+                        errors={errors}
+                        fallbackTitle={data.name}
+                        fallbackDescription={data.description}
+                        pathPrefix="/product/"
+                        showSlug
+                    />
 
                     <div className="flex justify-end gap-4 pb-10">
                         <Link href="/products">

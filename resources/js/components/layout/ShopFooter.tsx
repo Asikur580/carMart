@@ -24,20 +24,32 @@ export function ShopFooter() {
                                 <div className="w-2 h-2 rounded-full bg-primary z-10" />
                             </div>
                         </div>
-                        <span className="text-xl font-bold">CartMart</span>
+                        <span className="text-xl font-bold">CarMart</span>
                     </div>
                     <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
                         Your one-stop shop for premium car parts and
                         accessories. Quality and reliability at your doorstep.
                     </p>
                     <div className="flex gap-4">
-                        <Link className="p-2 bg-muted/80 rounded-full hover:bg-primary hover:text-white transition-colors">
+                        <Link
+                            href={route("page.contact")}
+                            aria-label="CarMart on Facebook"
+                            className="p-2 bg-muted/80 rounded-full hover:bg-primary hover:text-white transition-colors"
+                        >
                             <Facebook className="h-4 w-4" />
                         </Link>
-                        <Link className="p-2 bg-muted/80 rounded-full hover:bg-primary hover:text-white transition-colors">
+                        <Link
+                            href={route("page.contact")}
+                            aria-label="CarMart on Instagram"
+                            className="p-2 bg-muted/80 rounded-full hover:bg-primary hover:text-white transition-colors"
+                        >
                             <Instagram className="h-4 w-4" />
                         </Link>
-                        <Link className="p-2 bg-muted/80 rounded-full hover:bg-primary hover:text-white transition-colors">
+                        <Link
+                            href={route("page.contact")}
+                            aria-label="CarMart on Twitter"
+                            className="p-2 bg-muted/80 rounded-full hover:bg-primary hover:text-white transition-colors"
+                        >
                             <Twitter className="h-4 w-4" />
                         </Link>
                     </div>
@@ -49,23 +61,35 @@ export function ShopFooter() {
                     </h4>
                     <ul className="space-y-4 text-sm text-muted-foreground">
                         <li>
-                            <Link href="#" className="hover:text-primary">
+                            <Link
+                                href={route("account.index")}
+                                className="hover:text-primary"
+                            >
                                 My Account
                             </Link>
                         </li>
                         <li>
-                            <Link href="#" className="hover:text-primary">
+                            <Link
+                                href={route("cart.index")}
+                                className="hover:text-primary"
+                            >
                                 Cart
                             </Link>
                         </li>
                         <li>
-                            <Link href="#" className="hover:text-primary">
+                            <Link
+                                href={route("wishlist.index")}
+                                className="hover:text-primary"
+                            >
                                 Wishlist
                             </Link>
                         </li>
                         <li>
-                            <Link href="#" className="hover:text-primary">
-                                Customer Service
+                            <Link
+                                href={route("page.shipping")}
+                                className="hover:text-primary"
+                            >
+                                Shipping &amp; Return Policy
                             </Link>
                         </li>
                     </ul>
@@ -77,23 +101,35 @@ export function ShopFooter() {
                     </h4>
                     <ul className="space-y-4 text-sm text-muted-foreground">
                         <li>
-                            <Link href="#" className="hover:text-primary">
+                            <Link
+                                href={route("page.about")}
+                                className="hover:text-primary"
+                            >
                                 About Us
                             </Link>
                         </li>
                         <li>
-                            <Link href="#" className="hover:text-primary">
+                            <Link
+                                href={route("page.contact")}
+                                className="hover:text-primary"
+                            >
                                 Contact Us
                             </Link>
                         </li>
                         <li>
-                            <Link href="#" className="hover:text-primary">
+                            <Link
+                                href={route("page.privacy")}
+                                className="hover:text-primary"
+                            >
                                 Privacy Policy
                             </Link>
                         </li>
                         <li>
-                            <Link href="#" className="hover:text-primary">
-                                Terms & Conditions
+                            <Link
+                                href={route("page.terms")}
+                                className="hover:text-primary"
+                            >
+                                Terms &amp; Conditions
                             </Link>
                         </li>
                     </ul>
@@ -112,11 +148,21 @@ export function ShopFooter() {
                         </li>
                         <li className="flex items-center gap-2">
                             <Phone className="h-4 w-4 text-primary" />
-                            <span>Phone: 0**********, 01*********</span>
+                            <Link
+                                href={route("page.contact")}
+                                className="hover:text-primary"
+                            >
+                                Customer Care &amp; Support
+                            </Link>
                         </li>
                         <li className="flex items-center gap-2">
                             <Mail className="h-4 w-4 text-primary" />
-                            <span>Email: contactcarmart@gmail.com</span>
+                            <a
+                                href="mailto:contactcarmart@gmail.com"
+                                className="hover:text-primary"
+                            >
+                                Email: contactcarmart@gmail.com
+                            </a>
                         </li>
                     </ul>
                 </div>

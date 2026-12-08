@@ -2,10 +2,12 @@
 
 namespace App\Http\Requests\Category;
 
+use App\Http\Requests\Concerns\HasSeoValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreCategoryRequest extends FormRequest
 {
+    use HasSeoValidationRules;
     public function authorize(): bool
     {
         return true;
@@ -21,6 +23,7 @@ class StoreCategoryRequest extends FormRequest
             'icon' => ['nullable', 'string', 'max:100'],
             'is_active' => ['sometimes', 'boolean'],
             'order' => ['sometimes', 'integer', 'min:0'],
+            ...$this->seoRules(),
         ];
     }
 

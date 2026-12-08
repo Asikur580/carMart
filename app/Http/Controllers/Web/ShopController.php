@@ -6,12 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\Brand;
+use App\Services\SchemaService;
+use App\Services\SEOService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Auth;
 
 class ShopController extends Controller
 {
+    public function __construct(
+        protected SEOService $seo,
+        protected SchemaService $schema
+    ) {
+    }
 
     public function index()
     {
@@ -60,7 +67,7 @@ class ShopController extends Controller
             ->orderBy('order')
             ->get();
 
-        $brands = Brand::take(20)->get();
+        $brands = Brand::where('is_active', true)->orderBy('order')->take(20)->get();
 
 
         return Inertia::render('Index', [
@@ -69,10 +76,15 @@ class ShopController extends Controller
             'youMayLike' => $youMayLike,
             'categories' => $categories,
             'brands' => $brands,
+            'seo' => $this->seo->forHome(),
+            'schemas' => [
+                $this->schema->organizationSchema(),
+                $this->schema->websiteSchema(),
+            ],
         ]);
     }
 
-    public function newArrivals()
+    public function newArrivals(Request $request)
     {
         $products = Product::with(['category', 'brand', 'primaryImage', 'variants.primaryImage'])
             ->where('is_active', true)
@@ -88,20 +100,45 @@ class ShopController extends Controller
 
         return Inertia::render('NewArrivalsPage', [
             'products' => $products,
+            'seo' => $this->seo->forCollection(
+                'New Arrivals | CarMart',
+                'Discover the latest car accessories, interior upgrades, and detailing care at CarMart Bangladesh.',
+                route('shop.new-arrivals'),
+                $request
+            ),
+            'schemas' => [
+                $this->schema->breadcrumbSchema([
+                    ['name' => 'Home', 'url' => route('shop.index')],
+                    ['name' => 'New Arrivals'],
+                ]),
+            ],
         ]);
     }
 
     public function allBrands()
     {
-        $brands = Brand::all();
+        $brands = Brand::where('is_active', true)->orderBy('order')->get();
 
         return Inertia::render('BrandsPage', [
             'brands' => $brands,
+            'seo' => $this->seo->build([
+                'title' => 'Official Partners & Brands | CarMart',
+                'description' => 'Explore authentic automotive accessory and car care brands available at CarMart Bangladesh.',
+                'canonical' => route('shop.all-brands'),
+            ]),
+            'schemas' => [
+                $this->schema->breadcrumbSchema([
+                    ['name' => 'Home', 'url' => route('shop.index')],
+                    ['name' => 'Brands'],
+                ]),
+            ],
         ]);
     }
 
     public function brandProducts(Brand $brand, Request $request)
     {
+        abort_unless($brand->is_active, 404);
+
         $query = Product::with(['category', 'brand', 'primaryImage', 'variants.primaryImage'])
             ->where('brand_id', $brand->id)
             ->where('is_active', true);
@@ -137,10 +174,18 @@ class ShopController extends Controller
             'brand' => $brand,
             'products' => $products,
             'filters' => $request->only(['min_price', 'max_price', 'sort']),
+            'seo' => $this->seo->forBrand($brand, $request),
+            'schemas' => [
+                $this->schema->breadcrumbSchema([
+                    ['name' => 'Home', 'url' => route('shop.index')],
+                    ['name' => 'Brands', 'url' => route('shop.all-brands')],
+                    ['name' => $brand->name],
+                ]),
+            ],
         ]);
     }
 
-    public function flashSales()
+    public function flashSales(Request $request)
     {
         $products = Product::with(['category', 'brand', 'primaryImage', 'variants.primaryImage'])
             ->where('is_active', true)
@@ -156,14 +201,28 @@ class ShopController extends Controller
 
         return Inertia::render('Shop/FlashSalePage', [
             'products' => $products,
+            'seo' => $this->seo->forCollection(
+                'Flash Sale | CarMart',
+                'Shop limited-time car accessory deals and discounts in Bangladesh at CarMart.',
+                route('shop.flash-sales'),
+                $request
+            ),
+            'schemas' => [
+                $this->schema->breadcrumbSchema([
+                    ['name' => 'Home', 'url' => route('shop.index')],
+                    ['name' => 'Flash Sale'],
+                ]),
+            ],
         ]);
     }
 
     public function categoryProducts(Category $category, Request $request)
     {
+        abort_unless($category->is_active, 404);
 
         $query = Product::with(['category', 'brand', 'primaryImage', 'variants.primaryImage'])
-            ->where('category_id', $category->id);
+            ->where('category_id', $category->id)
+            ->where('is_active', true);
 
         // Filter by Price
         if ($request->has('min_price')) {
@@ -198,20 +257,38 @@ class ShopController extends Controller
             }
         });
 
-        $brands = Brand::whereHas('products', function ($q) use ($category) {
-            $q->where('category_id', $category->id);
-        })->get();
+        $brands = Brand::where('is_active', true)
+            ->whereHas('products', function ($q) use ($category) {
+                $q->where('category_id', $category->id)->where('is_active', true);
+            })->get();
+
+        $category->loadMissing('parent');
+
+        $breadcrumbs = [['name' => 'Home', 'url' => route('shop.index')]];
+        if ($category->parent) {
+            $breadcrumbs[] = [
+                'name' => $category->parent->name,
+                'url' => route('shop.category', $category->parent->slug),
+            ];
+        }
+        $breadcrumbs[] = ['name' => $category->name];
 
         return Inertia::render('CategoryPage', [
             'category' => $category,
             'products' => $products,
             'brands' => $brands,
             'filters' => $request->only(['min_price', 'max_price', 'brands', 'sort']),
+            'seo' => $this->seo->forCategory($category, $request),
+            'schemas' => [
+                $this->schema->breadcrumbSchema($breadcrumbs),
+            ],
         ]);
     }
 
     public function show(Product $product)
     {
+        abort_unless($product->is_active, 404);
+
         $product->load(['category', 'brand', 'variants.attributeValues.attribute', 'variants.primaryImage', 'images', 'primaryImage']);
         $product->setAppends(['price', 'old_price']);
 
@@ -246,15 +323,30 @@ class ShopController extends Controller
         });
 
 
+        $breadcrumbs = [['name' => 'Home', 'url' => route('shop.index')]];
+        if ($product->category) {
+            $breadcrumbs[] = [
+                'name' => $product->category->name,
+                'url' => route('shop.category', $product->category->slug),
+            ];
+        }
+        $breadcrumbs[] = ['name' => $product->name];
+
         return Inertia::render('ProductDetails', [
             'product' => $product,
             'relatedProducts' => $relatedProducts,
+            'seo' => $this->seo->forProduct($product),
+            'schemas' => [
+                $this->schema->productSchema($product),
+                $this->schema->breadcrumbSchema($breadcrumbs),
+            ],
         ]);
     }
 
     public function search(Request $request)
     {
-        $query = Product::with(['category', 'brand', 'primaryImage', 'variants.primaryImage']);
+        $query = Product::with(['category', 'brand', 'primaryImage', 'variants.primaryImage'])
+            ->where('is_active', true);
 
         // Search by keyword
         if ($request->has('q')) {
@@ -309,9 +401,11 @@ class ShopController extends Controller
         return Inertia::render('SearchPage', [
             'products' => $products,
             'searchTerm' => $request->get('q', ''),
-            'filterCategories' => Category::all(),
-            'brands' => Brand::all(),
+            'filterCategories' => Category::where('is_active', true)->orderBy('order')->get(),
+            'brands' => Brand::where('is_active', true)->orderBy('order')->get(),
             'filters' => $request->only(['min_price', 'max_price', 'brands', 'sort', 'category']),
+            'seo' => $this->seo->forSearch((string) $request->get('q', ''), $request),
+            'schemas' => [],
         ]);
     }
 }

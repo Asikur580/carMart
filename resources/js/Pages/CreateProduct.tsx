@@ -16,6 +16,7 @@ import { Switch } from "@/components/ui/switch";
 import { ChevronLeft, Save, Type } from "lucide-react";
 import { ProductImageUploader } from "@/components/products/ProductImageUploader";
 import { VariantBuilder } from "@/components/products/VariantBuilder";
+import { SeoFieldsSection } from "@/components/seo/SeoFieldsSection";
 import RichTextEditor from "@/components/ui/RichTextEditor";
 import { useToast } from "@/hooks/use-toast";
 
@@ -39,6 +40,7 @@ export default function CreateProduct({
         brand_id: "",
         unit_id: "",
         name: "",
+        slug: "",
         description: "",
         product_type: "simple",
         base_price: "",
@@ -47,6 +49,12 @@ export default function CreateProduct({
         barcode: "",
         low_stock_alert: "10",
         is_active: true,
+        meta_title: "",
+        meta_description: "",
+        canonical_url: "",
+        meta_robots: "index, follow",
+        og_title: "",
+        og_description: "",
         images: [] as any[],
         variants: [] as any[],
     });
@@ -403,6 +411,24 @@ export default function CreateProduct({
                             onChange={(imgs) => setData("images", imgs)}
                         />
                     </div>
+
+                    <SeoFieldsSection
+                        values={{
+                            slug: data.slug,
+                            meta_title: data.meta_title,
+                            meta_description: data.meta_description,
+                            canonical_url: data.canonical_url,
+                            meta_robots: data.meta_robots,
+                            og_title: data.og_title,
+                            og_description: data.og_description,
+                        }}
+                        onChange={(field, val) => setData(field, val)}
+                        errors={errors}
+                        fallbackTitle={data.name}
+                        fallbackDescription={data.description}
+                        pathPrefix="/product/"
+                        showSlug
+                    />
 
                     <div className="flex justify-end gap-4 pb-10">
                         <Link href="/products">
