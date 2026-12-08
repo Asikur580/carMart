@@ -31,51 +31,32 @@ const BrandsPage = ({ brands = [] }: BrandsPageProps) => {
         <ShopLayout>
             <SeoHead title="Official Partners | CarMart" />
 
-            {/* Obsidian Studio Header */}
-            <section className="bg-[#111315] text-white py-10 md:py-14 border-b border-white/10 relative overflow-hidden">
-                <div className="pointer-events-none absolute -top-20 right-0 w-80 h-80 bg-primary/15 rounded-full blur-3xl" />
-
-                <div className="max-w-[100rem] mx-auto px-4 md:px-8 relative z-10">
-                    <nav className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-4">
-                        <Link href="/" className="hover:text-white transition-colors">
-                            Home
-                        </Link>
-                        <ChevronRight className="h-4 w-4" />
-                        <span className="text-white font-semibold">All Brands</span>
-                    </nav>
-
-                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                        <div className="space-y-2">
-                            <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-primary">
-                                <Award className="h-3.5 w-3.5" />
-                                Official Partners ({brands.length})
-                            </span>
-                            <h1 className="text-3xl md:text-5xl font-black uppercase italic tracking-tight">
+            {/* Platinum Grid */}
+            <section className="py-8 md:py-12 bg-background min-h-[60vh]">
+                <div className="max-w-[100rem] mx-auto px-4 md:px-8 space-y-6">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card p-5 rounded-2xl border border-border shadow-sm">
+                        <div>
+                            <h1 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
                                 Trusted Automotive{" "}
                                 <span className="text-primary">Brands</span>
                             </h1>
-                            <p className="text-white/70 text-sm md:text-base max-w-2xl">
-                                Explore genuine car accessories, lighting, dash cameras, and detailing care from global brands available in Bangladesh.
+                            <p className="text-xs md:text-sm text-muted-foreground mt-1">
+                                Official Partners ({brands.length}) — Explore genuine car accessories and care brands in Bangladesh.
                             </p>
                         </div>
 
                         <div className="relative w-full md:w-80">
-                            <Search className="h-4 w-4 text-white/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                            <Search className="h-4 w-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
                             <Input
                                 type="search"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Filter brands by name..."
-                                className="pl-10 h-11 bg-white/5 border-white/15 text-white placeholder:text-white/45 rounded-xl focus-visible:ring-primary"
+                                className="pl-10 h-11 bg-background border-border text-foreground rounded-xl focus-visible:ring-primary"
                             />
                         </div>
                     </div>
-                </div>
-            </section>
 
-            {/* Platinum Grid */}
-            <section className="py-10 md:py-14 bg-background min-h-[50vh]">
-                <div className="max-w-[100rem] mx-auto px-4 md:px-8">
                     {filteredBrands.length === 0 ? (
                         <div className="text-center py-16 bg-card rounded-3xl border border-dashed border-border">
                             <p className="text-lg font-bold text-foreground">

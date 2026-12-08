@@ -1,10 +1,17 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link, router } from "@inertiajs/react";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { Button } from "@/components/ui/button";
-import { Trash2, Plus, Minus, ShoppingBag, ArrowLeft } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import {
+    Trash2,
+    Plus,
+    Minus,
+    ShoppingBag,
+    ArrowLeft,
+    ShieldCheck,
+    ArrowRight,
+} from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
 interface CartProps {
@@ -12,31 +19,35 @@ interface CartProps {
 }
 
 export default function Cart({ cart }: CartProps) {
-    const { toast } = useToast();
     const { user } = useAuth();
-    const [loginOpen, setLoginOpen] = useState(true);
     const items = cart?.items || [];
 
-    // If not logged in, show sign in message with link to login page
     if (!user) {
         return (
             <ShopLayout>
-                <SeoHead title="Shopping Cart | CarMart" robots="noindex, nofollow" />
-                <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-center px-4">
-                    <ShoppingBag className="h-16 w-16 text-gray-200" />
-                    <h2 className="text-2xl font-black text-foreground uppercase">
-                        Sign in to view your cart
-                    </h2>
-                    <p className="text-muted-foreground font-bold max-w-sm uppercase text-xs tracking-widest">
-                        Please log in with your phone number or password to
-                        access your shopping cart.
-                    </p>
-                    <Button
-                        onClick={() => router.visit(route("login"))}
-                        className="mt-4 bg-primary hover:bg-[#111315] text-white px-10 py-7 rounded-2xl font-black uppercase italic tracking-tighter shadow-xl shadow-primary/20"
-                    >
-                        Sign In Now
-                    </Button>
+                <SeoHead
+                    title="Shopping Cart | CarMart"
+                    robots="noindex, nofollow"
+                />
+                <div className="bg-background min-h-[70vh] flex items-center justify-center px-4 py-12">
+                    <div className="bg-card border border-border rounded-2xl p-8 md:p-12 max-w-md w-full text-center shadow-sm">
+                        <div className="w-16 h-16 rounded-2xl bg-background border border-border flex items-center justify-center mx-auto mb-5">
+                            <ShoppingBag className="h-8 w-8 text-primary" />
+                        </div>
+                        <h1 className="text-2xl font-extrabold text-foreground tracking-tight mb-2">
+                            Sign in to view your cart
+                        </h1>
+                        <p className="text-sm text-muted-foreground mb-6">
+                            Please log in with your phone number or password to
+                            access your shopping cart.
+                        </p>
+                        <Button
+                            onClick={() => router.visit(route("login"))}
+                            className="w-full h-12 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold uppercase tracking-wider text-xs"
+                        >
+                            Sign In Now
+                        </Button>
+                    </div>
                 </div>
             </ShopLayout>
         );
@@ -76,181 +87,228 @@ export default function Cart({ cart }: CartProps) {
 
     return (
         <ShopLayout>
-            <SeoHead title="Shopping Cart | CarMart" robots="noindex, nofollow" />
+            <SeoHead
+                title="Shopping Cart | CarMart"
+                robots="noindex, nofollow"
+            />
 
-            <div className="bg-[#DFE0E2] py-6 md:py-12 min-h-screen">
-                <div className="max-w-4xl mx-auto px-4">
-                    <div className="flex items-center gap-4 mb-8">
-                        <Link
-                            href="/"
-                            className="p-2 hover:bg-white/50 rounded-full transition-all text-foreground"
-                        >
-                            <ArrowLeft className="h-6 w-6 stroke-[3px]" />
-                        </Link>
-                        <h1 className="text-3xl md:text-5xl font-black italic uppercase tracking-tighter">
-                            Your <span className="text-primary italic">Cart</span>
-                        </h1>
+            <div className="bg-background py-8 md:py-12 min-h-[70vh]">
+                <div className="max-w-[100rem] mx-auto px-4 space-y-6">
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                            <Link
+                                href="/"
+                                className="h-10 w-10 rounded-xl bg-card border border-border hover:border-primary flex items-center justify-center text-foreground transition-colors"
+                            >
+                                <ArrowLeft className="h-4 w-4" />
+                            </Link>
+                            <h1 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
+                                Your Shopping Cart
+                            </h1>
+                        </div>
+
+                        {items.length > 0 && (
+                            <span className="px-3.5 py-1.5 rounded-full bg-card border border-border text-xs font-bold text-muted-foreground">
+                                {cart.count || items.length} Items
+                            </span>
+                        )}
                     </div>
 
                     {items.length === 0 ? (
-                        <div className="bg-white rounded-[3rem] p-12 text-center shadow-xl border border-white/20">
-                            <div className="w-24 h-24 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                                <ShoppingBag className="h-12 w-12 text-primary" />
+                        <div className="bg-card rounded-2xl p-12 text-center shadow-sm border border-border max-w-2xl mx-auto">
+                            <div className="w-16 h-16 bg-background border border-border rounded-2xl flex items-center justify-center mx-auto mb-5">
+                                <ShoppingBag className="h-8 w-8 text-primary" />
                             </div>
-                            <h2 className="text-2xl font-black uppercase italic tracking-tight text-foreground mb-2">
+                            <h2 className="text-2xl font-extrabold tracking-tight text-foreground mb-2">
                                 Your cart is empty
                             </h2>
-                            <p className="text-muted-foreground font-bold uppercase text-[10px] tracking-widest mb-8">
+                            <p className="text-sm text-muted-foreground mb-8">
                                 Looks like you haven't added anything to your
                                 cart yet.
                             </p>
                             <Button
                                 asChild
-                                className="bg-primary hover:bg-[#111315] text-white px-10 py-7 rounded-2xl font-black italic uppercase tracking-tighter shadow-lg shadow-primary/20"
+                                className="h-12 px-8 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold uppercase tracking-wider text-xs"
                             >
                                 <Link href="/">Start Shopping</Link>
                             </Button>
                         </div>
                     ) : (
-                        <div className="space-y-8">
-                            {/* Items List */}
-                            <div className="space-y-4">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                            {/* Left 8/12: Cart Items */}
+                            <div className="lg:col-span-8 space-y-4">
                                 {items.map((item: any) => (
                                     <div
                                         key={item.id}
-                                        className="bg-white rounded-[2.5rem] p-4 md:p-6 shadow-sm flex gap-4 md:gap-6 items-center relative group"
+                                        className="bg-card rounded-2xl border border-border p-4 md:p-5 shadow-xs flex flex-col sm:flex-row gap-4 md:gap-5 sm:items-center justify-between"
                                     >
-                                        <Link
-                                            href={route("shop.product.show", item.slug)}
-                                            className="w-28 h-28 md:w-36 md:h-36 bg-[#F3F4F6] rounded-[2rem] overflow-hidden shrink-0 border border-transparent hover:border-primary/20 transition-all p-2"
-                                        >
-                                            <img
-                                                src={item.image || `https://placehold.co/200x200?text=${item.name}`}
-                                                alt={item.name}
-                                                className="w-full h-full object-contain"
-                                            />
-                                        </Link>
-                                        
-                                        <div className="flex-1 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                                            <div className="max-w-xs">
+                                        <div className="flex items-center gap-4 min-w-0">
+                                            <Link
+                                                href={route(
+                                                    "shop.product.show",
+                                                    item.slug,
+                                                )}
+                                                className="w-24 h-24 md:w-28 md:h-28 bg-background rounded-xl overflow-hidden shrink-0 border border-border/70 p-2"
+                                            >
+                                                <img
+                                                    src={
+                                                        item.image ||
+                                                        `https://placehold.co/200x200/f4f5f7/111315?text=${encodeURIComponent(item.name)}`
+                                                    }
+                                                    alt={item.name}
+                                                    className="w-full h-full object-contain"
+                                                />
+                                            </Link>
+
+                                            <div className="min-w-0">
                                                 <Link
-                                                    href={route("shop.product.show", item.slug)}
-                                                    className="font-black text-sm md:text-xl hover:text-primary transition-colors leading-tight block mb-1 uppercase tracking-tight"
+                                                    href={route(
+                                                        "shop.product.show",
+                                                        item.slug,
+                                                    )}
+                                                    className="font-bold text-sm md:text-base text-foreground hover:text-primary transition-colors leading-snug line-clamp-2"
                                                 >
                                                     {item.name}
                                                 </Link>
                                                 {item.variant_name && (
-                                                    <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.15em] mb-2">
+                                                    <p className="text-xs font-medium text-muted-foreground mt-1">
                                                         {item.variant_name}
                                                     </p>
                                                 )}
-                                                <p className="text-primary font-black text-lg">
-                                                    ৳{parseFloat(item.price).toLocaleString()}
+                                                <p className="text-primary font-bold text-sm md:text-base mt-1.5">
+                                                    ৳
+                                                    {parseFloat(
+                                                        item.price,
+                                                    ).toLocaleString()}
                                                 </p>
                                             </div>
+                                        </div>
 
-                                            <div className="flex flex-col items-end justify-between self-stretch md:self-center">
-                                                {/* Pill-shaped quantity controls */}
-                                                <div className="flex items-center bg-[#D1D5DB] rounded-full p-1 shadow-inner mb-4">
-                                                    <button
-                                                        className="h-8 w-8 flex items-center justify-center hover:bg-white rounded-full transition-all text-gray-600 active:scale-95"
-                                                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                                    >
-                                                        <Minus className="h-4 w-4 stroke-[3px]" />
-                                                    </button>
-                                                    <span className="w-10 text-center font-black text-sm text-gray-800">
-                                                        {item.quantity}
-                                                    </span>
-                                                    <button
-                                                        className="h-8 w-8 flex items-center justify-center hover:bg-white rounded-full transition-all text-gray-600 active:scale-95"
-                                                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                                    >
-                                                        <Plus className="h-4 w-4 stroke-[3px]" />
-                                                    </button>
-                                                </div>
-
-                                                <div className="flex items-center gap-3">
-                                                    <p className="font-black text-lg text-foreground leading-none">
-                                                        ৳{(item.price * item.quantity).toLocaleString()}
-                                                    </p>
-                                                    <button
-                                                        onClick={() => removeItem(item.id)}
-                                                        className="p-2 bg-gray-50 hover:bg-red-50 text-muted-foreground hover:text-red-500 rounded-full transition-all shadow-sm border border-transparent hover:border-red-100"
-                                                    >
-                                                        <Trash2 className="h-4 w-4 md:h-5 md:w-5" />
-                                                    </button>
-                                                </div>
+                                        <div className="flex items-center justify-between sm:justify-end gap-4 md:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-border">
+                                            {/* Quantity Controls */}
+                                            <div className="flex items-center bg-background border border-border rounded-xl p-1">
+                                                <button
+                                                    type="button"
+                                                    aria-label="Decrease quantity"
+                                                    className="h-8 w-8 flex items-center justify-center hover:bg-card rounded-lg transition-colors text-foreground"
+                                                    onClick={() =>
+                                                        updateQuantity(
+                                                            item.id,
+                                                            item.quantity - 1,
+                                                        )
+                                                    }
+                                                >
+                                                    <Minus className="h-3.5 w-3.5" />
+                                                </button>
+                                                <span className="w-9 text-center font-bold text-sm text-foreground">
+                                                    {item.quantity}
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    aria-label="Increase quantity"
+                                                    className="h-8 w-8 flex items-center justify-center hover:bg-card rounded-lg transition-colors text-foreground"
+                                                    onClick={() =>
+                                                        updateQuantity(
+                                                            item.id,
+                                                            item.quantity + 1,
+                                                        )
+                                                    }
+                                                >
+                                                    <Plus className="h-3.5 w-3.5" />
+                                                </button>
                                             </div>
+
+                                            <p className="font-extrabold text-base md:text-lg text-foreground min-w-[85px] text-right">
+                                                ৳
+                                                {(
+                                                    item.price * item.quantity
+                                                ).toLocaleString()}
+                                            </p>
+
+                                            <button
+                                                type="button"
+                                                aria-label="Remove item"
+                                                onClick={() =>
+                                                    removeItem(item.id)
+                                                }
+                                                className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors"
+                                            >
+                                                <Trash2 className="h-4 w-4" />
+                                            </button>
                                         </div>
                                     </div>
                                 ))}
 
-                                <div className="flex justify-between items-center px-2 py-4">
+                                <div className="flex justify-between items-center pt-2">
                                     <Link
                                         href="/"
-                                        className="bg-white hover:bg-gray-50 text-foreground px-6 py-3 rounded-full font-black text-xs uppercase tracking-widest flex items-center gap-2 shadow-md transition-all active:scale-95"
+                                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-card border border-border text-xs font-bold text-foreground hover:border-primary hover:text-primary transition-colors shadow-xs"
                                     >
-                                        <ArrowLeft className="h-4 w-4 stroke-[3px]" />
+                                        <ArrowLeft className="h-3.5 w-3.5" />
                                         Continue Shopping
                                     </Link>
                                     <button
+                                        type="button"
                                         onClick={clearCart}
-                                        className="text-xs font-black text-gray-600 hover:text-red-600 transition-colors uppercase tracking-[0.2em]"
+                                        className="text-xs font-bold text-muted-foreground hover:text-primary transition-colors uppercase tracking-wider"
                                     >
                                         Clear Cart
                                     </button>
                                 </div>
                             </div>
 
-                            {/* Summary */}
-                            <div className="bg-white rounded-[3.5rem] p-8 md:p-10 shadow-2xl relative overflow-hidden group">
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-                                
-                                <h3 className="text-2xl md:text-3xl font-black italic uppercase italic mb-8">
-                                    Order <span className="text-primary italic">Summary</span>
-                                </h3>
+                            {/* Right 4/12: Sticky Summary */}
+                            <div className="lg:col-span-4">
+                                <div className="bg-card rounded-2xl border border-border p-6 md:p-7 shadow-sm lg:sticky lg:top-24 space-y-6">
+                                    <h2 className="text-lg font-extrabold text-foreground tracking-tight pb-3 border-b border-border">
+                                        Order Summary
+                                    </h2>
 
-                                <div className="space-y-5 mb-10">
-                                    <div className="flex justify-between text-muted-foreground font-black uppercase text-[10px] md:text-xs tracking-[0.2em]">
-                                        <span>Subtotal ({cart.count} items)</span>
-                                        <span className="text-foreground">
-                                            ৳{cart.total.toLocaleString()}
-                                        </span>
+                                    <div className="space-y-3 text-sm">
+                                        <div className="flex justify-between text-muted-foreground">
+                                            <span>
+                                                Subtotal ({cart.count} items)
+                                            </span>
+                                            <span className="font-bold text-foreground">
+                                                ৳{cart.total.toLocaleString()}
+                                            </span>
+                                        </div>
+                                        <div className="flex justify-between text-muted-foreground">
+                                            <span>Shipping</span>
+                                            <span className="font-bold text-emerald-600">
+                                                FREE
+                                            </span>
+                                        </div>
+                                        <div className="border-t border-border pt-3 flex justify-between items-baseline">
+                                            <span className="font-bold text-base text-foreground">
+                                                Total
+                                            </span>
+                                            <span className="text-2xl font-black text-primary">
+                                                ৳{cart.total.toLocaleString()}
+                                            </span>
+                                        </div>
                                     </div>
-                                    <div className="flex justify-between text-muted-foreground font-black uppercase text-[10px] md:text-xs tracking-[0.2em]">
-                                        <span>Shipping</span>
-                                        <span className="text-[#00a651] font-black">
-                                            FREE
-                                        </span>
-                                    </div>
-                                    <div className="h-[2px] bg-muted/30 my-4" />
-                                    <div className="flex justify-between items-center">
-                                        <span className="text-xl md:text-2xl font-black italic uppercase tracking-tight">
-                                            Total
-                                        </span>
-                                        <span className="text-3xl md:text-4xl font-black text-primary italic">
-                                            ৳{cart.total.toLocaleString()}
-                                        </span>
-                                    </div>
-                                </div>
 
-                                <Button
-                                    asChild
-                                    className="w-full bg-black hover:bg-primary text-white py-10 rounded-[2rem] text-xl font-black transition-all shadow-2xl shadow-gray-200 group relative overflow-hidden"
-                                >
-                                    <Link
-                                        href={route("checkout.index")}
-                                        className="flex items-center justify-center w-full h-full"
+                                    <Button
+                                        asChild
+                                        className="w-full h-12 bg-primary hover:bg-[#111315] text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
                                     >
-                                        <span className="relative z-10">CHECKOUT NOW</span>
-                                        <ShoppingBag className="ml-3 h-6 w-6 relative z-10 transition-transform group-hover:-translate-y-2" />
-                                    </Link>
-                                </Button>
+                                        <Link
+                                            href={route("checkout.index")}
+                                            className="flex items-center justify-center gap-2"
+                                        >
+                                            <span>Proceed to Checkout</span>
+                                            <ArrowRight className="h-4 w-4" />
+                                        </Link>
+                                    </Button>
 
-                                <div className="mt-8 flex flex-col gap-3">
-                                    <p className="text-[10px] text-muted-foreground/60 font-black text-center uppercase tracking-[0.3em] leading-relaxed">
-                                        Secure Checkout powered by SSLCommerz
-                                    </p>
+                                    <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground pt-2 border-t border-border">
+                                        <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+                                        <span>
+                                            Secure Checkout powered by
+                                            SSLCommerz
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
                         </div>

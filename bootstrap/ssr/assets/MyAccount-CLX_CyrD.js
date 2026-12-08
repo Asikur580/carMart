@@ -1,17 +1,16 @@
 import { jsxs, jsx, Fragment } from "react/jsx-runtime";
 import { useState } from "react";
 import { useForm, Link, router } from "@inertiajs/react";
-import { S as SeoHead } from "./SeoHead-B22vpE2p.js";
-import { Home, ChevronRight, ShieldCheck, User, Lock, MapPin, Package, Heart, LogOut, Edit3, ArrowRight, Trash2, Phone, AlertCircle, Download } from "lucide-react";
-import { S as ShopLayout } from "./ShopLayout-DJPs5wk3.js";
+import { S as ShopLayout, a as SeoHead } from "./ShopLayout-61H_YGx-.js";
+import { ChevronRight, User, Lock, MapPin, Package, Heart, LogOut, ShieldCheck, Edit3, ArrowRight, Trash2, Phone, AlertCircle, Download } from "lucide-react";
 import { I as Input, B as Button } from "./button-2vTAXPs7.js";
 import { L as Label } from "./label-CNvk9rvV.js";
 import { S as Separator } from "./separator-CmvoSpP_.js";
 import { A as Avatar, a as AvatarFallback } from "./FlashHandler-BtZAzn05.js";
-import { u as useToast } from "./use-toast-CULJV9c_.js";
-import { u as useAuth } from "./useAuth-BNR2KP9l.js";
 import { D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-BOgEMPGl.js";
 import { T as Textarea } from "./textarea-CG14nmNL.js";
+import "./useAuth-BNR2KP9l.js";
+import "axios";
 import "@radix-ui/react-dialog";
 import "class-variance-authority";
 import "../ssr.js";
@@ -21,13 +20,13 @@ import "@tanstack/react-query";
 import "@radix-ui/react-tooltip";
 import "clsx";
 import "tailwind-merge";
+import "./use-toast-CULJV9c_.js";
+import "@radix-ui/react-scroll-area";
 import "@radix-ui/react-slot";
 import "@radix-ui/react-label";
 import "@radix-ui/react-separator";
 import "@radix-ui/react-avatar";
 import "@radix-ui/react-dropdown-menu";
-import "@radix-ui/react-scroll-area";
-import "axios";
 const MENU_ITEMS = [
   { id: "profile", label: "Profile Information", icon: User },
   { id: "password", label: "Change Password", icon: Lock },
@@ -40,23 +39,21 @@ function MyAccount(props) {
   const [activeSection, setActiveSection] = useState("orders");
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
   const [editingAddress, setEditingAddress] = useState(null);
-  useAuth();
-  useToast();
   const user = auth.user;
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
       case "delivered":
       case "completed":
-        return "bg-green-100 text-green-700 border-green-200";
+        return "bg-emerald-50 text-emerald-700 border-emerald-200";
       case "shipped":
       case "processing":
-        return "bg-blue-100 text-blue-700 border-blue-200";
+        return "bg-blue-50 text-blue-700 border-blue-200";
       case "pending":
-        return "bg-orange-100 text-orange-700 border-orange-200";
+        return "bg-amber-50 text-amber-700 border-amber-200";
       case "cancelled":
-        return "bg-red-100 text-red-700 border-red-200";
+        return "bg-red-50 text-red-700 border-red-200";
       default:
-        return "bg-muted/80 text-card-foreground border-border";
+        return "bg-muted text-foreground border-border";
     }
   };
   const getInitials = (name) => name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2);
@@ -160,9 +157,7 @@ function MyAccount(props) {
     setCancelModalOpen(true);
   };
   const submitCancellation = () => {
-    if (!cancelReason.trim()) {
-      return;
-    }
+    if (!cancelReason.trim()) return;
     router.post(
       route("account.orders.cancel", cancellingOrderId),
       {
@@ -173,39 +168,31 @@ function MyAccount(props) {
           setCancelModalOpen(false);
           setCancelReason("");
         },
-        onError: (errors) => {
+        onError: () => {
         }
       }
     );
   };
   return /* @__PURE__ */ jsxs(ShopLayout, { children: [
     /* @__PURE__ */ jsx(SeoHead, { title: "My Account | CarMart", robots: "noindex, nofollow" }),
-    /* @__PURE__ */ jsxs("div", { className: "min-h-screen bg-muted py-6 px-3 sm:px-4 md:px-8", children: [
-      /* @__PURE__ */ jsxs("div", { className: "max-w-7xl mx-auto mb-4 flex items-center gap-2 text-sm text-muted-foreground", children: [
-        /* @__PURE__ */ jsx(
-          Link,
-          {
-            href: "/",
-            className: "hover:text-primary transition-colors",
-            children: /* @__PURE__ */ jsx(Home, { className: "h-4 w-4" })
-          }
-        ),
-        /* @__PURE__ */ jsx(ChevronRight, { className: "h-3 w-3" }),
-        /* @__PURE__ */ jsx("span", { className: "font-semibold text-foreground", children: "My Account" })
+    /* @__PURE__ */ jsxs("div", { className: "min-h-screen bg-background py-8 px-3 sm:px-4 md:px-8", children: [
+      /* @__PURE__ */ jsxs("div", { className: "max-w-7xl mx-auto mb-5 flex items-center justify-between gap-4", children: [
+        /* @__PURE__ */ jsxs("nav", { className: "flex items-center gap-2 text-xs md:text-sm text-muted-foreground", children: [
+          /* @__PURE__ */ jsx(Link, { href: "/", className: "hover:text-primary transition-colors", children: "Home" }),
+          /* @__PURE__ */ jsx(ChevronRight, { className: "h-3.5 w-3.5" }),
+          /* @__PURE__ */ jsx("span", { className: "font-semibold text-foreground", children: "My Account" })
+        ] }),
+        /* @__PURE__ */ jsx("h1", { className: "sr-only", children: "My Account" })
       ] }),
-      /* @__PURE__ */ jsxs("div", { className: "lg:hidden max-w-7xl mx-auto mb-4", children: [
+      /* @__PURE__ */ jsxs("div", { className: "lg:hidden max-w-7xl mx-auto mb-5", children: [
         /* @__PURE__ */ jsxs("div", { className: "bg-card rounded-2xl p-4 shadow-sm border border-border flex items-center gap-4 mb-3", children: [
-          /* @__PURE__ */ jsx("div", { className: "h-14 w-14 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-primary-foreground text-xl font-black shrink-0", children: getInitials(user.name) }),
+          /* @__PURE__ */ jsx("div", { className: "h-12 w-12 rounded-xl bg-[#111315] flex items-center justify-center text-white text-base font-extrabold shrink-0", children: getInitials(user.name) }),
           /* @__PURE__ */ jsxs("div", { className: "min-w-0", children: [
-            /* @__PURE__ */ jsx("h2", { className: "font-black text-base text-foreground truncate", children: user.name }),
-            /* @__PURE__ */ jsx("p", { className: "text-xs text-muted-foreground truncate", children: user.email || user.phone }),
-            /* @__PURE__ */ jsxs("div", { className: "mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-50 border border-green-100", children: [
-              /* @__PURE__ */ jsx(ShieldCheck, { className: "h-3 w-3 text-green-500" }),
-              /* @__PURE__ */ jsx("span", { className: "text-[10px] font-bold text-green-600", children: "Verified" })
-            ] })
+            /* @__PURE__ */ jsx("h2", { className: "font-bold text-base text-foreground truncate", children: user.name }),
+            /* @__PURE__ */ jsx("p", { className: "text-xs text-muted-foreground truncate", children: user.email || user.phone })
           ] })
         ] }),
-        /* @__PURE__ */ jsxs("div", { className: "flex overflow-x-auto gap-2 pb-1 scrollbar-hide -mx-1 px-1", children: [
+        /* @__PURE__ */ jsxs("div", { className: "flex overflow-x-auto gap-2 pb-1 scrollbar-hide", children: [
           MENU_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeSection === item.id;
@@ -214,7 +201,7 @@ function MyAccount(props) {
                 Link,
                 {
                   href: item.href,
-                  className: `flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap border transition-all shrink-0 ${isActive ? "bg-primary text-white border-primary" : "bg-card text-muted-foreground border-border hover:text-primary hover:border-primary"}`,
+                  className: "flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs whitespace-nowrap border bg-card text-muted-foreground border-border hover:text-primary hover:border-primary transition-colors shrink-0",
                   children: [
                     /* @__PURE__ */ jsx(Icon, { className: "h-3.5 w-3.5" }),
                     item.label
@@ -227,7 +214,7 @@ function MyAccount(props) {
               "button",
               {
                 onClick: () => setActiveSection(item.id),
-                className: `flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap border transition-all shrink-0 ${isActive ? "bg-primary text-white border-primary" : "bg-card text-muted-foreground border-border hover:text-primary hover:border-primary"}`,
+                className: `flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs whitespace-nowrap border transition-colors shrink-0 ${isActive ? "bg-primary text-white border-primary" : "bg-card text-muted-foreground border-border hover:text-primary hover:border-primary"}`,
                 children: [
                   /* @__PURE__ */ jsx(Icon, { className: "h-3.5 w-3.5" }),
                   item.label
@@ -240,7 +227,7 @@ function MyAccount(props) {
             "button",
             {
               onClick: handleLogout,
-              className: "flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap border border-border bg-card text-muted-foreground hover:text-red-500 hover:border-red-200 transition-all shrink-0",
+              className: "flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs whitespace-nowrap border border-border bg-card text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors shrink-0",
               children: [
                 /* @__PURE__ */ jsx(LogOut, { className: "h-3.5 w-3.5" }),
                 "Logout"
@@ -249,18 +236,18 @@ function MyAccount(props) {
           )
         ] })
       ] }),
-      /* @__PURE__ */ jsxs("div", { className: "max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[300px,1fr] gap-6", children: [
+      /* @__PURE__ */ jsxs("div", { className: "max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[290px,1fr] gap-6", children: [
         /* @__PURE__ */ jsxs("aside", { className: "hidden lg:block space-y-4", children: [
-          /* @__PURE__ */ jsxs("div", { className: "bg-card rounded-3xl p-6 shadow-sm border border-border text-center", children: [
-            /* @__PURE__ */ jsx(Avatar, { className: "h-20 w-20 mx-auto mb-4 border-4 border-primary/20", children: /* @__PURE__ */ jsx(AvatarFallback, { className: "bg-gradient-to-br from-primary to-secondary text-primary-foreground text-2xl font-black", children: getInitials(user.name) }) }),
-            /* @__PURE__ */ jsx("h2", { className: "font-black text-lg text-foreground", children: user.name }),
-            /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground mt-1", children: user.email || user.phone }),
-            /* @__PURE__ */ jsxs("div", { className: "mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 border border-green-100", children: [
-              /* @__PURE__ */ jsx(ShieldCheck, { className: "h-3.5 w-3.5 text-green-500" }),
-              /* @__PURE__ */ jsx("span", { className: "text-xs font-bold text-green-600", children: "Verified Account" })
+          /* @__PURE__ */ jsxs("div", { className: "bg-card rounded-2xl p-6 shadow-sm border border-border text-center", children: [
+            /* @__PURE__ */ jsx(Avatar, { className: "h-18 w-18 mx-auto mb-3.5 border-2 border-primary/20", children: /* @__PURE__ */ jsx(AvatarFallback, { className: "bg-[#111315] text-white text-xl font-extrabold", children: getInitials(user.name) }) }),
+            /* @__PURE__ */ jsx("h2", { className: "font-bold text-base text-foreground", children: user.name }),
+            /* @__PURE__ */ jsx("p", { className: "text-xs text-muted-foreground mt-1", children: user.email || user.phone }),
+            /* @__PURE__ */ jsxs("div", { className: "mt-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200", children: [
+              /* @__PURE__ */ jsx(ShieldCheck, { className: "h-3.5 w-3.5 text-emerald-600" }),
+              /* @__PURE__ */ jsx("span", { className: "text-[11px] font-bold text-emerald-700", children: "Verified Account" })
             ] })
           ] }),
-          /* @__PURE__ */ jsxs("nav", { className: "bg-card rounded-3xl shadow-sm border border-border overflow-hidden", children: [
+          /* @__PURE__ */ jsxs("nav", { className: "bg-card rounded-2xl shadow-sm border border-border overflow-hidden", children: [
             MENU_ITEMS.map((item, idx) => {
               const Icon = item.icon;
               const isActive = activeSection === item.id;
@@ -269,10 +256,10 @@ function MyAccount(props) {
                   Link,
                   {
                     href: item.href,
-                    className: `flex items-center gap-3 px-5 py-4 group transition-all ${idx !== 0 ? "border-t border-gray-50" : ""} hover:bg-orange-50`,
+                    className: `flex items-center gap-3 px-4 py-3.5 group transition-colors ${idx !== 0 ? "border-t border-border" : ""} hover:bg-primary/5`,
                     children: [
-                      /* @__PURE__ */ jsx("div", { className: "w-9 h-9 rounded-xl bg-muted/80 group-hover:bg-card flex items-center justify-center transition-colors", children: /* @__PURE__ */ jsx(Icon, { className: "h-4.5 w-4.5 text-muted-foreground group-hover:text-primary transition-colors" }) }),
-                      /* @__PURE__ */ jsx("span", { className: "font-bold text-sm text-card-foreground group-hover:text-primary transition-colors", children: item.label }),
+                      /* @__PURE__ */ jsx("div", { className: "w-9 h-9 rounded-xl bg-background border border-border flex items-center justify-center group-hover:border-primary/40 transition-colors", children: /* @__PURE__ */ jsx(Icon, { className: "h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" }) }),
+                      /* @__PURE__ */ jsx("span", { className: "font-semibold text-sm text-foreground group-hover:text-primary transition-colors", children: item.label }),
                       /* @__PURE__ */ jsx(ChevronRight, { className: "h-4 w-4 text-muted-foreground ml-auto group-hover:text-primary transition-colors" })
                     ]
                   },
@@ -283,24 +270,19 @@ function MyAccount(props) {
                 "button",
                 {
                   onClick: () => setActiveSection(item.id),
-                  className: `w-full flex items-center gap-3 px-5 py-4 group transition-all ${idx !== 0 ? "border-t border-gray-50" : ""} ${isActive ? "bg-orange-50" : "hover:bg-orange-50"}`,
+                  className: `w-full flex items-center gap-3 px-4 py-3.5 group transition-colors ${idx !== 0 ? "border-t border-border" : ""} ${isActive ? "bg-primary/5" : "hover:bg-background"}`,
                   children: [
                     /* @__PURE__ */ jsx(
                       "div",
                       {
-                        className: `w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${isActive ? "bg-primary" : "bg-muted/80 group-hover:bg-card"}`,
-                        children: /* @__PURE__ */ jsx(
-                          Icon,
-                          {
-                            className: `h-[18px] w-[18px] transition-colors ${isActive ? "text-white" : "text-muted-foreground group-hover:text-primary"}`
-                          }
-                        )
+                        className: `w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${isActive ? "bg-primary text-white" : "bg-background border border-border text-muted-foreground group-hover:text-primary"}`,
+                        children: /* @__PURE__ */ jsx(Icon, { className: "h-4 w-4" })
                       }
                     ),
                     /* @__PURE__ */ jsx(
                       "span",
                       {
-                        className: `font-bold text-sm transition-colors ${isActive ? "text-primary" : "text-card-foreground group-hover:text-primary"}`,
+                        className: `font-semibold text-sm transition-colors ${isActive ? "text-primary font-bold" : "text-foreground group-hover:text-primary"}`,
                         children: item.label
                       }
                     ),
@@ -319,23 +301,23 @@ function MyAccount(props) {
               "button",
               {
                 onClick: handleLogout,
-                className: "w-full flex items-center gap-3 px-5 py-4 border-t border-gray-50 group hover:bg-red-50 transition-all",
+                className: "w-full flex items-center gap-3 px-4 py-3.5 border-t border-border group hover:bg-red-50 transition-colors",
                 children: [
-                  /* @__PURE__ */ jsx("div", { className: "w-9 h-9 rounded-xl bg-muted/80 group-hover:bg-card flex items-center justify-center transition-colors", children: /* @__PURE__ */ jsx(LogOut, { className: "h-[18px] w-[18px] text-muted-foreground group-hover:text-red-500 transition-colors" }) }),
-                  /* @__PURE__ */ jsx("span", { className: "font-bold text-sm text-card-foreground group-hover:text-red-500 transition-colors", children: "Logout" })
+                  /* @__PURE__ */ jsx("div", { className: "w-9 h-9 rounded-xl bg-background border border-border flex items-center justify-center", children: /* @__PURE__ */ jsx(LogOut, { className: "h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" }) }),
+                  /* @__PURE__ */ jsx("span", { className: "font-semibold text-sm text-foreground group-hover:text-primary transition-colors", children: "Logout" })
                 ]
               }
             )
           ] })
         ] }),
         /* @__PURE__ */ jsxs("main", { children: [
-          activeSection === "profile" && /* @__PURE__ */ jsxs("div", { className: "bg-card rounded-3xl shadow-sm border border-border p-4 md:p-8", children: [
-            /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between mb-8", children: [
+          activeSection === "profile" && /* @__PURE__ */ jsxs("div", { className: "bg-card rounded-2xl shadow-sm border border-border p-6 md:p-8", children: [
+            /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between mb-6 pb-4 border-b border-border", children: [
               /* @__PURE__ */ jsxs("div", { children: [
-                /* @__PURE__ */ jsx("h3", { className: "text-xl font-black text-foreground uppercase italic", children: "Profile Information" }),
-                /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground mt-1", children: "Update your personal details" })
+                /* @__PURE__ */ jsx("h2", { className: "text-xl font-extrabold text-foreground", children: "Profile Information" }),
+                /* @__PURE__ */ jsx("p", { className: "text-xs md:text-sm text-muted-foreground mt-0.5", children: "Update your personal account details" })
               ] }),
-              /* @__PURE__ */ jsx("div", { className: "w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center", children: /* @__PURE__ */ jsx(Edit3, { className: "h-5 w-5 text-primary" }) })
+              /* @__PURE__ */ jsx("div", { className: "w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center", children: /* @__PURE__ */ jsx(Edit3, { className: "h-4 w-4 text-primary" }) })
             ] }),
             /* @__PURE__ */ jsxs(
               "form",
@@ -343,9 +325,9 @@ function MyAccount(props) {
                 onSubmit: handleProfileUpdate,
                 className: "space-y-6",
                 children: [
-                  /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-6", children: [
-                    /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
-                      /* @__PURE__ */ jsx(Label, { className: "text-xs font-black uppercase tracking-widest text-muted-foreground", children: "Full Name" }),
+                  /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-5", children: [
+                    /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
+                      /* @__PURE__ */ jsx(Label, { className: "text-xs font-bold uppercase tracking-wider text-muted-foreground", children: "Full Name" }),
                       /* @__PURE__ */ jsx(
                         Input,
                         {
@@ -354,14 +336,14 @@ function MyAccount(props) {
                             "name",
                             e.target.value
                           ),
-                          className: "h-12 rounded-xl border-border focus:border-primary focus:ring-[#FF4E00]/20 font-semibold",
+                          className: "h-11 rounded-xl border-border bg-background font-medium focus-visible:ring-primary",
                           placeholder: "Your name"
                         }
                       ),
-                      profileForm.errors.name && /* @__PURE__ */ jsx("p", { className: "text-xs text-red-500", children: profileForm.errors.name })
+                      profileForm.errors.name && /* @__PURE__ */ jsx("p", { className: "text-xs text-primary", children: profileForm.errors.name })
                     ] }),
-                    /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
-                      /* @__PURE__ */ jsx(Label, { className: "text-xs font-black uppercase tracking-widest text-muted-foreground", children: "Email Address" }),
+                    /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
+                      /* @__PURE__ */ jsx(Label, { className: "text-xs font-bold uppercase tracking-wider text-muted-foreground", children: "Email Address" }),
                       /* @__PURE__ */ jsx(
                         Input,
                         {
@@ -371,14 +353,14 @@ function MyAccount(props) {
                             "email",
                             e.target.value
                           ),
-                          className: "h-12 rounded-xl border-border focus:border-primary focus:ring-[#FF4E00]/20 font-semibold",
+                          className: "h-11 rounded-xl border-border bg-background font-medium focus-visible:ring-primary",
                           placeholder: "you@email.com"
                         }
                       ),
-                      profileForm.errors.email && /* @__PURE__ */ jsx("p", { className: "text-xs text-red-500", children: profileForm.errors.email })
+                      profileForm.errors.email && /* @__PURE__ */ jsx("p", { className: "text-xs text-primary", children: profileForm.errors.email })
                     ] }),
-                    /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
-                      /* @__PURE__ */ jsx(Label, { className: "text-xs font-black uppercase tracking-widest text-muted-foreground", children: "Phone Number" }),
+                    /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
+                      /* @__PURE__ */ jsx(Label, { className: "text-xs font-bold uppercase tracking-wider text-muted-foreground", children: "Phone Number" }),
                       /* @__PURE__ */ jsx(
                         Input,
                         {
@@ -387,11 +369,11 @@ function MyAccount(props) {
                             "phone",
                             e.target.value
                           ),
-                          className: "h-12 rounded-xl border-border focus:border-primary focus:ring-[#FF4E00]/20 font-semibold",
+                          className: "h-11 rounded-xl border-border bg-background font-medium focus-visible:ring-primary",
                           placeholder: "01XXXXXXXXX"
                         }
                       ),
-                      profileForm.errors.phone && /* @__PURE__ */ jsx("p", { className: "text-xs text-red-500", children: profileForm.errors.phone })
+                      profileForm.errors.phone && /* @__PURE__ */ jsx("p", { className: "text-xs text-primary", children: profileForm.errors.phone })
                     ] })
                   ] }),
                   /* @__PURE__ */ jsx(Separator, {}),
@@ -400,10 +382,9 @@ function MyAccount(props) {
                     {
                       type: "submit",
                       disabled: profileForm.processing,
-                      className: "h-12 px-8 bg-primary hover:bg-black text-white rounded-xl font-black gap-2 transition-all",
+                      className: "h-11 px-7 bg-primary hover:bg-[#111315] text-white rounded-xl font-bold text-xs uppercase tracking-wider gap-2 transition-colors",
                       children: [
                         "Save Changes",
-                        " ",
                         /* @__PURE__ */ jsx(ArrowRight, { className: "h-4 w-4" })
                       ]
                     }
@@ -412,23 +393,23 @@ function MyAccount(props) {
               }
             )
           ] }),
-          activeSection === "password" && /* @__PURE__ */ jsxs("div", { className: "bg-card rounded-3xl shadow-sm border border-border p-4 md:p-8", children: [
-            /* @__PURE__ */ jsxs("div", { className: "mb-8", children: [
-              /* @__PURE__ */ jsx("h3", { className: "text-xl font-black text-foreground uppercase italic", children: has_password ? "Change Password" : "Set Password" }),
-              /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground mt-1", children: has_password ? "Update your password to keep your account secure" : "Create a password for your account to login without OTP" })
+          activeSection === "password" && /* @__PURE__ */ jsxs("div", { className: "bg-card rounded-2xl shadow-sm border border-border p-6 md:p-8", children: [
+            /* @__PURE__ */ jsxs("div", { className: "mb-6 pb-4 border-b border-border", children: [
+              /* @__PURE__ */ jsx("h2", { className: "text-xl font-extrabold text-foreground", children: has_password ? "Change Password" : "Set Password" }),
+              /* @__PURE__ */ jsx("p", { className: "text-xs md:text-sm text-muted-foreground mt-0.5", children: has_password ? "Update your password to keep your account secure" : "Create a password for your account to login without OTP" })
             ] }),
             /* @__PURE__ */ jsxs(
               "form",
               {
                 onSubmit: handlePasswordUpdate,
-                className: "space-y-6 max-w-md",
+                className: "space-y-5 max-w-md",
                 children: [
-                  has_password && /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
+                  has_password && /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
                     /* @__PURE__ */ jsx(
                       Label,
                       {
                         htmlFor: "current_password",
-                        className: "text-xs font-black uppercase tracking-widest text-muted-foreground",
+                        className: "text-xs font-bold uppercase tracking-wider text-muted-foreground",
                         children: "Current Password"
                       }
                     ),
@@ -437,7 +418,7 @@ function MyAccount(props) {
                       {
                         id: "current_password",
                         type: "password",
-                        className: "h-12 border-border rounded-xl focus:ring-[#FF4E00] focus:border-primary",
+                        className: "h-11 border-border bg-background rounded-xl focus-visible:ring-primary",
                         value: passwordForm.data.current_password,
                         onChange: (e) => passwordForm.setData(
                           "current_password",
@@ -446,12 +427,12 @@ function MyAccount(props) {
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
+                  /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
                     /* @__PURE__ */ jsx(
                       Label,
                       {
                         htmlFor: "password",
-                        className: "text-xs font-black uppercase tracking-widest text-muted-foreground",
+                        className: "text-xs font-bold uppercase tracking-wider text-muted-foreground",
                         children: "New Password"
                       }
                     ),
@@ -460,7 +441,7 @@ function MyAccount(props) {
                       {
                         id: "password",
                         type: "password",
-                        className: "h-12 border-border rounded-xl focus:ring-[#FF4E00] focus:border-primary",
+                        className: "h-11 border-border bg-background rounded-xl focus-visible:ring-primary",
                         value: passwordForm.data.password,
                         onChange: (e) => passwordForm.setData(
                           "password",
@@ -469,12 +450,12 @@ function MyAccount(props) {
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
+                  /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
                     /* @__PURE__ */ jsx(
                       Label,
                       {
                         htmlFor: "password_confirmation",
-                        className: "text-xs font-black uppercase tracking-widest text-muted-foreground",
+                        className: "text-xs font-bold uppercase tracking-wider text-muted-foreground",
                         children: "Confirm New Password"
                       }
                     ),
@@ -483,7 +464,7 @@ function MyAccount(props) {
                       {
                         id: "password_confirmation",
                         type: "password",
-                        className: "h-12 border-border rounded-xl focus:ring-[#FF4E00] focus:border-primary",
+                        className: "h-11 border-border bg-background rounded-xl focus-visible:ring-primary",
                         value: passwordForm.data.password_confirmation,
                         onChange: (e) => passwordForm.setData(
                           "password_confirmation",
@@ -496,7 +477,7 @@ function MyAccount(props) {
                     Button,
                     {
                       disabled: passwordForm.processing,
-                      className: "w-full h-12 bg-black hover:bg-primary text-white rounded-xl font-black transition-all",
+                      className: "w-full h-11 bg-[#111315] hover:bg-primary text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-colors",
                       children: has_password ? "Update Password" : "Set Password"
                     }
                   )
@@ -504,11 +485,11 @@ function MyAccount(props) {
               }
             )
           ] }),
-          activeSection === "address" && /* @__PURE__ */ jsxs("div", { className: "bg-card rounded-3xl shadow-sm border border-border p-4 md:p-8", children: [
-            /* @__PURE__ */ jsxs("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 md:mb-8", children: [
+          activeSection === "address" && /* @__PURE__ */ jsxs("div", { className: "bg-card rounded-2xl shadow-sm border border-border p-6 md:p-8", children: [
+            /* @__PURE__ */ jsxs("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-border", children: [
               /* @__PURE__ */ jsxs("div", { children: [
-                /* @__PURE__ */ jsx("h3", { className: "text-xl font-black text-foreground uppercase italic", children: "Address Book" }),
-                /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground mt-1", children: "Manage your delivery addresses" })
+                /* @__PURE__ */ jsx("h2", { className: "text-xl font-extrabold text-foreground", children: "Address Book" }),
+                /* @__PURE__ */ jsx("p", { className: "text-xs md:text-sm text-muted-foreground mt-0.5", children: "Manage your saved delivery addresses" })
               ] }),
               /* @__PURE__ */ jsx(
                 Button,
@@ -518,25 +499,25 @@ function MyAccount(props) {
                     addressForm.reset();
                     setIsAddressModalOpen(true);
                   },
-                  className: "h-10 px-5 bg-primary hover:bg-black text-white rounded-xl font-black gap-2 transition-all text-sm",
+                  className: "h-10 px-5 bg-primary hover:bg-[#111315] text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-colors",
                   children: "+ Add New Address"
                 }
               )
             ] }),
             addresses.length === 0 ? /* @__PURE__ */ jsxs("div", { className: "text-center py-16", children: [
-              /* @__PURE__ */ jsx("div", { className: "w-20 h-20 bg-muted/80 rounded-3xl flex items-center justify-center mx-auto mb-4", children: /* @__PURE__ */ jsx(MapPin, { className: "h-9 w-9 text-muted-foreground" }) }),
-              /* @__PURE__ */ jsx("h4", { className: "font-black text-foreground text-lg", children: "No addresses saved" }),
-              /* @__PURE__ */ jsx("p", { className: "text-muted-foreground text-sm mt-2", children: "Save your addresses for a faster checkout." })
+              /* @__PURE__ */ jsx("div", { className: "w-16 h-16 bg-background border border-border rounded-2xl flex items-center justify-center mx-auto mb-4", children: /* @__PURE__ */ jsx(MapPin, { className: "h-7 w-7 text-muted-foreground" }) }),
+              /* @__PURE__ */ jsx("h3", { className: "font-bold text-foreground text-base", children: "No addresses saved" }),
+              /* @__PURE__ */ jsx("p", { className: "text-muted-foreground text-xs mt-1", children: "Save your addresses for faster checkout." })
             ] }) : /* @__PURE__ */ jsx("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4", children: addresses.map((address) => /* @__PURE__ */ jsxs(
               "div",
               {
-                className: `p-6 rounded-[2rem] border-2 transition-all ${address.is_default ? "border-primary bg-orange-50/30" : "border-gray-50 hover:border-border bg-muted/30"}`,
+                className: `p-5 rounded-2xl border-2 transition-all ${address.is_default ? "border-primary bg-primary/5" : "border-border bg-background/50 hover:border-foreground/30"}`,
                 children: [
-                  /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between mb-4", children: [
+                  /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between mb-3", children: [
                     /* @__PURE__ */ jsxs(
                       "span",
                       {
-                        className: `px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${address.is_default ? "bg-primary text-white" : "bg-muted/80 text-muted-foreground"}`,
+                        className: `px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${address.is_default ? "bg-primary text-white" : "bg-muted text-muted-foreground"}`,
                         children: [
                           address.type,
                           " ",
@@ -544,15 +525,15 @@ function MyAccount(props) {
                         ]
                       }
                     ),
-                    /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
+                    /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1.5", children: [
                       /* @__PURE__ */ jsx(
                         "button",
                         {
                           onClick: () => openEditModal(
                             address
                           ),
-                          className: "p-2 bg-card rounded-lg hover:text-primary transition-colors shadow-sm",
-                          children: /* @__PURE__ */ jsx(Edit3, { className: "h-4 w-4" })
+                          className: "p-2 bg-card border border-border rounded-lg hover:text-primary transition-colors",
+                          children: /* @__PURE__ */ jsx(Edit3, { className: "h-3.5 w-3.5" })
                         }
                       ),
                       /* @__PURE__ */ jsx(
@@ -561,14 +542,14 @@ function MyAccount(props) {
                           onClick: () => handleDeleteAddress(
                             address.id
                           ),
-                          className: "p-2 bg-card rounded-lg hover:text-red-500 transition-colors shadow-sm",
-                          children: /* @__PURE__ */ jsx(Trash2, { className: "h-4 w-4" })
+                          className: "p-2 bg-card border border-border rounded-lg hover:text-primary transition-colors",
+                          children: /* @__PURE__ */ jsx(Trash2, { className: "h-3.5 w-3.5" })
                         }
                       )
                     ] })
                   ] }),
-                  /* @__PURE__ */ jsx("h4", { className: "font-black text-foreground text-sm italic uppercase mb-2", children: address.full_name }),
-                  /* @__PURE__ */ jsxs("p", { className: "text-xs text-muted-foreground font-medium leading-relaxed mb-3 italic", children: [
+                  /* @__PURE__ */ jsx("h4", { className: "font-bold text-foreground text-sm mb-1.5", children: address.full_name }),
+                  /* @__PURE__ */ jsxs("p", { className: "text-xs text-muted-foreground leading-relaxed mb-3", children: [
                     address.address_line_1,
                     /* @__PURE__ */ jsx("br", {}),
                     address.address_line_2 && /* @__PURE__ */ jsxs(Fragment, { children: [
@@ -584,9 +565,8 @@ function MyAccount(props) {
                     ] }),
                     address.postal_code
                   ] }),
-                  /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 text-[11px] font-bold text-muted-foreground italic", children: [
-                    /* @__PURE__ */ jsx(Phone, { className: "h-3 w-3 text-primary" }),
-                    " ",
+                  /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1.5 text-xs font-semibold text-foreground", children: [
+                    /* @__PURE__ */ jsx(Phone, { className: "h-3.5 w-3.5 text-primary" }),
                     address.phone
                   ] })
                 ]
@@ -594,27 +574,26 @@ function MyAccount(props) {
               address.id
             )) })
           ] }),
-          activeSection === "orders" && /* @__PURE__ */ jsxs("div", { className: "bg-card rounded-3xl shadow-sm border border-border p-4 md:p-8", children: [
-            /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between mb-8", children: [
+          activeSection === "orders" && /* @__PURE__ */ jsxs("div", { className: "bg-card rounded-2xl shadow-sm border border-border p-6 md:p-8", children: [
+            /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between mb-6 pb-4 border-b border-border", children: [
               /* @__PURE__ */ jsxs("div", { children: [
-                /* @__PURE__ */ jsx("h3", { className: "text-xl font-black text-foreground uppercase italic", children: "My Orders" }),
-                /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground mt-1", children: "Track and manage your orders" })
+                /* @__PURE__ */ jsx("h2", { className: "text-xl font-extrabold text-foreground", children: "My Orders" }),
+                /* @__PURE__ */ jsx("p", { className: "text-xs md:text-sm text-muted-foreground mt-0.5", children: "Track and manage your recent orders" })
               ] }),
-              /* @__PURE__ */ jsx("div", { className: "w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center", children: /* @__PURE__ */ jsx(Package, { className: "h-5 w-5 text-primary" }) })
+              /* @__PURE__ */ jsx("div", { className: "w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center", children: /* @__PURE__ */ jsx(Package, { className: "h-4 w-4 text-primary" }) })
             ] }),
             orders.length === 0 ? /* @__PURE__ */ jsxs("div", { className: "text-center py-16", children: [
-              /* @__PURE__ */ jsx("div", { className: "w-20 h-20 bg-muted/80 rounded-3xl flex items-center justify-center mx-auto mb-4", children: /* @__PURE__ */ jsx(Package, { className: "h-9 w-9 text-muted-foreground" }) }),
-              /* @__PURE__ */ jsx("h4", { className: "font-black text-foreground text-lg", children: "No orders yet" }),
-              /* @__PURE__ */ jsx("p", { className: "text-muted-foreground text-sm mt-2", children: "Your order history will appear here." }),
-              /* @__PURE__ */ jsx(Link, { href: "/", children: /* @__PURE__ */ jsxs(Button, { className: "mt-6 h-12 px-8 bg-primary hover:bg-black text-white rounded-xl font-black gap-2 transition-all", children: [
+              /* @__PURE__ */ jsx("div", { className: "w-16 h-16 bg-background border border-border rounded-2xl flex items-center justify-center mx-auto mb-4", children: /* @__PURE__ */ jsx(Package, { className: "h-7 w-7 text-muted-foreground" }) }),
+              /* @__PURE__ */ jsx("h3", { className: "font-bold text-foreground text-base", children: "No orders yet" }),
+              /* @__PURE__ */ jsx("p", { className: "text-muted-foreground text-xs mt-1", children: "Your order history will appear here." }),
+              /* @__PURE__ */ jsx(Link, { href: "/", children: /* @__PURE__ */ jsxs(Button, { className: "mt-6 h-11 px-7 bg-primary hover:bg-[#111315] text-white rounded-xl font-bold text-xs uppercase tracking-wider gap-2", children: [
                 "Start Shopping",
-                " ",
                 /* @__PURE__ */ jsx(ArrowRight, { className: "h-4 w-4" })
               ] }) })
             ] }) : /* @__PURE__ */ jsx("div", { className: "space-y-4", children: orders.map((order) => /* @__PURE__ */ jsxs(
               "div",
               {
-                className: "group border border-border rounded-2xl sm:rounded-[2rem] p-4 md:p-6 hover:border-primary/30 hover:shadow-xl hover:shadow-orange-50/50 transition-all duration-300",
+                className: "group border border-border rounded-2xl p-4 md:p-5 bg-background/40 hover:border-primary/40 hover:bg-card transition-all",
                 children: [
                   /* @__PURE__ */ jsxs("div", { className: "flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4", children: [
                     /* @__PURE__ */ jsxs(
@@ -624,21 +603,21 @@ function MyAccount(props) {
                           "account.orders.show",
                           order.id
                         ),
-                        className: "flex items-center gap-4 hover:opacity-80 transition-opacity",
+                        className: "flex items-center gap-3.5 hover:opacity-85 transition-opacity",
                         children: [
-                          /* @__PURE__ */ jsxs("div", { className: "w-12 h-12 rounded-2xl bg-muted flex items-center justify-center font-black text-primary group-hover:bg-primary group-hover:text-white transition-colors italic", children: [
+                          /* @__PURE__ */ jsxs("div", { className: "w-11 h-11 rounded-xl bg-[#111315] text-white flex items-center justify-center font-bold text-xs group-hover:bg-primary transition-colors", children: [
                             "#",
                             order.order_number.slice(
                               -4
                             )
                           ] }),
                           /* @__PURE__ */ jsxs("div", { children: [
-                            /* @__PURE__ */ jsxs("h4", { className: "font-black text-foreground text-sm uppercase tracking-tight", children: [
+                            /* @__PURE__ */ jsxs("h4", { className: "font-bold text-foreground text-sm", children: [
                               "Order",
                               " ",
                               order.order_number
                             ] }),
-                            /* @__PURE__ */ jsx("p", { className: "text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1", children: new Date(
+                            /* @__PURE__ */ jsx("p", { className: "text-xs text-muted-foreground mt-0.5", children: new Date(
                               order.created_at
                             ).toLocaleDateString(
                               "en-US",
@@ -656,13 +635,13 @@ function MyAccount(props) {
                       /* @__PURE__ */ jsx(
                         "span",
                         {
-                          className: `px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border ${getStatusColor(order.status)}`,
+                          className: `px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${getStatusColor(order.status)}`,
                           children: order.status
                         }
                       ),
                       /* @__PURE__ */ jsxs("div", { className: "text-right", children: [
-                        /* @__PURE__ */ jsx("p", { className: "text-[10px] font-black text-muted-foreground uppercase tracking-widest", children: "Total" }),
-                        /* @__PURE__ */ jsxs("p", { className: "text-lg font-black text-foreground", children: [
+                        /* @__PURE__ */ jsx("p", { className: "text-[10px] font-bold text-muted-foreground uppercase tracking-wider", children: "Total" }),
+                        /* @__PURE__ */ jsxs("p", { className: "text-base font-extrabold text-foreground", children: [
                           "৳",
                           Number(
                             order.total_amount
@@ -671,10 +650,10 @@ function MyAccount(props) {
                       ] })
                     ] })
                   ] }),
-                  order.status.toLowerCase() === "cancelled" && order.cancel_reason && /* @__PURE__ */ jsxs("div", { className: "mb-4 px-4 py-3 bg-red-50/50 border border-red-100/50 rounded-2xl flex items-center gap-3", children: [
+                  order.status.toLowerCase() === "cancelled" && order.cancel_reason && /* @__PURE__ */ jsxs("div", { className: "mb-4 px-4 py-2.5 bg-red-50 border border-red-100 rounded-xl flex items-center gap-2.5", children: [
                     /* @__PURE__ */ jsx(AlertCircle, { className: "h-4 w-4 text-red-500 shrink-0" }),
-                    /* @__PURE__ */ jsxs("p", { className: "text-[11px] font-medium text-red-700 leading-tight", children: [
-                      /* @__PURE__ */ jsxs("span", { className: "font-black uppercase italic mr-1 text-[10px]", children: [
+                    /* @__PURE__ */ jsxs("p", { className: "text-xs text-red-700 leading-tight", children: [
+                      /* @__PURE__ */ jsxs("span", { className: "font-bold mr-1", children: [
                         "Cancelled",
                         order.canceller ? ` by ${order.canceller.name}` : "",
                         ":"
@@ -689,18 +668,22 @@ function MyAccount(props) {
                         "account.orders.show",
                         order.id
                       ),
-                      className: "bg-muted/50 rounded-2xl p-4 flex flex-wrap gap-4 items-center hover:bg-muted transition-all active:scale-[0.99] w-full",
+                      className: "bg-card rounded-xl border border-border p-3.5 flex flex-wrap gap-3.5 items-center hover:border-primary/40 transition-colors w-full",
                       children: [
-                        /* @__PURE__ */ jsxs("div", { className: "flex -space-x-3 overflow-hidden", children: [
+                        /* @__PURE__ */ jsxs("div", { className: "flex -space-x-2.5 overflow-hidden", children: [
                           order.items.slice(0, 3).map(
                             (item, i) => /* @__PURE__ */ jsx(
                               "div",
                               {
-                                className: "inline-block h-10 w-10 rounded-xl ring-2 ring-white bg-card overflow-hidden border border-border shadow-sm",
+                                className: "inline-block h-10 w-10 rounded-lg ring-2 ring-card bg-background overflow-hidden border border-border",
                                 children: /* @__PURE__ */ jsx(
                                   "img",
                                   {
-                                    src: item.product?.primary_image?.image_path || item.image ? (item.product?.primary_image?.image_path || item.image).startsWith("http") || (item.product?.primary_image?.image_path || item.image).startsWith("/storage/") ? item.product?.primary_image?.image_path || item.image : `/storage/${item.product?.primary_image?.image_path || item.image}` : `https://placehold.co/100x100?text=${item.product_name[0]}`,
+                                    src: item.product?.primary_image?.image_path || item.image ? (item.product?.primary_image?.image_path || item.image).startsWith(
+                                      "http"
+                                    ) || (item.product?.primary_image?.image_path || item.image).startsWith(
+                                      "/storage/"
+                                    ) ? item.product?.primary_image?.image_path || item.image : `/storage/${item.product?.primary_image?.image_path || item.image}` : `https://placehold.co/100x100/f4f5f7/111315?text=${encodeURIComponent(item.product_name[0] || "P")}`,
                                     alt: item.product_name,
                                     className: "h-full w-full object-contain p-1"
                                   }
@@ -709,12 +692,12 @@ function MyAccount(props) {
                               i
                             )
                           ),
-                          order.items.length > 3 && /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-center h-10 w-10 rounded-xl ring-2 ring-white bg-primary text-white text-[10px] font-black", children: [
+                          order.items.length > 3 && /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-center h-10 w-10 rounded-lg ring-2 ring-card bg-primary text-white text-[10px] font-bold", children: [
                             "+",
                             order.items.length - 3
                           ] })
                         ] }),
-                        /* @__PURE__ */ jsxs("p", { className: "text-xs font-bold text-muted-foreground", children: [
+                        /* @__PURE__ */ jsxs("p", { className: "text-xs font-medium text-muted-foreground", children: [
                           order.items.map(
                             (it) => it.product_name
                           ).join(", ").slice(0, 60),
@@ -725,7 +708,7 @@ function MyAccount(props) {
                       ]
                     }
                   ),
-                  /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center gap-2 mt-2", children: [
+                  /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center gap-3 mt-3 pt-1", children: [
                     order.status.toLowerCase() === "pending" && /* @__PURE__ */ jsx(
                       Button,
                       {
@@ -734,7 +717,7 @@ function MyAccount(props) {
                         onClick: () => handleCancelOrder(
                           order.id
                         ),
-                        className: "h-8 rounded-lg border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 font-bold text-[10px] uppercase tracking-wider transition-all",
+                        className: "h-8 rounded-lg border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 font-bold text-[11px] uppercase tracking-wider",
                         children: "Cancel"
                       }
                     ),
@@ -743,7 +726,7 @@ function MyAccount(props) {
                       {
                         asChild: true,
                         variant: "ghost",
-                        className: "text-xs font-black text-primary hover:text-black hover:bg-transparent group/btn p-0 h-auto",
+                        className: "text-xs font-bold text-primary hover:text-foreground hover:bg-transparent group/btn p-0 h-auto",
                         children: /* @__PURE__ */ jsxs(
                           Link,
                           {
@@ -753,9 +736,8 @@ function MyAccount(props) {
                             ),
                             className: "flex items-center gap-1",
                             children: [
-                              "VIEW DETAILS",
-                              " ",
-                              /* @__PURE__ */ jsx(ArrowRight, { className: "h-3.5 w-3.5 ml-1 transition-transform group-hover/btn:translate-x-1" })
+                              "View Details",
+                              /* @__PURE__ */ jsx(ArrowRight, { className: "h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1" })
                             ]
                           }
                         )
@@ -772,11 +754,10 @@ function MyAccount(props) {
                             order.id
                           );
                         },
-                        className: "flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 text-primary hover:bg-primary hover:text-white transition-all font-black text-[10px] uppercase tracking-wider h-auto",
+                        className: "flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors font-bold text-[11px] uppercase tracking-wider h-auto ml-auto",
                         children: [
                           /* @__PURE__ */ jsx(Download, { className: "h-3.5 w-3.5" }),
-                          /* @__PURE__ */ jsx("span", { className: "hidden xs:inline", children: "Download " }),
-                          "Invoice"
+                          /* @__PURE__ */ jsx("span", { children: "Invoice" })
                         ]
                       }
                     )
@@ -794,8 +775,8 @@ function MyAccount(props) {
       {
         open: isAddressModalOpen,
         onOpenChange: setIsAddressModalOpen,
-        children: /* @__PURE__ */ jsxs(DialogContent, { className: "sm:max-w-[500px] rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl", children: [
-          /* @__PURE__ */ jsx(DialogHeader, { className: "p-8 bg-muted/50", children: /* @__PURE__ */ jsxs(DialogTitle, { className: "text-2xl font-black italic uppercase italic", children: [
+        children: /* @__PURE__ */ jsxs(DialogContent, { className: "sm:max-w-[500px] rounded-2xl p-0 overflow-hidden border border-border shadow-2xl", children: [
+          /* @__PURE__ */ jsx(DialogHeader, { className: "p-6 bg-[#111315] text-white", children: /* @__PURE__ */ jsxs(DialogTitle, { className: "text-xl font-extrabold text-white", children: [
             editingAddress ? "Edit" : "Add",
             " ",
             /* @__PURE__ */ jsx("span", { className: "text-primary", children: "Address" })
@@ -804,15 +785,15 @@ function MyAccount(props) {
             "form",
             {
               onSubmit: handleAddressSubmit,
-              className: "p-8 space-y-5",
+              className: "p-6 space-y-4 bg-card",
               children: [
                 /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-2 gap-4", children: [
-                  /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
-                    /* @__PURE__ */ jsx(Label, { className: "text-[10px] font-black uppercase tracking-widest text-muted-foreground", children: "Address Type" }),
+                  /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
+                    /* @__PURE__ */ jsx(Label, { className: "text-xs font-bold uppercase tracking-wider text-muted-foreground", children: "Address Type" }),
                     /* @__PURE__ */ jsxs(
                       "select",
                       {
-                        className: "w-full h-12 px-4 rounded-xl border border-border focus:ring-2 focus:ring-[#FF4E00]/20 focus:border-primary outline-none font-bold text-sm bg-card",
+                        className: "w-full h-11 px-3 rounded-xl border border-border focus:border-primary outline-none font-medium text-sm bg-background",
                         value: addressForm.data.type,
                         onChange: (e) => addressForm.setData(
                           "type",
@@ -826,12 +807,12 @@ function MyAccount(props) {
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
-                    /* @__PURE__ */ jsx(Label, { className: "text-[10px] font-black uppercase tracking-widest text-muted-foreground", children: "Full Name" }),
+                  /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
+                    /* @__PURE__ */ jsx(Label, { className: "text-xs font-bold uppercase tracking-wider text-muted-foreground", children: "Full Name" }),
                     /* @__PURE__ */ jsx(
                       Input,
                       {
-                        className: "h-12 rounded-xl",
+                        className: "h-11 rounded-xl bg-background",
                         value: addressForm.data.full_name,
                         onChange: (e) => addressForm.setData(
                           "full_name",
@@ -843,12 +824,12 @@ function MyAccount(props) {
                   ] })
                 ] }),
                 /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-2 gap-4", children: [
-                  /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
-                    /* @__PURE__ */ jsx(Label, { className: "text-[10px] font-black uppercase tracking-widest text-muted-foreground", children: "Phone" }),
+                  /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
+                    /* @__PURE__ */ jsx(Label, { className: "text-xs font-bold uppercase tracking-wider text-muted-foreground", children: "Phone" }),
                     /* @__PURE__ */ jsx(
                       Input,
                       {
-                        className: "h-12 rounded-xl",
+                        className: "h-11 rounded-xl bg-background",
                         value: addressForm.data.phone,
                         onChange: (e) => addressForm.setData(
                           "phone",
@@ -858,12 +839,12 @@ function MyAccount(props) {
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
-                    /* @__PURE__ */ jsx(Label, { className: "text-[10px] font-black uppercase tracking-widest text-muted-foreground", children: "Email (Optional)" }),
+                  /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
+                    /* @__PURE__ */ jsx(Label, { className: "text-xs font-bold uppercase tracking-wider text-muted-foreground", children: "Email (Optional)" }),
                     /* @__PURE__ */ jsx(
                       Input,
                       {
-                        className: "h-12 rounded-xl",
+                        className: "h-11 rounded-xl bg-background",
                         type: "email",
                         value: addressForm.data.email,
                         onChange: (e) => addressForm.setData(
@@ -874,12 +855,12 @@ function MyAccount(props) {
                     )
                   ] })
                 ] }),
-                /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
-                  /* @__PURE__ */ jsx(Label, { className: "text-[10px] font-black uppercase tracking-widest text-muted-foreground", children: "Address Line 1" }),
+                /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
+                  /* @__PURE__ */ jsx(Label, { className: "text-xs font-bold uppercase tracking-wider text-muted-foreground", children: "Address Line 1" }),
                   /* @__PURE__ */ jsx(
                     Input,
                     {
-                      className: "h-12 rounded-xl",
+                      className: "h-11 rounded-xl bg-background",
                       value: addressForm.data.address_line_1,
                       onChange: (e) => addressForm.setData(
                         "address_line_1",
@@ -890,12 +871,12 @@ function MyAccount(props) {
                   )
                 ] }),
                 /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-2 gap-4", children: [
-                  /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
-                    /* @__PURE__ */ jsx(Label, { className: "text-[10px] font-black uppercase tracking-widest text-muted-foreground", children: "City" }),
+                  /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
+                    /* @__PURE__ */ jsx(Label, { className: "text-xs font-bold uppercase tracking-wider text-muted-foreground", children: "City" }),
                     /* @__PURE__ */ jsx(
                       Input,
                       {
-                        className: "h-12 rounded-xl",
+                        className: "h-11 rounded-xl bg-background",
                         value: addressForm.data.city,
                         onChange: (e) => addressForm.setData(
                           "city",
@@ -905,12 +886,12 @@ function MyAccount(props) {
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ jsxs("div", { className: "space-y-2", children: [
-                    /* @__PURE__ */ jsx(Label, { className: "text-[10px] font-black uppercase tracking-widest text-muted-foreground", children: "Postal Code" }),
+                  /* @__PURE__ */ jsxs("div", { className: "space-y-1.5", children: [
+                    /* @__PURE__ */ jsx(Label, { className: "text-xs font-bold uppercase tracking-wider text-muted-foreground", children: "Postal Code" }),
                     /* @__PURE__ */ jsx(
                       Input,
                       {
-                        className: "h-12 rounded-xl",
+                        className: "h-11 rounded-xl bg-background",
                         value: addressForm.data.postal_code,
                         onChange: (e) => addressForm.setData(
                           "postal_code",
@@ -920,13 +901,13 @@ function MyAccount(props) {
                     )
                   ] })
                 ] }),
-                /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 pt-2", children: [
+                /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 pt-1", children: [
                   /* @__PURE__ */ jsx(
                     "input",
                     {
                       type: "checkbox",
                       id: "is_default",
-                      className: "w-4 h-4 rounded border-border text-primary focus:ring-[#FF4E00]",
+                      className: "w-4 h-4 rounded border-border accent-primary",
                       checked: addressForm.data.is_default,
                       onChange: (e) => addressForm.setData(
                         "is_default",
@@ -938,7 +919,7 @@ function MyAccount(props) {
                     Label,
                     {
                       htmlFor: "is_default",
-                      className: "text-xs font-bold text-muted-foreground cursor-pointer",
+                      className: "text-xs font-semibold text-muted-foreground cursor-pointer",
                       children: "Set as default address"
                     }
                   )
@@ -950,7 +931,7 @@ function MyAccount(props) {
                       type: "button",
                       variant: "ghost",
                       onClick: () => setIsAddressModalOpen(false),
-                      className: "flex-1 h-12 rounded-xl font-black uppercase tracking-widest text-xs",
+                      className: "flex-1 h-11 rounded-xl font-bold uppercase tracking-wider text-xs",
                       children: "Cancel"
                     }
                   ),
@@ -958,7 +939,7 @@ function MyAccount(props) {
                     Button,
                     {
                       disabled: addressForm.processing,
-                      className: "flex-1 h-12 bg-black hover:bg-primary text-white rounded-xl font-black uppercase tracking-widest text-xs transition-all",
+                      className: "flex-1 h-11 bg-[#111315] hover:bg-primary text-white rounded-xl font-bold uppercase tracking-wider text-xs transition-colors",
                       children: [
                         editingAddress ? "Update" : "Save",
                         " Address"
@@ -972,17 +953,17 @@ function MyAccount(props) {
         ] })
       }
     ),
-    /* @__PURE__ */ jsx(Dialog, { open: cancelModalOpen, onOpenChange: setCancelModalOpen, children: /* @__PURE__ */ jsxs(DialogContent, { className: "sm:max-w-[425px]", children: [
-      /* @__PURE__ */ jsx(DialogHeader, { children: /* @__PURE__ */ jsxs(DialogTitle, { className: "text-xl font-black italic uppercase", children: [
+    /* @__PURE__ */ jsx(Dialog, { open: cancelModalOpen, onOpenChange: setCancelModalOpen, children: /* @__PURE__ */ jsxs(DialogContent, { className: "sm:max-w-[425px] rounded-2xl", children: [
+      /* @__PURE__ */ jsx(DialogHeader, { children: /* @__PURE__ */ jsxs(DialogTitle, { className: "text-xl font-extrabold", children: [
         "Cancel ",
         /* @__PURE__ */ jsx("span", { className: "text-primary", children: "Order" })
       ] }) }),
-      /* @__PURE__ */ jsxs("div", { className: "py-4", children: [
+      /* @__PURE__ */ jsxs("div", { className: "py-3", children: [
         /* @__PURE__ */ jsx(
           Label,
           {
             htmlFor: "reason",
-            className: "text-xs font-black uppercase tracking-widest text-muted-foreground mb-2 block",
+            className: "text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2 block",
             children: "Reason for Cancellation"
           }
         ),
@@ -993,26 +974,26 @@ function MyAccount(props) {
             placeholder: "Please tell us why you want to cancel...",
             value: cancelReason,
             onChange: (e) => setCancelReason(e.target.value),
-            className: "h-32 rounded-2xl border-border focus:border-primary focus:ring-[#FF4E00]/10 transition-all font-medium text-sm"
+            className: "h-28 rounded-xl border-border focus:border-primary text-sm"
           }
         )
       ] }),
-      /* @__PURE__ */ jsxs(DialogFooter, { className: "gap-2 sm:gap-0", children: [
+      /* @__PURE__ */ jsxs(DialogFooter, { className: "gap-2 sm:gap-2", children: [
         /* @__PURE__ */ jsx(
           Button,
           {
             variant: "ghost",
             onClick: () => setCancelModalOpen(false),
-            className: "font-bold text-xs uppercase tracking-widest rounded-xl h-12",
-            children: "Wait, Keep it"
+            className: "font-bold text-xs uppercase tracking-wider rounded-xl h-11",
+            children: "Keep Order"
           }
         ),
         /* @__PURE__ */ jsx(
           Button,
           {
             onClick: submitCancellation,
-            className: "bg-black hover:bg-red-600 text-white font-black text-xs uppercase tracking-widest rounded-xl h-12 transition-all px-8",
-            children: "Cancel Order"
+            className: "bg-primary hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl h-11 px-6",
+            children: "Confirm Cancel"
           }
         )
       ] })

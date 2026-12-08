@@ -1,26 +1,23 @@
 import { useState } from "react";
-import { Head, Link } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
 import {
     ChevronLeft,
     Package,
-    Calendar,
     CreditCard,
     MapPin,
     Phone,
     Mail,
-    User,
     CheckCircle2,
     Clock,
     Truck,
     AlertCircle,
+    Download,
 } from "lucide-react";
 import { ShopLayout } from "@/Layouts/ShopLayout";
+import { SeoHead } from "@/components/seo/SeoHead";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-
-import { router } from "@inertiajs/react";
-import { useToast } from "@/hooks/use-toast";
 import {
     Dialog,
     DialogContent,
@@ -72,17 +69,17 @@ export default function OrderDetails({ order }: Props) {
         switch (status?.toLowerCase()) {
             case "delivered":
             case "completed":
-                return "bg-green-100 text-green-700 border-green-200";
+                return "bg-emerald-50 text-emerald-700 border-emerald-200";
             case "shipped":
-                return "bg-purple-100 text-purple-700 border-purple-200";
+                return "bg-indigo-50 text-indigo-700 border-indigo-200";
             case "processing":
-                return "bg-blue-100 text-blue-700 border-blue-200";
+                return "bg-blue-50 text-blue-700 border-blue-200";
             case "pending":
-                return "bg-orange-100 text-orange-700 border-orange-200";
+                return "bg-amber-50 text-amber-700 border-amber-200";
             case "cancelled":
-                return "bg-red-100 text-red-700 border-red-200";
+                return "bg-red-50 text-red-700 border-red-200";
             default:
-                return "bg-muted/80 text-card-foreground border-border";
+                return "bg-muted text-foreground border-border";
         }
     };
 
@@ -90,21 +87,19 @@ export default function OrderDetails({ order }: Props) {
         switch (status?.toLowerCase()) {
             case "delivered":
             case "completed":
-                return <CheckCircle2 className="h-5 w-5 text-green-600" />;
+                return <CheckCircle2 className="h-4 w-4 text-emerald-600" />;
             case "shipped":
-                return <Truck className="h-5 w-5 text-purple-600" />;
+                return <Truck className="h-4 w-4 text-indigo-600" />;
             case "processing":
-                return <Package className="h-5 w-5 text-blue-600" />;
+                return <Package className="h-4 w-4 text-blue-600" />;
             case "pending":
-                return <Clock className="h-5 w-5 text-orange-600" />;
+                return <Clock className="h-4 w-4 text-amber-600" />;
             case "cancelled":
-                return <AlertCircle className="h-5 w-5 text-red-600" />;
+                return <AlertCircle className="h-4 w-4 text-red-600" />;
             default:
-                return <Package className="h-5 w-5 text-muted-foreground" />;
+                return <Package className="h-4 w-4 text-muted-foreground" />;
         }
     };
-
-    const { toast } = useToast();
 
     const [cancelModalOpen, setCancelModalOpen] = useState(false);
     const [cancelReason, setCancelReason] = useState("");
@@ -114,9 +109,7 @@ export default function OrderDetails({ order }: Props) {
     };
 
     const submitCancellation = () => {
-        if (!cancelReason.trim()) {
-            return;
-        }
+        if (!cancelReason.trim()) return;
 
         router.post(
             route("account.orders.cancel", order.id),
@@ -128,7 +121,7 @@ export default function OrderDetails({ order }: Props) {
                     setCancelModalOpen(false);
                     setCancelReason("");
                 },
-                onError: (errors) => {},
+                onError: () => {},
             },
         );
     };
@@ -145,40 +138,41 @@ export default function OrderDetails({ order }: Props) {
 
     return (
         <ShopLayout>
-            <Head title={`Order ${order.order_number} | CarMart`} />
+            <SeoHead
+                title={`Order ${order.order_number} | CarMart`}
+                robots="noindex, nofollow"
+            />
 
-            <div className="bg-muted/50 py-12 px-4 md:px-8 min-h-screen">
-                <div className="max-w-7xl mx-auto">
-                    {/* Header */}
-                    <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-background py-8 md:py-12 px-4 md:px-6 min-h-[75vh]">
+                <div className="max-w-7xl mx-auto space-y-6">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card rounded-2xl border border-border p-5 md:p-6 shadow-sm">
                         <div>
                             <Link
                                 href={route("account.index")}
-                                className="inline-flex items-center gap-2 text-sm font-bold text-muted-foreground hover:text-primary transition-colors mb-4 uppercase tracking-widest"
+                                className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-primary transition-colors mb-2 uppercase tracking-wider"
                             >
-                                <ChevronLeft className="h-4 w-4" /> Back to
-                                Orders
+                                <ChevronLeft className="h-4 w-4" />
+                                Back to Orders
                             </Link>
-                            <h1 className="text-4xl font-black italic uppercase italic">
-                                Order{" "}
-                                <span className="text-primary">Details</span>
+                            <h1 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
+                                Order #{order.order_number}
                             </h1>
-                            <p className="text-muted-foreground font-medium mt-1">
-                                Summary of Order #{order.order_number}
+                            <p className="text-muted-foreground text-xs md:text-sm mt-0.5">
+                                Placed on {formatDate(order.created_at)}
                             </p>
                         </div>
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-3">
                             {order.status.toLowerCase() === "pending" && (
                                 <Button
                                     onClick={handleCancelOrder}
                                     variant="outline"
-                                    className="rounded-full border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 font-black text-[10px] uppercase tracking-widest h-9 px-6 transition-all shadow-sm"
+                                    className="rounded-xl border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 font-bold text-xs uppercase tracking-wider h-10 px-5 transition-all"
                                 >
                                     Cancel Order
                                 </Button>
                             )}
                             <span
-                                className={`px-5 py-2 rounded-full text-xs font-black uppercase tracking-widest border flex items-center gap-2 ${getStatusColor(order.status)}`}
+                                className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border flex items-center gap-2 ${getStatusColor(order.status)}`}
                             >
                                 {getStatusIcon(order.status)}
                                 {order.status}
@@ -188,77 +182,89 @@ export default function OrderDetails({ order }: Props) {
 
                     {order.status.toLowerCase() === "cancelled" &&
                         order.cancel_reason && (
-                            <div className="mb-8 bg-red-50 border border-red-100 rounded-[2rem] p-6 flex items-start gap-4">
+                            <div className="mb-6 bg-red-50 border border-red-200 rounded-2xl p-5 flex items-start gap-4">
                                 <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center shrink-0">
                                     <AlertCircle className="h-5 w-5 text-red-600" />
                                 </div>
                                 <div>
-                                    <h3 className="font-black text-red-900 text-sm uppercase italic mb-1">
+                                    <h3 className="font-bold text-red-900 text-sm mb-1">
                                         Cancellation Reason
                                         {order.canceller && (
-                                            <span className="text-[10px] font-bold text-red-500 normal-case ml-2 italic">
-                                                (Cancelled by:{" "}
+                                            <span className="text-xs font-medium text-red-600 ml-2">
+                                                (Cancelled by{" "}
                                                 {order.canceller.name})
                                             </span>
                                         )}
                                     </h3>
-                                    <p className="text-red-700 text-sm font-medium leading-relaxed">
+                                    <p className="text-red-700 text-sm leading-relaxed">
                                         "{order.cancel_reason}"
                                     </p>
                                 </div>
                             </div>
                         )}
 
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                        {/* Order Info */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                        {/* Order Items & Shipping/Payment */}
                         <div className="lg:col-span-8 space-y-6">
-                            {/* Items Card */}
-                            <div className="bg-card rounded-[2.5rem] shadow-sm border border-border p-8 overflow-hidden">
-                                <h2 className="text-xl font-black italic uppercase mb-6 flex items-center gap-3">
-                                    <div className="w-9 h-9 rounded-xl bg-orange-50 flex items-center justify-center">
-                                        <Package className="h-5 w-5 text-primary" />
+                            <div className="bg-card rounded-2xl shadow-sm border border-border p-6 md:p-8">
+                                <h2 className="text-lg font-extrabold text-foreground mb-6 pb-4 border-b border-border flex items-center gap-3">
+                                    <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
+                                        <Package className="h-4 w-4 text-primary" />
                                     </div>
                                     Order Items
                                 </h2>
 
-                                <div className="space-y-6">
-                                    {order.items.map((item) => (
-                                        <div
-                                            key={item.id}
-                                            className="flex gap-4 md:gap-6 items-center"
-                                        >
-                                            <Link
-                                                href={route("shop.product.show", item.product?.slug)}
-                                                className="w-20 h-20 bg-muted rounded-2xl overflow-hidden border border-border shrink-0 hover:border-primary transition-colors"
+                                <div className="space-y-5">
+                                    {order.items.map((item) => {
+                                        const productUrl = item.product?.slug
+                                            ? route(
+                                                  "shop.product.show",
+                                                  item.product.slug,
+                                              )
+                                            : "#";
+                                        const imgPath = item.product
+                                            ?.primary_image?.image_path
+                                            ? item.product.primary_image.image_path.startsWith(
+                                                  "http",
+                                              ) ||
+                                              item.product.primary_image.image_path.startsWith(
+                                                  "/storage/",
+                                              )
+                                                ? item.product.primary_image
+                                                      .image_path
+                                                : `/storage/${item.product.primary_image.image_path}`
+                                            : `https://placehold.co/200x200/f4f5f7/111315?text=${encodeURIComponent(item.product_name[0] || "P")}`;
+
+                                        return (
+                                            <div
+                                                key={item.id}
+                                                className="flex gap-4 md:gap-5 items-center"
                                             >
-                                                <img
-                                                    src={
-                                                        item.product?.primary_image?.image_path
-                                                            ? (item.product.primary_image.image_path.startsWith("http") || item.product.primary_image.image_path.startsWith("/storage/"))
-                                                                ? item.product.primary_image.image_path
-                                                                : `/storage/${item.product.primary_image.image_path}`
-                                                            : `https://placehold.co/200x200?text=${item.product_name[0]}`
-                                                    }
-                                                    alt={item.product_name}
-                                                    className="w-full h-full object-contain p-2"
-                                                />
-                                            </Link>
-                                            <div className="flex-1">
                                                 <Link
-                                                    href={route("shop.product.show", item.product?.slug)}
-                                                    className="hover:text-primary transition-colors"
+                                                    href={productUrl}
+                                                    className="w-18 h-18 md:w-20 md:h-20 bg-background rounded-xl overflow-hidden border border-border shrink-0 hover:border-primary transition-colors p-2"
                                                 >
-                                                    <h4 className="font-black text-foreground leading-tight mb-1">
-                                                        {item.product_name}
-                                                    </h4>
+                                                    <img
+                                                        src={imgPath}
+                                                        alt={item.product_name}
+                                                        className="w-full h-full object-contain"
+                                                    />
                                                 </Link>
-                                                {item.variant_name && (
-                                                    <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
-                                                        {item.variant_name}
-                                                    </p>
-                                                )}
-                                                <div className="flex items-center gap-4 mt-2">
-                                                    <p className="text-xs font-bold text-muted-foreground italic">
+                                                <div className="flex-1 min-w-0">
+                                                    <Link
+                                                        href={productUrl}
+                                                        className="hover:text-primary transition-colors"
+                                                    >
+                                                        <h4 className="font-bold text-foreground leading-snug mb-1 truncate">
+                                                            {item.product_name}
+                                                        </h4>
+                                                    </Link>
+                                                    {item.variant_name && (
+                                                        <p className="text-xs font-medium text-muted-foreground">
+                                                            {item.variant_name}
+                                                        </p>
+                                                    )}
+                                                    <p className="text-xs font-semibold text-muted-foreground mt-1">
                                                         ৳
                                                         {parseFloat(
                                                             item.unit_price,
@@ -266,39 +272,39 @@ export default function OrderDetails({ order }: Props) {
                                                         × {item.quantity}
                                                     </p>
                                                 </div>
+                                                <div className="text-right shrink-0">
+                                                    <p className="font-extrabold text-foreground">
+                                                        ৳
+                                                        {parseFloat(
+                                                            item.total_price,
+                                                        ).toLocaleString()}
+                                                    </p>
+                                                </div>
                                             </div>
-                                            <div className="text-right">
-                                                <p className="font-black text-foreground">
-                                                    ৳
-                                                    {parseFloat(
-                                                        item.total_price,
-                                                    ).toLocaleString()}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    ))}
+                                        );
+                                    })}
                                 </div>
 
-                                <Separator className="my-8" />
+                                <Separator className="my-6" />
 
-                                <div className="space-y-3">
-                                    <div className="flex justify-between text-muted-foreground font-bold uppercase text-[10px] tracking-widest">
+                                <div className="space-y-2.5 text-sm">
+                                    <div className="flex justify-between text-muted-foreground">
                                         <span>Subtotal</span>
-                                        <span className="text-foreground">
+                                        <span className="font-bold text-foreground">
                                             ৳
                                             {parseFloat(
                                                 order.subtotal,
                                             ).toLocaleString()}
                                         </span>
                                     </div>
-                                    <div className="flex justify-between text-muted-foreground font-bold uppercase text-[10px] tracking-widest">
+                                    <div className="flex justify-between text-muted-foreground">
                                         <span>Delivery Fee</span>
-                                        <span className="text-green-600">
+                                        <span className="font-bold text-emerald-600">
                                             FREE
                                         </span>
                                     </div>
-                                    <div className="flex justify-between items-center pt-2">
-                                        <span className="text-lg font-black italic uppercase">
+                                    <div className="flex justify-between items-baseline pt-3 border-t border-border">
+                                        <span className="text-base font-bold text-foreground">
                                             Total
                                         </span>
                                         <span className="text-2xl font-black text-primary">
@@ -311,48 +317,53 @@ export default function OrderDetails({ order }: Props) {
                                 </div>
                             </div>
 
-                            {/* Additional Details */}
+                            {/* Shipping & Payment Cards */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="bg-card rounded-[2rem] shadow-sm border border-border p-8">
-                                    <h3 className="text-sm font-black uppercase tracking-widest text-primary mb-4 flex items-center gap-2">
-                                        <MapPin className="h-4 w-4" /> Shipping
-                                        Address
+                                <div className="bg-card rounded-2xl shadow-sm border border-border p-6">
+                                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-primary mb-3 flex items-center gap-2">
+                                        <MapPin className="h-4 w-4" />
+                                        Shipping Address
                                     </h3>
-                                    <p className="text-sm font-bold text-card-foreground leading-relaxed italic">
+                                    <p className="text-sm font-semibold text-foreground leading-relaxed">
                                         {order.customer_name}
                                         <br />
-                                        {order.shipping_address}
+                                        <span className="font-normal text-muted-foreground">
+                                            {order.shipping_address}
+                                        </span>
                                         <br />
-                                        {order.customer_phone}
+                                        <span className="text-xs font-bold text-foreground mt-1 inline-block">
+                                            {order.customer_phone}
+                                        </span>
                                     </p>
                                 </div>
-                                <div className="bg-card rounded-[2rem] shadow-sm border border-border p-8">
-                                    <h3 className="text-sm font-black uppercase tracking-widest text-primary mb-4 flex items-center gap-2">
-                                        <CreditCard className="h-4 w-4" />{" "}
+
+                                <div className="bg-card rounded-2xl shadow-sm border border-border p-6">
+                                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-primary mb-3 flex items-center gap-2">
+                                        <CreditCard className="h-4 w-4" />
                                         Payment Info
                                     </h3>
-                                    <div className="space-y-4">
+                                    <div className="space-y-3">
                                         <div>
-                                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">
+                                            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-0.5">
                                                 Method
                                             </p>
-                                            <p className="text-sm font-bold text-card-foreground uppercase italic">
+                                            <p className="text-sm font-bold text-foreground">
                                                 {order.payment_method === "cod"
                                                     ? "Cash on Delivery"
                                                     : "Online Payment"}
                                             </p>
                                         </div>
                                         <div>
-                                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">
+                                            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1">
                                                 Status
                                             </p>
                                             <Badge
                                                 variant="outline"
-                                                className={`rounded-full px-3 py-1 font-black text-[9px] uppercase tracking-widest ${
+                                                className={`rounded-full px-3 py-0.5 font-bold text-[10px] uppercase tracking-wider ${
                                                     order.payment_status ===
                                                     "paid"
-                                                        ? "bg-green-50 text-green-700 border-green-100"
-                                                        : "bg-orange-50 text-orange-700 border-orange-100"
+                                                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                                        : "bg-amber-50 text-amber-700 border-amber-200"
                                                 }`}
                                             >
                                                 {order.payment_status}
@@ -363,25 +374,26 @@ export default function OrderDetails({ order }: Props) {
                             </div>
                         </div>
 
-                        {/* Sidebar Info */}
+                        {/* Sidebar Timeline & Support */}
                         <div className="lg:col-span-4 space-y-6">
-                            <div className="bg-card rounded-[2.5rem] shadow-sm border border-border p-8">
-                                <h3 className="text-sm font-black uppercase tracking-widest text-muted-foreground mb-6 italic">
+                            <div className="bg-card rounded-2xl shadow-sm border border-border p-6 md:p-7">
+                                <h3 className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground mb-6">
                                     Order Timeline
                                 </h3>
-                                <div className="space-y-8 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-muted/80">
-                                    <div className="relative pl-10">
-                                        <div className="absolute left-0 top-1 w-6 h-6 rounded-full bg-green-500 border-4 border-white shadow-sm" />
-                                        <p className="text-xs font-black uppercase tracking-tight text-foreground italic">
+                                <div className="space-y-7 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-border">
+                                    <div className="relative pl-9">
+                                        <div className="absolute left-0 top-1 w-6 h-6 rounded-full bg-emerald-500 border-4 border-card shadow-xs" />
+                                        <p className="text-xs font-bold uppercase tracking-wide text-foreground">
                                             Order Placed
                                         </p>
-                                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">
+                                        <p className="text-[11px] text-muted-foreground mt-0.5">
                                             {formatDate(order.created_at)}
                                         </p>
                                     </div>
-                                    <div className="relative pl-10">
+
+                                    <div className="relative pl-9">
                                         <div
-                                            className={`absolute left-0 top-1 w-6 h-6 rounded-full border-4 border-white shadow-sm ${
+                                            className={`absolute left-0 top-1 w-6 h-6 rounded-full border-4 border-card shadow-xs ${
                                                 [
                                                     "processing",
                                                     "shipped",
@@ -390,17 +402,14 @@ export default function OrderDetails({ order }: Props) {
                                                 ].includes(
                                                     order.status.toLowerCase(),
                                                 )
-                                                    ? "bg-green-500"
-                                                    : order.status.toLowerCase() ===
-                                                        "cancelled"
-                                                      ? "bg-gray-200"
-                                                      : "bg-gray-200"
+                                                    ? "bg-emerald-500"
+                                                    : "bg-border"
                                             }`}
                                         />
-                                        <p className="text-xs font-black uppercase tracking-tight text-foreground italic">
+                                        <p className="text-xs font-bold uppercase tracking-wide text-foreground">
                                             Processing
                                         </p>
-                                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">
+                                        <p className="text-[11px] text-muted-foreground mt-0.5">
                                             {[
                                                 "processing",
                                                 "shipped",
@@ -409,16 +418,17 @@ export default function OrderDetails({ order }: Props) {
                                             ].includes(
                                                 order.status.toLowerCase(),
                                             )
-                                                ? "On Progress"
+                                                ? "In Progress"
                                                 : order.status.toLowerCase() ===
                                                     "cancelled"
                                                   ? "Cancelled"
                                                   : "Waiting"}
                                         </p>
                                     </div>
-                                    <div className="relative pl-10">
+
+                                    <div className="relative pl-9">
                                         <div
-                                            className={`absolute left-0 top-1 w-6 h-6 rounded-full border-4 border-white shadow-sm ${
+                                            className={`absolute left-0 top-1 w-6 h-6 rounded-full border-4 border-card shadow-xs ${
                                                 [
                                                     "shipped",
                                                     "delivered",
@@ -426,14 +436,14 @@ export default function OrderDetails({ order }: Props) {
                                                 ].includes(
                                                     order.status.toLowerCase(),
                                                 )
-                                                    ? "bg-green-500"
-                                                    : "bg-gray-200"
+                                                    ? "bg-emerald-500"
+                                                    : "bg-border"
                                             }`}
                                         />
-                                        <p className="text-xs font-black uppercase tracking-tight text-foreground italic">
+                                        <p className="text-xs font-bold uppercase tracking-wide text-foreground">
                                             Shipped
                                         </p>
-                                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">
+                                        <p className="text-[11px] text-muted-foreground mt-0.5">
                                             {[
                                                 "shipped",
                                                 "delivered",
@@ -445,29 +455,30 @@ export default function OrderDetails({ order }: Props) {
                                                 : "Waiting"}
                                         </p>
                                     </div>
-                                    <div className="relative pl-10">
+
+                                    <div className="relative pl-9">
                                         <div
-                                            className={`absolute left-0 top-1 w-6 h-6 rounded-full border-4 border-white shadow-sm ${
+                                            className={`absolute left-0 top-1 w-6 h-6 rounded-full border-4 border-card shadow-xs ${
                                                 [
                                                     "delivered",
                                                     "completed",
                                                 ].includes(
                                                     order.status.toLowerCase(),
                                                 )
-                                                    ? "bg-green-500"
+                                                    ? "bg-emerald-500"
                                                     : order.status.toLowerCase() ===
                                                         "cancelled"
                                                       ? "bg-red-500"
-                                                      : "bg-gray-200"
+                                                      : "bg-border"
                                             }`}
                                         />
-                                        <p className="text-xs font-black uppercase tracking-tight text-foreground italic">
+                                        <p className="text-xs font-bold uppercase tracking-wide text-foreground">
                                             {order.status.toLowerCase() ===
                                             "cancelled"
                                                 ? "Cancelled"
                                                 : "Delivered"}
                                         </p>
-                                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">
+                                        <p className="text-[11px] text-muted-foreground mt-0.5">
                                             {order.status.toLowerCase() ===
                                             "cancelled"
                                                 ? "Order Cancelled"
@@ -482,6 +493,7 @@ export default function OrderDetails({ order }: Props) {
                                         </p>
                                     </div>
                                 </div>
+
                                 <Button
                                     onClick={() => {
                                         window.location.href = route(
@@ -489,35 +501,29 @@ export default function OrderDetails({ order }: Props) {
                                             order.id,
                                         );
                                     }}
-                                    className="w-full mt-10 bg-black hover:bg-primary text-white py-6 rounded-2xl font-black transition-all group overflow-hidden relative"
+                                    className="w-full mt-8 h-12 bg-[#111315] hover:bg-primary text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
                                 >
-                                    <span className="relative z-10 flex items-center justify-center gap-2">
-                                        DOWNLOAD INVOICE{" "}
-                                        <Package className="h-4 w-4" />
-                                    </span>
+                                    <Download className="h-4 w-4" />
+                                    Download Invoice
                                 </Button>
                             </div>
 
-                            <div className="bg-orange-50 rounded-[2.5rem] p-8 border border-orange-100">
-                                <h4 className="font-black text-foreground text-sm uppercase italic mb-2">
+                            <div className="bg-[#111315] text-white rounded-2xl p-6 md:p-7 border border-white/10">
+                                <h4 className="font-bold text-white text-sm uppercase tracking-wider mb-2">
                                     Need Help?
                                 </h4>
-                                <p className="text-xs text-muted-foreground font-medium leading-relaxed mb-6">
+                                <p className="text-xs text-white/70 leading-relaxed mb-5">
                                     If you have any questions regarding your
-                                    order, please contact our support team.
+                                    order, please reach out to our support studio.
                                 </p>
-                                <div className="space-y-3">
-                                    <div className="flex items-center gap-3 text-card-foreground">
+                                <div className="space-y-3 text-xs font-semibold">
+                                    <div className="flex items-center gap-2.5 text-white/90">
                                         <Phone className="h-4 w-4 text-primary" />
-                                        <span className="text-xs font-black">
-                                            +880 1XXX-XXXXXX
-                                        </span>
+                                        <span>+880 1XXX-XXXXXX</span>
                                     </div>
-                                    <div className="flex items-center gap-3 text-card-foreground">
+                                    <div className="flex items-center gap-2.5 text-white/90">
                                         <Mail className="h-4 w-4 text-primary" />
-                                        <span className="text-xs font-black">
-                                            support@carmart.com
-                                        </span>
+                                        <span>support@carmart.com</span>
                                     </div>
                                 </div>
                             </div>
@@ -527,16 +533,17 @@ export default function OrderDetails({ order }: Props) {
             </div>
 
             <Dialog open={cancelModalOpen} onOpenChange={setCancelModalOpen}>
-                <DialogContent className="sm:max-w-[425px]">
+                <DialogContent className="sm:max-w-[425px] rounded-2xl">
                     <DialogHeader>
-                        <DialogTitle className="text-xl font-black italic uppercase">
-                            Cancel <span className="text-primary">Order</span>
+                        <DialogTitle className="text-xl font-extrabold">
+                            Cancel{" "}
+                            <span className="text-primary">Order</span>
                         </DialogTitle>
                     </DialogHeader>
-                    <div className="py-4">
+                    <div className="py-3">
                         <Label
                             htmlFor="reason"
-                            className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-2 block"
+                            className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2 block"
                         >
                             Reason for Cancellation
                         </Label>
@@ -545,22 +552,22 @@ export default function OrderDetails({ order }: Props) {
                             placeholder="Please tell us why you want to cancel..."
                             value={cancelReason}
                             onChange={(e) => setCancelReason(e.target.value)}
-                            className="h-32 rounded-2xl border-border focus:border-primary focus:ring-[#FF4E00]/10 transition-all font-medium text-sm"
+                            className="h-28 rounded-xl border-border focus:border-primary text-sm"
                         />
                     </div>
-                    <DialogFooter className="gap-2 sm:gap-0">
+                    <DialogFooter className="gap-2 sm:gap-2">
                         <Button
                             variant="ghost"
                             onClick={() => setCancelModalOpen(false)}
-                            className="font-bold text-xs uppercase tracking-widest rounded-xl h-12"
+                            className="font-bold text-xs uppercase tracking-wider rounded-xl h-11"
                         >
-                            Wait, Keep it
+                            Keep Order
                         </Button>
                         <Button
                             onClick={submitCancellation}
-                            className="bg-black hover:bg-red-600 text-white font-black text-xs uppercase tracking-widest rounded-xl h-12 transition-all px-8"
+                            className="bg-primary hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl h-11 px-6"
                         >
-                            Cancel Order
+                            Confirm Cancel
                         </Button>
                     </DialogFooter>
                 </DialogContent>

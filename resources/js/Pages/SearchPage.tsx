@@ -9,7 +9,6 @@ import {
     Check,
     SlidersHorizontal,
     ArrowUpDown,
-    ArrowDownWideNarrow,
     Filter,
 } from "lucide-react";
 import {
@@ -130,20 +129,26 @@ const SearchPage = ({
         setMinPrice("");
         setMaxPrice("");
         setSelectedBrands([]);
-        router.get(route("shop.search"), { q: searchTerm }, {
-            preserveState: false,
-            preserveScroll: true,
-        });
+        router.get(
+            route("shop.search"),
+            { q: searchTerm },
+            {
+                preserveState: false,
+                preserveScroll: true,
+            },
+        );
     };
 
     const filterContent = (
-        <div className="space-y-8">
-            {/* Clear All Filters Button */}
-            {(filters?.min_price || filters?.max_price || filters?.brands || filters?.category) && (
+        <div className="space-y-6">
+            {(filters?.min_price ||
+                filters?.max_price ||
+                filters?.brands ||
+                filters?.category) && (
                 <Button
                     variant="ghost"
                     onClick={clearFilters}
-                    className="w-full flex items-center justify-center gap-2 text-red-500 hover:text-red-600 hover:bg-red-50 font-bold border border-red-100 rounded-xl py-6"
+                    className="w-full flex items-center justify-center gap-2 text-primary hover:text-primary hover:bg-primary/5 font-bold border border-primary/20 rounded-xl py-2.5"
                 >
                     Clear All Filters
                 </Button>
@@ -151,10 +156,10 @@ const SearchPage = ({
 
             {/* Category Filter */}
             <div>
-                <h3 className="text-lg font-black text-foreground uppercase tracking-tight mb-4 border-b pb-2">
+                <h3 className="text-xs font-extrabold text-foreground uppercase tracking-wider mb-3 pb-2 border-b border-border">
                     Categories
                 </h3>
-                <div className="grid grid-cols-1 gap-2 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
+                <div className="grid grid-cols-1 gap-1 max-h-60 overflow-y-auto pr-1 custom-scrollbar">
                     {filterCategories?.map((cat: any) => (
                         <Link
                             key={cat.id}
@@ -163,10 +168,10 @@ const SearchPage = ({
                                 category: cat.slug,
                                 q: searchTerm,
                             })}
-                            className={`block w-full text-left px-3 py-2 rounded-lg text-sm font-bold transition-all ${
+                            className={`block w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                                 filters?.category === cat.slug
-                                    ? "bg-primary/10 text-primary"
-                                    : "text-muted-foreground hover:bg-muted/80 hover:text-primary"
+                                    ? "bg-primary/10 text-primary font-semibold"
+                                    : "text-muted-foreground hover:bg-background hover:text-primary"
                             }`}
                         >
                             {cat.name}
@@ -179,7 +184,7 @@ const SearchPage = ({
                                 category: undefined,
                                 q: searchTerm,
                             })}
-                            className="block w-full text-left mt-2 px-3 py-2 rounded-lg text-sm font-bold text-red-500 hover:bg-red-50 transition-all"
+                            className="block w-full text-left mt-2 px-3 py-2 rounded-lg text-xs font-bold text-primary hover:bg-primary/5 transition-all"
                         >
                             Clear Category Filter
                         </Link>
@@ -189,10 +194,10 @@ const SearchPage = ({
 
             {/* Price Filter */}
             <div>
-                <h3 className="text-lg font-black text-foreground uppercase tracking-tight mb-4 border-b pb-2">
+                <h3 className="text-xs font-extrabold text-foreground uppercase tracking-wider mb-3 pb-2 border-b border-border">
                     Price Range
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-3">
                     <div className="flex items-center gap-2">
                         <div className="relative flex-1">
                             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xs font-bold">
@@ -203,12 +208,10 @@ const SearchPage = ({
                                 placeholder="Min"
                                 value={minPrice}
                                 onChange={(e) => setMinPrice(e.target.value)}
-                                className="w-full pl-7 pr-3 py-2 border-border rounded-lg text-sm focus:ring-primary focus:border-primary bg-muted/30"
+                                className="w-full pl-7 pr-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:border-primary bg-background"
                             />
                         </div>
-                        <span className="text-muted-foreground font-bold">
-                            -
-                        </span>
+                        <span className="text-muted-foreground font-bold">-</span>
                         <div className="relative flex-1">
                             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xs font-bold">
                                 ৳
@@ -218,13 +221,13 @@ const SearchPage = ({
                                 placeholder="Max"
                                 value={maxPrice}
                                 onChange={(e) => setMaxPrice(e.target.value)}
-                                className="w-full pl-7 pr-3 py-2 border-border rounded-lg text-sm focus:ring-primary focus:border-primary bg-muted/30"
+                                className="w-full pl-7 pr-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:border-primary bg-background"
                             />
                         </div>
                     </div>
                     <Button
                         onClick={applyFilters}
-                        className="w-full bg-primary text-white py-2.5 rounded-lg text-sm font-black hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+                        className="w-full bg-primary text-white py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-primary/90 transition-all"
                     >
                         Filter Results
                     </Button>
@@ -232,43 +235,45 @@ const SearchPage = ({
             </div>
 
             {/* Brand Filter */}
-            <div>
-                <h3 className="text-lg font-black text-foreground uppercase tracking-tight mb-4 border-b pb-2">
-                    Brands
-                </h3>
-                <div className="space-y-1 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
-                    {brands.map((brand) => (
-                        <label
-                            key={brand.id}
-                            className="flex items-center justify-between p-2 rounded-lg hover:bg-muted transition-colors cursor-pointer group"
-                        >
-                            <span className="text-sm font-bold text-muted-foreground group-hover:text-primary transition-colors">
-                                {brand.name}
-                            </span>
-                            <div className="relative">
-                                <input
-                                    type="checkbox"
-                                    checked={selectedBrands.includes(
-                                        brand.id.toString(),
-                                    )}
-                                    onChange={() =>
-                                        handleBrandChange(brand.id.toString())
-                                    }
-                                    className="peer hidden"
-                                />
-                                <div className="w-5 h-5 border-2 border-border rounded-md peer-checked:bg-primary peer-checked:border-primary transition-all" />
-                                <Check className="h-3.5 w-3.5 text-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 peer-checked:opacity-100 transition-opacity" />
-                            </div>
-                        </label>
-                    ))}
+            {brands.length > 0 && (
+                <div>
+                    <h3 className="text-xs font-extrabold text-foreground uppercase tracking-wider mb-3 pb-2 border-b border-border">
+                        Brands
+                    </h3>
+                    <div className="space-y-1 max-h-60 overflow-y-auto pr-1 custom-scrollbar">
+                        {brands.map((brand) => (
+                            <label
+                                key={brand.id}
+                                className="flex items-center justify-between p-2 rounded-lg hover:bg-background transition-colors cursor-pointer group"
+                            >
+                                <span className="text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors">
+                                    {brand.name}
+                                </span>
+                                <div className="relative">
+                                    <input
+                                        type="checkbox"
+                                        checked={selectedBrands.includes(
+                                            brand.id.toString(),
+                                        )}
+                                        onChange={() =>
+                                            handleBrandChange(brand.id.toString())
+                                        }
+                                        className="peer hidden"
+                                    />
+                                    <div className="w-5 h-5 border-2 border-border rounded-md peer-checked:bg-primary peer-checked:border-primary transition-all" />
+                                    <Check className="h-3.5 w-3.5 text-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 peer-checked:opacity-100 transition-opacity" />
+                                </div>
+                            </label>
+                        ))}
+                    </div>
+                    <Button
+                        onClick={applyFilters}
+                        className="w-full mt-3 bg-[#111315] hover:bg-primary text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors"
+                    >
+                        Apply Brands
+                    </Button>
                 </div>
-                <Button
-                    onClick={applyFilters}
-                    className="w-full mt-4 bg-gray-900 text-white font-black hover:bg-gray-800"
-                >
-                    Apply Brands
-                </Button>
-            </div>
+            )}
         </div>
     );
 
@@ -281,51 +286,27 @@ const SearchPage = ({
 
     return (
         <ShopLayout>
-            <SeoHead title={`Search: ${searchTerm} | CarMart`} robots="noindex, follow" />
+            <SeoHead
+                title={`Search: ${searchTerm} | CarMart`}
+                robots="noindex, follow"
+            />
 
-            {/* Desktop Header Section (Hidden on Mobile) */}
-            <div className="hidden lg:block bg-[#F8F9FA] py-8 border-b">
-                <div className="max-w-[100rem] mx-auto px-4">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-                        <Link href="/" className="hover:text-primary">
-                            Home
-                        </Link>
-                        <ChevronRight className="h-4 w-4" />
-                        <span className="text-foreground font-medium">
-                            Search Results
-                        </span>
-                    </div>
-                    <div className="flex flex-col md:flex-row md:items-center gap-4">
-                        <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
-                            <Search className="h-6 w-6 text-primary" />
-                        </div>
-                        <div>
-                            <h1 className="text-2xl md:text-3xl font-black text-foreground uppercase italic tracking-tighter">
-                                {searchTerm
-                                    ? `Results for "${searchTerm}"`
-                                    : "All Products"}
-                            </h1>
-                            <p className="text-muted-foreground font-medium mt-1">
-                                We found {products?.total || 0} great products
-                                for you.
-                            </p>
-                        </div>
-                    </div>
+            {/* Mobile Sticky Header */}
+            <div className="lg:hidden sticky top-16 z-30 bg-card border-b border-border px-4 py-3.5 shadow-sm">
+                <div className="flex items-center justify-between mb-3">
+                    <p className="text-base font-extrabold text-foreground truncate">
+                        {searchTerm ? `Search: ${searchTerm}` : "All Products"}
+                    </p>
+                    <span className="text-xs font-semibold text-muted-foreground shrink-0">
+                        {products?.total || 0} found
+                    </span>
                 </div>
-            </div>
-
-            {/* Mobile Header Section (Sticky) */}
-            <div className="lg:hidden sticky top-16 z-30 bg-card border-b px-4 py-4 shadow-sm transform-gpu translate-z-0">
-                <p className="text-lg font-black text-foreground mb-4">
-                    Search - {searchTerm}
-                </p>
                 <div className="flex items-center gap-3">
-                    {/* Mobile Sort Dropdown */}
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button
                                 variant="outline"
-                                className="flex-1 bg-card border-border text-[#333] font-bold h-10 rounded-lg flex items-center justify-center gap-2"
+                                className="flex-1 bg-card border-border text-foreground font-bold h-10 rounded-xl flex items-center justify-center gap-2"
                             >
                                 Sort <ArrowUpDown className="h-4 w-4" />
                             </Button>
@@ -337,7 +318,11 @@ const SearchPage = ({
                                 <DropdownMenuItem
                                     key={opt.value}
                                     onClick={() => handleSortChange(opt.value)}
-                                    className={`font-bold ${currentSort === opt.value ? "text-primary bg-primary/5" : ""}`}
+                                    className={`font-semibold ${
+                                        currentSort === opt.value
+                                            ? "text-primary bg-primary/5"
+                                            : ""
+                                    }`}
                                 >
                                     {opt.label}
                                 </DropdownMenuItem>
@@ -345,18 +330,21 @@ const SearchPage = ({
                         </DropdownMenuContent>
                     </DropdownMenu>
 
-                    {/* Mobile Filter Sheet */}
                     <Sheet>
                         <SheetTrigger asChild>
-                            <Button className="flex-1 bg-primary hover:bg-primary/90 text-white font-black h-10 rounded-lg flex items-center justify-center gap-2 shadow-lg shadow-orange-100">
+                            <Button className="flex-1 bg-primary hover:bg-primary/90 text-white font-bold h-10 rounded-xl flex items-center justify-center gap-2">
                                 Filter{" "}
                                 <SlidersHorizontal className="h-4 w-4" />
                             </Button>
                         </SheetTrigger>
-                        <SheetContent side="right" className="w-[300px] sm:w-[400px] overflow-y-auto">
+                        <SheetContent
+                            side="right"
+                            className="w-[300px] sm:w-[400px] overflow-y-auto"
+                        >
                             <SheetHeader className="mb-6">
-                                <SheetTitle className="text-left flex items-center gap-2 font-black">
-                                    <Filter className="h-5 w-5 text-primary" /> FILTERS
+                                <SheetTitle className="text-left flex items-center gap-2 font-bold">
+                                    <Filter className="h-5 w-5 text-primary" />
+                                    Filters
                                 </SheetTitle>
                                 <SheetDescription className="text-left">
                                     Refine your search results.
@@ -368,31 +356,39 @@ const SearchPage = ({
                 </div>
             </div>
 
-            <div className="py-6 lg:py-12 bg-card min-h-screen">
+            {/* Platinum Main Search Listing */}
+            <div className="py-8 lg:py-10 bg-background min-h-screen">
                 <div className="max-w-[100rem] mx-auto px-4">
                     <div className="flex flex-col lg:flex-row gap-8">
-                        {/* Sidebar Filters (Hidden on Mobile) */}
                         <aside className="hidden lg:block w-72 shrink-0">
-                            {filterContent}
+                            <div className="bg-card rounded-2xl border border-border p-5 shadow-sm sticky top-24">
+                                {filterContent}
+                            </div>
                         </aside>
 
-                        {/* Main Content */}
                         <div className="flex-1">
-                            {/* Desktop Toolbar (Hidden on Mobile) */}
-                            <div className="hidden lg:flex flex-col sm:flex-row sm:items-center justify-between mb-8 bg-muted p-4 rounded-2xl border border-border gap-4">
-                                <div className="text-sm font-bold text-card-foreground">
-                                    Showing{" "}
-                                    <span className="text-primary">
-                                        {products?.data?.length || 0}
-                                    </span>{" "}
-                                    of{" "}
-                                    <span className="text-primary">
-                                        {products?.total || 0}
-                                    </span>{" "}
-                                    results
+                            {/* Desktop Toolbar */}
+                            <div className="hidden lg:flex items-center justify-between mb-6 bg-card p-4 rounded-2xl border border-border shadow-sm gap-4">
+                                <div>
+                                    <h1 className="text-xl font-extrabold text-foreground tracking-tight">
+                                        {searchTerm
+                                            ? `Results for "${searchTerm}"`
+                                            : "All Products"}
+                                    </h1>
+                                    <p className="text-xs font-medium text-muted-foreground mt-0.5">
+                                        Showing{" "}
+                                        <span className="font-bold text-foreground">
+                                            {products?.data?.length || 0}
+                                        </span>{" "}
+                                        of{" "}
+                                        <span className="font-bold text-primary">
+                                            {products?.total || 0}
+                                        </span>{" "}
+                                        results
+                                    </p>
                                 </div>
-                                <div className="flex items-center gap-4">
-                                    <span className="text-xs font-black text-muted-foreground uppercase tracking-wider">
+                                <div className="flex items-center gap-3">
+                                    <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                                         Sort By:
                                     </span>
                                     <select
@@ -400,7 +396,7 @@ const SearchPage = ({
                                         onChange={(e) =>
                                             handleSortChange(e.target.value)
                                         }
-                                        className="border-border bg-card rounded-lg text-sm font-bold text-foreground focus:ring-primary focus:border-primary cursor-pointer h-9 px-3"
+                                        className="border border-border bg-background rounded-xl text-sm font-semibold text-foreground focus:outline-none focus:border-primary cursor-pointer h-9 px-3"
                                     >
                                         {SortOptions.map((opt) => (
                                             <option
@@ -414,8 +410,7 @@ const SearchPage = ({
                                 </div>
                             </div>
 
-                            {/* Product Grid - 2 columns on mobile */}
-                            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+                            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5">
                                 {products?.data?.length > 0 ? (
                                     products.data.map((product) => (
                                         <ProductCard
@@ -424,21 +419,20 @@ const SearchPage = ({
                                         />
                                     ))
                                 ) : (
-                                    <div className="col-span-full py-20 text-center bg-muted rounded-3xl border border-dashed border-border px-4">
-                                        <h4 className="text-xl font-bold text-muted-foreground">
+                                    <div className="col-span-full py-20 text-center bg-card rounded-2xl border border-dashed border-border px-4">
+                                        <h4 className="text-lg font-bold text-foreground">
                                             No products found for this search
                                         </h4>
-                                        <p className="text-sm text-muted-foreground mt-2">
+                                        <p className="text-sm text-muted-foreground mt-1.5">
                                             Try adjusting your filters or search query.
                                         </p>
                                     </div>
                                 )}
                             </div>
 
-                            {/* Pagination */}
                             {products?.data?.length > 0 &&
                                 products.links.length > 3 && (
-                                    <div className="mt-12 md:mt-16 flex justify-center gap-2 flex-wrap">
+                                    <div className="mt-12 flex justify-center gap-2 flex-wrap">
                                         {products.links.map((link, i) => (
                                             <Link
                                                 key={i}
@@ -446,11 +440,11 @@ const SearchPage = ({
                                                 dangerouslySetInnerHTML={{
                                                     __html: link.label,
                                                 }}
-                                                className={`px-3 md:px-4 py-2 rounded-lg font-bold text-[13px] md:text-sm transition-all ${
+                                                className={`px-3.5 py-2 rounded-xl font-bold text-xs md:text-sm transition-all ${
                                                     link.active
-                                                        ? "bg-primary text-white shadow-lg shadow-primary/25"
+                                                        ? "bg-primary text-white shadow-sm"
                                                         : "bg-card text-muted-foreground border border-border hover:border-primary hover:text-primary"
-                                                } ${!link.url && "opacity-50 cursor-not-allowed"}`}
+                                                } ${!link.url && "opacity-50 pointer-events-none"}`}
                                             />
                                         ))}
                                     </div>

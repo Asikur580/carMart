@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
-import { router, useForm } from "@inertiajs/react";
+import { useForm } from "@inertiajs/react";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import {
@@ -16,11 +16,9 @@ import {
     ArrowRight,
     MessageSquare,
 } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
 import axios from "axios";
 
 const Login = () => {
-    const { toast } = useToast();
     const [loginMode, setLoginMode] = useState<"otp" | "password">("otp");
     const [showPassword, setShowPassword] = useState(false);
     const [otpSent, setOtpSent] = useState(false);
@@ -67,7 +65,7 @@ const Login = () => {
                     console.log("OTP Preview:", response.data.otp_preview);
                 }
             }
-        } catch (error: any) {
+        } catch {
         } finally {
             setIsLoading(false);
         }
@@ -84,7 +82,7 @@ const Login = () => {
             if (response.data.success) {
                 window.location.href = response.data.redirect || "/";
             }
-        } catch (error: any) {
+        } catch {
         } finally {
             setIsLoading(false);
         }
@@ -93,80 +91,78 @@ const Login = () => {
     const handlePasswordLogin = (e: React.FormEvent) => {
         e.preventDefault();
         passwordForm.post(route("login"), {
-            onSuccess: () => {
-            },
-            onError: (errors) => {
-            },
+            onSuccess: () => {},
+            onError: () => {},
         });
     };
 
     return (
         <ShopLayout>
             <SeoHead title="Login | CarMart" robots="noindex, nofollow" />
-            <main className="min-h-[85vh] flex items-center justify-center p-4 py-16 bg-muted/50">
-                <Card className="w-full max-w-[440px] border-none shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-[2.5rem] overflow-hidden bg-card">
-                    <CardContent className="p-8 md:p-12">
-                        {/* Header */}
-                        <div className="flex flex-col items-center mb-10 text-center">
-                            <div className="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center mb-6 shadow-inner">
-                                <ShieldCheck className="w-10 h-10 text-primary" />
-                            </div>
-                            <h1 className="text-3xl font-black italic tracking-tighter text-foreground uppercase">
-                                Welcome{" "}
-                                <span className="text-primary">Back</span>
-                            </h1>
-                            <p className="text-muted-foreground text-xs font-bold uppercase tracking-widest mt-2 px-6">
-                                Choose your preferred secure login method
-                            </p>
+            <main className="min-h-[82vh] flex items-center justify-center p-4 py-12 bg-background">
+                <Card className="w-full max-w-[440px] border border-border shadow-lg rounded-2xl overflow-hidden bg-card">
+                    {/* Obsidian Studio Top Cap */}
+                    <div className="bg-[#111315] text-white px-6 py-8 text-center border-b border-white/10">
+                        <div className="w-14 h-14 bg-primary/15 border border-primary/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <ShieldCheck className="w-7 h-7 text-primary" />
                         </div>
+                        <h1 className="text-2xl font-extrabold tracking-tight text-white">
+                            Welcome Back
+                        </h1>
+                        <p className="text-white/65 text-xs font-medium mt-1.5">
+                            Sign in with phone OTP or your password
+                        </p>
+                    </div>
 
+                    <CardContent className="p-6 md:p-8">
                         {/* Mode Toggle */}
-                        <div className="flex p-1.5 bg-muted/80 rounded-2xl mb-10 gap-1">
+                        <div className="flex p-1 bg-background border border-border rounded-xl mb-7 gap-1">
                             <button
+                                type="button"
                                 onClick={() => {
                                     setLoginMode("otp");
                                     setOtpSent(false);
                                 }}
-                                className={`flex-1 py-3 px-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${
+                                className={`flex-1 py-2.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
                                     loginMode === "otp"
-                                        ? "bg-card text-primary shadow-sm"
-                                        : "text-muted-foreground hover:text-muted-foreground"
+                                        ? "bg-[#111315] text-white shadow-xs"
+                                        : "text-muted-foreground hover:text-foreground"
                                 }`}
                             >
-                                <div className="flex items-center justify-center gap-2">
+                                <span className="flex items-center justify-center gap-1.5">
                                     <MessageSquare className="w-3.5 h-3.5" />
                                     OTP Login
-                                </div>
+                                </span>
                             </button>
                             <button
+                                type="button"
                                 onClick={() => setLoginMode("password")}
-                                className={`flex-1 py-3 px-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${
+                                className={`flex-1 py-2.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
                                     loginMode === "password"
-                                        ? "bg-card text-primary shadow-sm"
-                                        : "text-muted-foreground hover:text-muted-foreground"
+                                        ? "bg-[#111315] text-white shadow-xs"
+                                        : "text-muted-foreground hover:text-foreground"
                                 }`}
                             >
-                                <div className="flex items-center justify-center gap-2">
+                                <span className="flex items-center justify-center gap-1.5">
                                     <Key className="w-3.5 h-3.5" />
                                     Password
-                                </div>
+                                </span>
                             </button>
                         </div>
 
-                        {/* Forms */}
                         {loginMode === "otp" ? (
-                            <div className="space-y-6">
+                            <div className="space-y-5">
                                 {!otpSent ? (
                                     <form
                                         onSubmit={handleSendOtp}
-                                        className="space-y-8"
+                                        className="space-y-6"
                                     >
-                                        <div className="space-y-3">
-                                            <Label className="text-[10px] font-black uppercase tracking-widest text-primary ml-1">
+                                        <div className="space-y-2">
+                                            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                                 Phone Number
                                             </Label>
                                             <div className="relative group">
-                                                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                                                <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                                                 <Input
                                                     type="tel"
                                                     placeholder="01XXXXXXXXX"
@@ -178,7 +174,7 @@ const Login = () => {
                                                                 .value,
                                                         })
                                                     }
-                                                    className="pl-12 h-14 bg-muted/50 border-border focus:border-primary focus:ring-primary/10 rounded-2xl text-lg font-black tracking-tight"
+                                                    className="pl-10 h-12 bg-background border-border focus-visible:ring-primary rounded-xl text-base font-bold"
                                                     required
                                                 />
                                             </div>
@@ -188,7 +184,7 @@ const Login = () => {
                                             disabled={
                                                 isLoading || !otpData.phone
                                             }
-                                            className="w-full h-14 bg-primary hover:bg-black text-white text-sm font-black uppercase tracking-widest rounded-2xl transition-all duration-300 shadow-xl shadow-primary/20 group"
+                                            className="w-full h-12 bg-primary hover:bg-[#111315] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-colors group"
                                         >
                                             {isLoading
                                                 ? "Sending..."
@@ -199,11 +195,11 @@ const Login = () => {
                                 ) : (
                                     <form
                                         onSubmit={handleVerifyOtp}
-                                        className="space-y-8 animate-in fade-in slide-in-from-bottom-2"
+                                        className="space-y-6 animate-in fade-in slide-in-from-bottom-2"
                                     >
-                                        <div className="space-y-3">
-                                            <div className="flex justify-between items-end">
-                                                <Label className="text-[10px] font-black uppercase tracking-widest text-primary ml-1">
+                                        <div className="space-y-2">
+                                            <div className="flex justify-between items-center">
+                                                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                                     Enter 6-Digit Code
                                                 </Label>
                                                 <button
@@ -211,16 +207,16 @@ const Login = () => {
                                                     onClick={() =>
                                                         setOtpSent(false)
                                                     }
-                                                    className="text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors"
+                                                    className="text-xs font-semibold text-primary hover:underline"
                                                 >
-                                                    Change Number?
+                                                    Change Number
                                                 </button>
                                             </div>
                                             <div className="relative group">
-                                                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                                                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                                                 <Input
                                                     type="text"
-                                                    placeholder="Enter OTP"
+                                                    placeholder="••••••"
                                                     maxLength={6}
                                                     value={otpData.otp}
                                                     onChange={(e) =>
@@ -229,36 +225,36 @@ const Login = () => {
                                                             otp: e.target.value,
                                                         })
                                                     }
-                                                    className="pl-12 h-14 bg-muted/50 border-border focus:border-primary focus:ring-primary/10 rounded-2xl text-2xl font-black tracking-[0.4em] text-center"
+                                                    className="pl-10 h-12 bg-background border-border focus-visible:ring-primary rounded-xl text-xl font-extrabold tracking-[0.35em] text-center"
                                                     required
                                                 />
                                             </div>
-                                            <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+                                            <p className="text-center text-xs text-muted-foreground">
                                                 Code sent to {otpData.phone}
                                             </p>
                                         </div>
-                                        <div className="space-y-4">
+                                        <div className="space-y-3">
                                             <Button
                                                 type="submit"
                                                 disabled={
                                                     isLoading ||
                                                     otpData.otp.length !== 6
                                                 }
-                                                className="w-full h-14 bg-black hover:bg-primary text-white text-sm font-black uppercase tracking-widest rounded-2xl transition-all duration-300 shadow-xl"
+                                                className="w-full h-12 bg-[#111315] hover:bg-primary text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-colors"
                                             >
                                                 {isLoading
                                                     ? "Verifying..."
                                                     : "Verify & Continue"}
                                             </Button>
                                             {timer > 0 ? (
-                                                <p className="text-center text-[10px] font-black text-muted-foreground uppercase">
+                                                <p className="text-center text-xs font-semibold text-muted-foreground">
                                                     Resend in {timer}s
                                                 </p>
                                             ) : (
                                                 <button
                                                     type="button"
                                                     onClick={handleSendOtp}
-                                                    className="w-full text-[10px] font-black uppercase tracking-widest text-primary hover:underline"
+                                                    className="w-full text-xs font-bold text-primary hover:underline"
                                                 >
                                                     Resend New Code
                                                 </button>
@@ -270,15 +266,15 @@ const Login = () => {
                         ) : (
                             <form
                                 onSubmit={handlePasswordLogin}
-                                className="space-y-6"
+                                className="space-y-5"
                             >
-                                <div className="space-y-6">
-                                    <div className="space-y-3">
-                                        <Label className="text-[10px] font-black uppercase tracking-widest text-primary ml-1">
+                                <div className="space-y-4">
+                                    <div className="space-y-2">
+                                        <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                             Phone or Email
                                         </Label>
                                         <div className="relative group">
-                                            <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                                            <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                                             <Input
                                                 type="text"
                                                 placeholder="Enter Phone or Email"
@@ -289,26 +285,28 @@ const Login = () => {
                                                         e.target.value,
                                                     )
                                                 }
-                                                className={`pl-12 h-14 bg-muted/50 border-border focus:border-primary focus:ring-primary/10 rounded-2xl text-sm font-black ${passwordForm.errors.login ? "border-red-500" : ""}`}
+                                                className={`pl-10 h-12 bg-background border-border focus-visible:ring-primary rounded-xl text-sm font-semibold ${
+                                                    passwordForm.errors.login
+                                                        ? "border-primary"
+                                                        : ""
+                                                }`}
                                                 required
                                             />
-                                            {passwordForm.errors.login && <p className="text-[10px] text-red-500 font-bold mt-1 ml-1 uppercase">{passwordForm.errors.login}</p>}
+                                            {passwordForm.errors.login && (
+                                                <p className="text-xs text-primary font-semibold mt-1">
+                                                    {passwordForm.errors.login}
+                                                </p>
+                                            )}
                                         </div>
                                     </div>
-                                    <div className="space-y-3">
+                                    <div className="space-y-2">
                                         <div className="flex justify-between">
-                                            <Label className="text-[10px] font-black uppercase tracking-widest text-primary ml-1">
+                                            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                                 Password
                                             </Label>
-                                            <button
-                                                type="button"
-                                                className="text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary"
-                                            >
-                                                Forgot?
-                                            </button>
                                         </div>
                                         <div className="relative group">
-                                            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                                            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                                             <Input
                                                 type={
                                                     showPassword
@@ -325,10 +323,21 @@ const Login = () => {
                                                         e.target.value,
                                                     )
                                                 }
-                                                className={`pl-12 pr-12 h-14 bg-muted/50 border-border focus:border-primary focus:ring-primary/10 rounded-2xl text-sm font-black ${passwordForm.errors.password ? "border-red-500" : ""}`}
+                                                className={`pl-10 pr-10 h-12 bg-background border-border focus-visible:ring-primary rounded-xl text-sm font-semibold ${
+                                                    passwordForm.errors.password
+                                                        ? "border-primary"
+                                                        : ""
+                                                }`}
                                                 required
                                             />
-                                            {passwordForm.errors.password && <p className="text-[10px] text-red-500 font-bold mt-1 ml-1 uppercase">{passwordForm.errors.password}</p>}
+                                            {passwordForm.errors.password && (
+                                                <p className="text-xs text-primary font-semibold mt-1">
+                                                    {
+                                                        passwordForm.errors
+                                                            .password
+                                                    }
+                                                </p>
+                                            )}
                                             <button
                                                 type="button"
                                                 onClick={() =>
@@ -336,7 +345,7 @@ const Login = () => {
                                                         !showPassword,
                                                     )
                                                 }
-                                                className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-muted-foreground"
+                                                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                                             >
                                                 {showPassword ? (
                                                     <EyeOff className="w-4 h-4" />
@@ -350,11 +359,11 @@ const Login = () => {
                                 <Button
                                     type="submit"
                                     disabled={passwordForm.processing}
-                                    className="w-full h-14 bg-primary hover:bg-black text-white text-sm font-black uppercase tracking-widest rounded-2xl transition-all duration-300 shadow-xl shadow-primary/20 group mt-4 overflow-hidden"
+                                    className="w-full h-12 bg-primary hover:bg-[#111315] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-colors group"
                                 >
-                                    <span className="relative z-10 flex items-center justify-center gap-2">
+                                    <span className="flex items-center justify-center gap-2">
                                         {passwordForm.processing
-                                            ? "Securing Content..."
+                                            ? "Signing In..."
                                             : "Secure Login"}
                                         {!passwordForm.processing && (
                                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -364,11 +373,11 @@ const Login = () => {
                             </form>
                         )}
 
-                        <div className="mt-10 pt-8 border-t border-gray-50 text-center">
-                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
-                                Secure gateway provided by{" "}
-                                <span className="text-primary">
-                                    CarMart v2.0
+                        <div className="mt-7 pt-5 border-t border-border text-center">
+                            <p className="text-[11px] font-semibold text-muted-foreground">
+                                Protected by{" "}
+                                <span className="text-primary font-bold">
+                                    CarMart Auth Studio
                                 </span>
                             </p>
                         </div>

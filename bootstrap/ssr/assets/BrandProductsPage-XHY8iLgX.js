@@ -1,11 +1,10 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { useState, useEffect } from "react";
 import { Link, router } from "@inertiajs/react";
-import { S as SeoHead } from "./SeoHead-B22vpE2p.js";
-import { S as ShopLayout, a as Sheet, b as SheetTrigger, c as SheetContent, d as SheetHeader, e as SheetTitle, f as SheetDescription } from "./ShopLayout-DJPs5wk3.js";
+import { S as ShopLayout, a as SeoHead, b as Sheet, c as SheetTrigger, d as SheetContent, e as SheetHeader, f as SheetTitle, g as SheetDescription } from "./ShopLayout-61H_YGx-.js";
 import { t as trackEcommerceEvent, b as toGa4Item, D as DropdownMenu, c as DropdownMenuTrigger, d as DropdownMenuContent, e as DropdownMenuLabel, f as DropdownMenuSeparator, g as DropdownMenuItem } from "./FlashHandler-BtZAzn05.js";
 import { P as ProductCard } from "./ProductCard-BajvgdyR.js";
-import { ChevronRight, ArrowUpDown, SlidersHorizontal, Filter } from "lucide-react";
+import { ArrowUpDown, SlidersHorizontal, Filter } from "lucide-react";
 import { B as Button } from "./button-2vTAXPs7.js";
 import "./useAuth-BNR2KP9l.js";
 import "axios";
@@ -139,51 +138,6 @@ const BrandProductsPage = (props) => {
   }, [brand.id]);
   return /* @__PURE__ */ jsxs(ShopLayout, { children: [
     /* @__PURE__ */ jsx(SeoHead, { title: `${brand.name} | CarMart` }),
-    /* @__PURE__ */ jsxs("div", { className: "hidden lg:block bg-[#111315] text-white py-10 border-b border-white/10 relative overflow-hidden", children: [
-      /* @__PURE__ */ jsx("div", { className: "pointer-events-none absolute -top-20 right-0 w-72 h-72 bg-primary/15 rounded-full blur-3xl" }),
-      /* @__PURE__ */ jsxs("div", { className: "max-w-[100rem] mx-auto px-4 md:px-8 relative z-10", children: [
-        /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 text-sm text-white/60 mb-5", children: [
-          /* @__PURE__ */ jsx(Link, { href: "/", className: "hover:text-white transition-colors", children: "Home" }),
-          /* @__PURE__ */ jsx(ChevronRight, { className: "h-4 w-4" }),
-          /* @__PURE__ */ jsx(
-            Link,
-            {
-              href: route("shop.all-brands"),
-              className: "hover:text-white transition-colors",
-              children: "Brands"
-            }
-          ),
-          /* @__PURE__ */ jsx(ChevronRight, { className: "h-4 w-4" }),
-          /* @__PURE__ */ jsx("span", { className: "text-white font-semibold", children: brand.name })
-        ] }),
-        /* @__PURE__ */ jsxs("div", { className: "flex flex-col md:flex-row gap-6 items-start md:items-center justify-between", children: [
-          /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-6", children: [
-            /* @__PURE__ */ jsx("div", { className: "w-24 h-24 rounded-2xl bg-white border border-white/15 shadow-lg flex items-center justify-center p-3 shrink-0 overflow-hidden", children: /* @__PURE__ */ jsx(
-              "img",
-              {
-                src: brand.logo ? brand.logo.startsWith("http") || brand.logo.startsWith("/storage/") ? brand.logo : `/storage/${brand.logo}` : `https://ui-avatars.com/api/?name=${encodeURIComponent(brand.name)}&background=f4f5f7&color=dc2626&bold=true`,
-                alt: brand.name,
-                width: 96,
-                height: 96,
-                className: "max-w-full max-h-full object-contain"
-              }
-            ) }),
-            /* @__PURE__ */ jsxs("div", { children: [
-              /* @__PURE__ */ jsx("span", { className: "text-[11px] font-black uppercase tracking-[0.2em] text-primary", children: "Official Brand Store" }),
-              /* @__PURE__ */ jsxs("h1", { className: "text-3xl md:text-4xl font-black text-white uppercase italic tracking-tight mt-0.5", children: [
-                brand.name,
-                " Products"
-              ] }),
-              /* @__PURE__ */ jsx("p", { className: "text-white/70 font-medium mt-1.5 max-w-3xl text-sm md:text-base", children: brand.description || `Explore authentic car accessories and care gear from ${brand.name} in Bangladesh.` })
-            ] })
-          ] }),
-          /* @__PURE__ */ jsxs("div", { className: "px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider text-white/80 shrink-0", children: [
-            products.total,
-            " Products"
-          ] })
-        ] })
-      ] })
-    ] }),
     /* @__PURE__ */ jsxs("div", { className: "lg:hidden sticky top-16 z-30 bg-card border-b px-4 py-4 shadow-sm transform-gpu translate-z-0", children: [
       /* @__PURE__ */ jsx("p", { className: "text-lg font-black text-foreground mb-4", children: brand.name }),
       /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-3", children: [
@@ -247,22 +201,22 @@ const BrandProductsPage = (props) => {
     /* @__PURE__ */ jsx("div", { className: "py-6 lg:py-12 bg-background min-h-screen", children: /* @__PURE__ */ jsx("div", { className: "max-w-[100rem] mx-auto px-4", children: /* @__PURE__ */ jsxs("div", { className: "flex flex-col lg:flex-row gap-8", children: [
       /* @__PURE__ */ jsx("aside", { className: "hidden lg:block w-72 shrink-0", children: filterContent }),
       /* @__PURE__ */ jsxs("div", { className: "flex-1", children: [
-        /* @__PURE__ */ jsxs("div", { className: "hidden lg:flex flex-col sm:flex-row sm:items-center justify-between mb-8 bg-card p-4 rounded-2xl border border-border gap-4", children: [
-          /* @__PURE__ */ jsxs("div", { className: "text-sm font-bold text-card-foreground", children: [
-            "Showing",
-            " ",
-            /* @__PURE__ */ jsx("span", { className: "text-primary", children: products.data.length }),
-            " ",
-            "of",
-            " ",
-            /* @__PURE__ */ jsx("span", { className: "text-primary", children: products.total }),
-            " ",
-            "results for",
-            " ",
-            /* @__PURE__ */ jsxs("span", { className: "italic", children: [
-              '"',
+        /* @__PURE__ */ jsxs("div", { className: "hidden lg:flex flex-col sm:flex-row sm:items-center justify-between mb-6 bg-card p-4 rounded-2xl border border-border gap-4 shadow-sm", children: [
+          /* @__PURE__ */ jsxs("div", { children: [
+            /* @__PURE__ */ jsxs("h1", { className: "text-xl font-extrabold text-foreground tracking-tight", children: [
               brand.name,
-              '"'
+              " Products"
+            ] }),
+            /* @__PURE__ */ jsxs("p", { className: "text-xs font-medium text-muted-foreground mt-0.5", children: [
+              "Showing",
+              " ",
+              /* @__PURE__ */ jsx("span", { className: "font-bold text-primary", children: products.data.length }),
+              " ",
+              "of",
+              " ",
+              /* @__PURE__ */ jsx("span", { className: "font-bold text-foreground", children: products.total }),
+              " ",
+              "results"
             ] })
           ] }),
           /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-4", children: [

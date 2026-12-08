@@ -1,6 +1,5 @@
 import { jsxs, jsx } from "react/jsx-runtime";
-import { S as SeoHead } from "./SeoHead-B22vpE2p.js";
-import { S as ShopLayout } from "./ShopLayout-DJPs5wk3.js";
+import { S as ShopLayout, a as SeoHead } from "./ShopLayout-61H_YGx-.js";
 import { useState, useCallback, useEffect } from "react";
 import { Link } from "@inertiajs/react";
 import { B as Button } from "./button-2vTAXPs7.js";

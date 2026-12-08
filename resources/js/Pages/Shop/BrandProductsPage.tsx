@@ -186,66 +186,6 @@ const BrandProductsPage = (props: BrandProductsPageProps) => {
         <ShopLayout>
             <SeoHead title={`${brand.name} | CarMart`} />
 
-            {/* Desktop Header Section (Obsidian Studio) */}
-            <div className="hidden lg:block bg-[#111315] text-white py-10 border-b border-white/10 relative overflow-hidden">
-                <div className="pointer-events-none absolute -top-20 right-0 w-72 h-72 bg-primary/15 rounded-full blur-3xl" />
-                <div className="max-w-[100rem] mx-auto px-4 md:px-8 relative z-10">
-                    <div className="flex items-center gap-2 text-sm text-white/60 mb-5">
-                        <Link href="/" className="hover:text-white transition-colors">
-                            Home
-                        </Link>
-                        <ChevronRight className="h-4 w-4" />
-                        <Link
-                            href={route("shop.all-brands")}
-                            className="hover:text-white transition-colors"
-                        >
-                            Brands
-                        </Link>
-                        <ChevronRight className="h-4 w-4" />
-                        <span className="text-white font-semibold">
-                            {brand.name}
-                        </span>
-                    </div>
-
-                    <div className="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
-                        <div className="flex items-center gap-6">
-                            <div className="w-24 h-24 rounded-2xl bg-white border border-white/15 shadow-lg flex items-center justify-center p-3 shrink-0 overflow-hidden">
-                                <img
-                                    src={
-                                        brand.logo
-                                            ? brand.logo.startsWith("http") ||
-                                              brand.logo.startsWith("/storage/")
-                                                ? brand.logo
-                                                : `/storage/${brand.logo}`
-                                            : `https://ui-avatars.com/api/?name=${encodeURIComponent(brand.name)}&background=f4f5f7&color=dc2626&bold=true`
-                                    }
-                                    alt={brand.name}
-                                    width={96}
-                                    height={96}
-                                    className="max-w-full max-h-full object-contain"
-                                />
-                            </div>
-                            <div>
-                                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-primary">
-                                    Official Brand Store
-                                </span>
-                                <h1 className="text-3xl md:text-4xl font-black text-white uppercase italic tracking-tight mt-0.5">
-                                    {brand.name} Products
-                                </h1>
-                                <p className="text-white/70 font-medium mt-1.5 max-w-3xl text-sm md:text-base">
-                                    {brand.description ||
-                                        `Explore authentic car accessories and care gear from ${brand.name} in Bangladesh.`}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider text-white/80 shrink-0">
-                            {products.total} Products
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             {/* Mobile Header Section (Sticky) */}
             <div className="lg:hidden sticky top-16 z-30 bg-card border-b px-4 py-4 shadow-sm transform-gpu translate-z-0">
                 <p className="text-lg font-black text-foreground mb-4">
@@ -315,20 +255,22 @@ const BrandProductsPage = (props: BrandProductsPageProps) => {
                         {/* Main Content */}
                         <div className="flex-1">
                             {/* Desktop Toolbar (Hidden on Mobile) */}
-                            <div className="hidden lg:flex flex-col sm:flex-row sm:items-center justify-between mb-8 bg-card p-4 rounded-2xl border border-border gap-4">
-                                <div className="text-sm font-bold text-card-foreground">
-                                    Showing{" "}
-                                    <span className="text-primary">
-                                        {products.data.length}
-                                    </span>{" "}
-                                    of{" "}
-                                    <span className="text-primary">
-                                        {products.total}
-                                    </span>{" "}
-                                    results for{" "}
-                                    <span className="italic">
-                                        "{brand.name}"
-                                    </span>
+                            <div className="hidden lg:flex flex-col sm:flex-row sm:items-center justify-between mb-6 bg-card p-4 rounded-2xl border border-border gap-4 shadow-sm">
+                                <div>
+                                    <h1 className="text-xl font-extrabold text-foreground tracking-tight">
+                                        {brand.name} Products
+                                    </h1>
+                                    <p className="text-xs font-medium text-muted-foreground mt-0.5">
+                                        Showing{" "}
+                                        <span className="font-bold text-primary">
+                                            {products.data.length}
+                                        </span>{" "}
+                                        of{" "}
+                                        <span className="font-bold text-foreground">
+                                            {products.total}
+                                        </span>{" "}
+                                        results
+                                    </p>
                                 </div>
                                 <div className="flex items-center gap-4">
                                     <span className="text-xs font-black text-muted-foreground uppercase tracking-wider">

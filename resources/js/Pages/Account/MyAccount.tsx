@@ -11,12 +11,11 @@ import {
     ChevronRight,
     Edit3,
     ShieldCheck,
-    Bell,
     ArrowRight,
-    Home,
     Phone,
     AlertCircle,
     Download,
+    Trash2,
 } from "lucide-react";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { Button } from "@/components/ui/button";
@@ -24,8 +23,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { useToast } from "@/hooks/use-toast";
-import { useAuth } from "@/hooks/useAuth";
 import {
     Dialog,
     DialogContent,
@@ -34,7 +31,6 @@ import {
     DialogFooter,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
-import { Trash2 } from "lucide-react";
 
 interface OrderItem {
     id: number;
@@ -75,7 +71,7 @@ interface Props {
             phone: string | null;
         };
     };
-    orders: Order[]; // Changed from any[] to Order[]
+    orders: Order[];
     addresses: any[];
     has_password: boolean;
 }
@@ -93,24 +89,22 @@ export default function MyAccount(props: Props) {
     const [activeSection, setActiveSection] = useState("orders");
     const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
     const [editingAddress, setEditingAddress] = useState<any>(null);
-    const { logout } = useAuth();
-    const { toast } = useToast();
     const user = auth.user;
 
     const getStatusColor = (status: string) => {
         switch (status?.toLowerCase()) {
             case "delivered":
             case "completed":
-                return "bg-green-100 text-green-700 border-green-200";
+                return "bg-emerald-50 text-emerald-700 border-emerald-200";
             case "shipped":
             case "processing":
-                return "bg-blue-100 text-blue-700 border-blue-200";
+                return "bg-blue-50 text-blue-700 border-blue-200";
             case "pending":
-                return "bg-orange-100 text-orange-700 border-orange-200";
+                return "bg-amber-50 text-amber-700 border-amber-200";
             case "cancelled":
-                return "bg-red-100 text-red-700 border-red-200";
+                return "bg-red-50 text-red-700 border-red-200";
             default:
-                return "bg-muted/80 text-card-foreground border-border";
+                return "bg-muted text-foreground border-border";
         }
     };
 
@@ -229,9 +223,7 @@ export default function MyAccount(props: Props) {
     };
 
     const submitCancellation = () => {
-        if (!cancelReason.trim()) {
-            return;
-        }
+        if (!cancelReason.trim()) return;
 
         router.post(
             route("account.orders.cancel", cancellingOrderId!),
@@ -243,7 +235,7 @@ export default function MyAccount(props: Props) {
                     setCancelModalOpen(false);
                     setCancelReason("");
                 },
-                onError: (errors) => {},
+                onError: () => {},
             },
         );
     };
@@ -251,40 +243,38 @@ export default function MyAccount(props: Props) {
     return (
         <ShopLayout>
             <SeoHead title="My Account | CarMart" robots="noindex, nofollow" />
-            <div className="min-h-screen bg-muted py-6 px-3 sm:px-4 md:px-8">
-                {/* Breadcrumb */}
-                <div className="max-w-7xl mx-auto mb-4 flex items-center gap-2 text-sm text-muted-foreground">
-                    <Link
-                        href="/"
-                        className="hover:text-primary transition-colors"
-                    >
-                        <Home className="h-4 w-4" />
-                    </Link>
-                    <ChevronRight className="h-3 w-3" />
-                    <span className="font-semibold text-foreground">
-                        My Account
-                    </span>
+
+            <div className="min-h-screen bg-background py-8 px-3 sm:px-4 md:px-8">
+                <div className="max-w-7xl mx-auto mb-5 flex items-center justify-between gap-4">
+                    <nav className="flex items-center gap-2 text-xs md:text-sm text-muted-foreground">
+                        <Link href="/" className="hover:text-primary transition-colors">
+                            Home
+                        </Link>
+                        <ChevronRight className="h-3.5 w-3.5" />
+                        <span className="font-semibold text-foreground">
+                            My Account
+                        </span>
+                    </nav>
+                    <h1 className="sr-only">My Account</h1>
                 </div>
 
-                {/* ── Mobile-only: User Card + Horizontal Tab Navigation ── */}
-                <div className="lg:hidden max-w-7xl mx-auto mb-4">
-                    {/* Mobile User Card */}
+                {/* Mobile-only: User Card + Horizontal Tab Navigation */}
+                <div className="lg:hidden max-w-7xl mx-auto mb-5">
                     <div className="bg-card rounded-2xl p-4 shadow-sm border border-border flex items-center gap-4 mb-3">
-                        <div className="h-14 w-14 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-primary-foreground text-xl font-black shrink-0">
+                        <div className="h-12 w-12 rounded-xl bg-[#111315] flex items-center justify-center text-white text-base font-extrabold shrink-0">
                             {getInitials(user.name)}
                         </div>
                         <div className="min-w-0">
-                            <h2 className="font-black text-base text-foreground truncate">{user.name}</h2>
-                            <p className="text-xs text-muted-foreground truncate">{user.email || user.phone}</p>
-                            <div className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-50 border border-green-100">
-                                <ShieldCheck className="h-3 w-3 text-green-500" />
-                                <span className="text-[10px] font-bold text-green-600">Verified</span>
-                            </div>
+                            <h2 className="font-bold text-base text-foreground truncate">
+                                {user.name}
+                            </h2>
+                            <p className="text-xs text-muted-foreground truncate">
+                                {user.email || user.phone}
+                            </p>
                         </div>
                     </div>
 
-                    {/* Mobile Horizontal Tab Bar */}
-                    <div className="flex overflow-x-auto gap-2 pb-1 scrollbar-hide -mx-1 px-1">
+                    <div className="flex overflow-x-auto gap-2 pb-1 scrollbar-hide">
                         {MENU_ITEMS.map((item) => {
                             const Icon = item.icon;
                             const isActive = activeSection === item.id;
@@ -293,11 +283,7 @@ export default function MyAccount(props: Props) {
                                     <Link
                                         key={item.id}
                                         href={item.href}
-                                        className={`flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap border transition-all shrink-0 ${
-                                            isActive
-                                                ? "bg-primary text-white border-primary"
-                                                : "bg-card text-muted-foreground border-border hover:text-primary hover:border-primary"
-                                        }`}
+                                        className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs whitespace-nowrap border bg-card text-muted-foreground border-border hover:text-primary hover:border-primary transition-colors shrink-0"
                                     >
                                         <Icon className="h-3.5 w-3.5" />
                                         {item.label}
@@ -308,7 +294,7 @@ export default function MyAccount(props: Props) {
                                 <button
                                     key={item.id}
                                     onClick={() => setActiveSection(item.id)}
-                                    className={`flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap border transition-all shrink-0 ${
+                                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs whitespace-nowrap border transition-colors shrink-0 ${
                                         isActive
                                             ? "bg-primary text-white border-primary"
                                             : "bg-card text-muted-foreground border-border hover:text-primary hover:border-primary"
@@ -321,7 +307,7 @@ export default function MyAccount(props: Props) {
                         })}
                         <button
                             onClick={handleLogout}
-                            className="flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap border border-border bg-card text-muted-foreground hover:text-red-500 hover:border-red-200 transition-all shrink-0"
+                            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs whitespace-nowrap border border-border bg-card text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors shrink-0"
                         >
                             <LogOut className="h-3.5 w-3.5" />
                             Logout
@@ -329,32 +315,30 @@ export default function MyAccount(props: Props) {
                     </div>
                 </div>
 
-                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[300px,1fr] gap-6">
-                    {/* ── Sidebar (Desktop only) ── */}
+                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[290px,1fr] gap-6">
+                    {/* Sidebar (Desktop only) */}
                     <aside className="hidden lg:block space-y-4">
-                        {/* Profile Card */}
-                        <div className="bg-card rounded-3xl p-6 shadow-sm border border-border text-center">
-                            <Avatar className="h-20 w-20 mx-auto mb-4 border-4 border-primary/20">
-                                <AvatarFallback className="bg-gradient-to-br from-primary to-secondary text-primary-foreground text-2xl font-black">
+                        <div className="bg-card rounded-2xl p-6 shadow-sm border border-border text-center">
+                            <Avatar className="h-18 w-18 mx-auto mb-3.5 border-2 border-primary/20">
+                                <AvatarFallback className="bg-[#111315] text-white text-xl font-extrabold">
                                     {getInitials(user.name)}
                                 </AvatarFallback>
                             </Avatar>
-                            <h2 className="font-black text-lg text-foreground">
+                            <h2 className="font-bold text-base text-foreground">
                                 {user.name}
                             </h2>
-                            <p className="text-sm text-muted-foreground mt-1">
+                            <p className="text-xs text-muted-foreground mt-1">
                                 {user.email || user.phone}
                             </p>
-                            <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 border border-green-100">
-                                <ShieldCheck className="h-3.5 w-3.5 text-green-500" />
-                                <span className="text-xs font-bold text-green-600">
+                            <div className="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200">
+                                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                                <span className="text-[11px] font-bold text-emerald-700">
                                     Verified Account
                                 </span>
                             </div>
                         </div>
 
-                        {/* Navigation */}
-                        <nav className="bg-card rounded-3xl shadow-sm border border-border overflow-hidden">
+                        <nav className="bg-card rounded-2xl shadow-sm border border-border overflow-hidden">
                             {MENU_ITEMS.map((item, idx) => {
                                 const Icon = item.icon;
                                 const isActive = activeSection === item.id;
@@ -364,16 +348,16 @@ export default function MyAccount(props: Props) {
                                         <Link
                                             key={item.id}
                                             href={item.href}
-                                            className={`flex items-center gap-3 px-5 py-4 group transition-all ${
+                                            className={`flex items-center gap-3 px-4 py-3.5 group transition-colors ${
                                                 idx !== 0
-                                                    ? "border-t border-gray-50"
+                                                    ? "border-t border-border"
                                                     : ""
-                                            } hover:bg-orange-50`}
+                                            } hover:bg-primary/5`}
                                         >
-                                            <div className="w-9 h-9 rounded-xl bg-muted/80 group-hover:bg-card flex items-center justify-center transition-colors">
-                                                <Icon className="h-4.5 w-4.5 text-muted-foreground group-hover:text-primary transition-colors" />
+                                            <div className="w-9 h-9 rounded-xl bg-background border border-border flex items-center justify-center group-hover:border-primary/40 transition-colors">
+                                                <Icon className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
                                             </div>
-                                            <span className="font-bold text-sm text-card-foreground group-hover:text-primary transition-colors">
+                                            <span className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
                                                 {item.label}
                                             </span>
                                             <ChevronRight className="h-4 w-4 text-muted-foreground ml-auto group-hover:text-primary transition-colors" />
@@ -387,32 +371,30 @@ export default function MyAccount(props: Props) {
                                         onClick={() =>
                                             setActiveSection(item.id)
                                         }
-                                        className={`w-full flex items-center gap-3 px-5 py-4 group transition-all ${
+                                        className={`w-full flex items-center gap-3 px-4 py-3.5 group transition-colors ${
                                             idx !== 0
-                                                ? "border-t border-gray-50"
+                                                ? "border-t border-border"
                                                 : ""
-                                        } ${isActive ? "bg-orange-50" : "hover:bg-orange-50"}`}
+                                        } ${
+                                            isActive
+                                                ? "bg-primary/5"
+                                                : "hover:bg-background"
+                                        }`}
                                     >
                                         <div
                                             className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${
                                                 isActive
-                                                    ? "bg-primary"
-                                                    : "bg-muted/80 group-hover:bg-card"
+                                                    ? "bg-primary text-white"
+                                                    : "bg-background border border-border text-muted-foreground group-hover:text-primary"
                                             }`}
                                         >
-                                            <Icon
-                                                className={`h-[18px] w-[18px] transition-colors ${
-                                                    isActive
-                                                        ? "text-white"
-                                                        : "text-muted-foreground group-hover:text-primary"
-                                                }`}
-                                            />
+                                            <Icon className="h-4 w-4" />
                                         </div>
                                         <span
-                                            className={`font-bold text-sm transition-colors ${
+                                            className={`font-semibold text-sm transition-colors ${
                                                 isActive
-                                                    ? "text-primary"
-                                                    : "text-card-foreground group-hover:text-primary"
+                                                    ? "text-primary font-bold"
+                                                    : "text-foreground group-hover:text-primary"
                                             }`}
                                         >
                                             {item.label}
@@ -428,37 +410,36 @@ export default function MyAccount(props: Props) {
                                 );
                             })}
 
-                            {/* Logout */}
                             <button
                                 onClick={handleLogout}
-                                className="w-full flex items-center gap-3 px-5 py-4 border-t border-gray-50 group hover:bg-red-50 transition-all"
+                                className="w-full flex items-center gap-3 px-4 py-3.5 border-t border-border group hover:bg-red-50 transition-colors"
                             >
-                                <div className="w-9 h-9 rounded-xl bg-muted/80 group-hover:bg-card flex items-center justify-center transition-colors">
-                                    <LogOut className="h-[18px] w-[18px] text-muted-foreground group-hover:text-red-500 transition-colors" />
+                                <div className="w-9 h-9 rounded-xl bg-background border border-border flex items-center justify-center">
+                                    <LogOut className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
                                 </div>
-                                <span className="font-bold text-sm text-card-foreground group-hover:text-red-500 transition-colors">
+                                <span className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
                                     Logout
                                 </span>
                             </button>
                         </nav>
                     </aside>
 
-                    {/* ── Main Content ── */}
+                    {/* Main Content */}
                     <main>
                         {/* Profile Information */}
                         {activeSection === "profile" && (
-                            <div className="bg-card rounded-3xl shadow-sm border border-border p-4 md:p-8">
-                                <div className="flex items-center justify-between mb-8">
+                            <div className="bg-card rounded-2xl shadow-sm border border-border p-6 md:p-8">
+                                <div className="flex items-center justify-between mb-6 pb-4 border-b border-border">
                                     <div>
-                                        <h3 className="text-xl font-black text-foreground uppercase italic">
+                                        <h2 className="text-xl font-extrabold text-foreground">
                                             Profile Information
-                                        </h3>
-                                        <p className="text-sm text-muted-foreground mt-1">
-                                            Update your personal details
+                                        </h2>
+                                        <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
+                                            Update your personal account details
                                         </p>
                                     </div>
-                                    <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center">
-                                        <Edit3 className="h-5 w-5 text-primary" />
+                                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                                        <Edit3 className="h-4 w-4 text-primary" />
                                     </div>
                                 </div>
 
@@ -466,9 +447,9 @@ export default function MyAccount(props: Props) {
                                     onSubmit={handleProfileUpdate}
                                     className="space-y-6"
                                 >
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                        <div className="space-y-2">
-                                            <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                        <div className="space-y-1.5">
+                                            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                                 Full Name
                                             </Label>
                                             <Input
@@ -479,17 +460,17 @@ export default function MyAccount(props: Props) {
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="h-12 rounded-xl border-border focus:border-primary focus:ring-[#FF4E00]/20 font-semibold"
+                                                className="h-11 rounded-xl border-border bg-background font-medium focus-visible:ring-primary"
                                                 placeholder="Your name"
                                             />
                                             {profileForm.errors.name && (
-                                                <p className="text-xs text-red-500">
+                                                <p className="text-xs text-primary">
                                                     {profileForm.errors.name}
                                                 </p>
                                             )}
                                         </div>
-                                        <div className="space-y-2">
-                                            <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">
+                                        <div className="space-y-1.5">
+                                            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                                 Email Address
                                             </Label>
                                             <Input
@@ -501,17 +482,17 @@ export default function MyAccount(props: Props) {
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="h-12 rounded-xl border-border focus:border-primary focus:ring-[#FF4E00]/20 font-semibold"
+                                                className="h-11 rounded-xl border-border bg-background font-medium focus-visible:ring-primary"
                                                 placeholder="you@email.com"
                                             />
                                             {profileForm.errors.email && (
-                                                <p className="text-xs text-red-500">
+                                                <p className="text-xs text-primary">
                                                     {profileForm.errors.email}
                                                 </p>
                                             )}
                                         </div>
-                                        <div className="space-y-2">
-                                            <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">
+                                        <div className="space-y-1.5">
+                                            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                                 Phone Number
                                             </Label>
                                             <Input
@@ -522,11 +503,11 @@ export default function MyAccount(props: Props) {
                                                         e.target.value,
                                                     )
                                                 }
-                                                className="h-12 rounded-xl border-border focus:border-primary focus:ring-[#FF4E00]/20 font-semibold"
+                                                className="h-11 rounded-xl border-border bg-background font-medium focus-visible:ring-primary"
                                                 placeholder="01XXXXXXXXX"
                                             />
                                             {profileForm.errors.phone && (
-                                                <p className="text-xs text-red-500">
+                                                <p className="text-xs text-primary">
                                                     {profileForm.errors.phone}
                                                 </p>
                                             )}
@@ -537,9 +518,9 @@ export default function MyAccount(props: Props) {
                                         <Button
                                             type="submit"
                                             disabled={profileForm.processing}
-                                            className="h-12 px-8 bg-primary hover:bg-black text-white rounded-xl font-black gap-2 transition-all"
+                                            className="h-11 px-7 bg-primary hover:bg-[#111315] text-white rounded-xl font-bold text-xs uppercase tracking-wider gap-2 transition-colors"
                                         >
-                                            Save Changes{" "}
+                                            Save Changes
                                             <ArrowRight className="h-4 w-4" />
                                         </Button>
                                     </div>
@@ -549,14 +530,14 @@ export default function MyAccount(props: Props) {
 
                         {/* Password Section */}
                         {activeSection === "password" && (
-                            <div className="bg-card rounded-3xl shadow-sm border border-border p-4 md:p-8">
-                                <div className="mb-8">
-                                    <h3 className="text-xl font-black text-foreground uppercase italic">
+                            <div className="bg-card rounded-2xl shadow-sm border border-border p-6 md:p-8">
+                                <div className="mb-6 pb-4 border-b border-border">
+                                    <h2 className="text-xl font-extrabold text-foreground">
                                         {has_password
                                             ? "Change Password"
                                             : "Set Password"}
-                                    </h3>
-                                    <p className="text-sm text-muted-foreground mt-1">
+                                    </h2>
+                                    <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
                                         {has_password
                                             ? "Update your password to keep your account secure"
                                             : "Create a password for your account to login without OTP"}
@@ -565,20 +546,20 @@ export default function MyAccount(props: Props) {
 
                                 <form
                                     onSubmit={handlePasswordUpdate}
-                                    className="space-y-6 max-w-md"
+                                    className="space-y-5 max-w-md"
                                 >
                                     {has_password && (
-                                        <div className="space-y-2">
+                                        <div className="space-y-1.5">
                                             <Label
                                                 htmlFor="current_password"
-                                                className="text-xs font-black uppercase tracking-widest text-muted-foreground"
+                                                className="text-xs font-bold uppercase tracking-wider text-muted-foreground"
                                             >
                                                 Current Password
                                             </Label>
                                             <Input
                                                 id="current_password"
                                                 type="password"
-                                                className="h-12 border-border rounded-xl focus:ring-[#FF4E00] focus:border-primary"
+                                                className="h-11 border-border bg-background rounded-xl focus-visible:ring-primary"
                                                 value={
                                                     passwordForm.data
                                                         .current_password
@@ -593,17 +574,17 @@ export default function MyAccount(props: Props) {
                                         </div>
                                     )}
 
-                                    <div className="space-y-2">
+                                    <div className="space-y-1.5">
                                         <Label
                                             htmlFor="password"
-                                            className="text-xs font-black uppercase tracking-widest text-muted-foreground"
+                                            className="text-xs font-bold uppercase tracking-wider text-muted-foreground"
                                         >
                                             New Password
                                         </Label>
                                         <Input
                                             id="password"
                                             type="password"
-                                            className="h-12 border-border rounded-xl focus:ring-[#FF4E00] focus:border-primary"
+                                            className="h-11 border-border bg-background rounded-xl focus-visible:ring-primary"
                                             value={passwordForm.data.password}
                                             onChange={(e) =>
                                                 passwordForm.setData(
@@ -614,17 +595,17 @@ export default function MyAccount(props: Props) {
                                         />
                                     </div>
 
-                                    <div className="space-y-2">
+                                    <div className="space-y-1.5">
                                         <Label
                                             htmlFor="password_confirmation"
-                                            className="text-xs font-black uppercase tracking-widest text-muted-foreground"
+                                            className="text-xs font-bold uppercase tracking-wider text-muted-foreground"
                                         >
                                             Confirm New Password
                                         </Label>
                                         <Input
                                             id="password_confirmation"
                                             type="password"
-                                            className="h-12 border-border rounded-xl focus:ring-[#FF4E00] focus:border-primary"
+                                            className="h-11 border-border bg-background rounded-xl focus-visible:ring-primary"
                                             value={
                                                 passwordForm.data
                                                     .password_confirmation
@@ -640,7 +621,7 @@ export default function MyAccount(props: Props) {
 
                                     <Button
                                         disabled={passwordForm.processing}
-                                        className="w-full h-12 bg-black hover:bg-primary text-white rounded-xl font-black transition-all"
+                                        className="w-full h-11 bg-[#111315] hover:bg-primary text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-colors"
                                     >
                                         {has_password
                                             ? "Update Password"
@@ -652,14 +633,14 @@ export default function MyAccount(props: Props) {
 
                         {/* Address Book */}
                         {activeSection === "address" && (
-                            <div className="bg-card rounded-3xl shadow-sm border border-border p-4 md:p-8">
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 md:mb-8">
+                            <div className="bg-card rounded-2xl shadow-sm border border-border p-6 md:p-8">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-border">
                                     <div>
-                                        <h3 className="text-xl font-black text-foreground uppercase italic">
+                                        <h2 className="text-xl font-extrabold text-foreground">
                                             Address Book
-                                        </h3>
-                                        <p className="text-sm text-muted-foreground mt-1">
-                                            Manage your delivery addresses
+                                        </h2>
+                                        <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
+                                            Manage your saved delivery addresses
                                         </p>
                                     </div>
                                     <Button
@@ -668,7 +649,7 @@ export default function MyAccount(props: Props) {
                                             addressForm.reset();
                                             setIsAddressModalOpen(true);
                                         }}
-                                        className="h-10 px-5 bg-primary hover:bg-black text-white rounded-xl font-black gap-2 transition-all text-sm"
+                                        className="h-10 px-5 bg-primary hover:bg-[#111315] text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-colors"
                                     >
                                         + Add New Address
                                     </Button>
@@ -676,14 +657,14 @@ export default function MyAccount(props: Props) {
 
                                 {addresses.length === 0 ? (
                                     <div className="text-center py-16">
-                                        <div className="w-20 h-20 bg-muted/80 rounded-3xl flex items-center justify-center mx-auto mb-4">
-                                            <MapPin className="h-9 w-9 text-muted-foreground" />
+                                        <div className="w-16 h-16 bg-background border border-border rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                            <MapPin className="h-7 w-7 text-muted-foreground" />
                                         </div>
-                                        <h4 className="font-black text-foreground text-lg">
+                                        <h3 className="font-bold text-foreground text-base">
                                             No addresses saved
-                                        </h4>
-                                        <p className="text-muted-foreground text-sm mt-2">
-                                            Save your addresses for a faster
+                                        </h3>
+                                        <p className="text-muted-foreground text-xs mt-1">
+                                            Save your addresses for faster
                                             checkout.
                                         </p>
                                     </div>
@@ -692,34 +673,34 @@ export default function MyAccount(props: Props) {
                                         {addresses.map((address) => (
                                             <div
                                                 key={address.id}
-                                                className={`p-6 rounded-[2rem] border-2 transition-all ${
+                                                className={`p-5 rounded-2xl border-2 transition-all ${
                                                     address.is_default
-                                                        ? "border-primary bg-orange-50/30"
-                                                        : "border-gray-50 hover:border-border bg-muted/30"
+                                                        ? "border-primary bg-primary/5"
+                                                        : "border-border bg-background/50 hover:border-foreground/30"
                                                 }`}
                                             >
-                                                <div className="flex items-center justify-between mb-4">
+                                                <div className="flex items-center justify-between mb-3">
                                                     <span
-                                                        className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${
+                                                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                                                             address.is_default
                                                                 ? "bg-primary text-white"
-                                                                : "bg-muted/80 text-muted-foreground"
+                                                                : "bg-muted text-muted-foreground"
                                                         }`}
                                                     >
                                                         {address.type}{" "}
                                                         {address.is_default &&
                                                             "(Default)"}
                                                     </span>
-                                                    <div className="flex items-center gap-2">
+                                                    <div className="flex items-center gap-1.5">
                                                         <button
                                                             onClick={() =>
                                                                 openEditModal(
                                                                     address,
                                                                 )
                                                             }
-                                                            className="p-2 bg-card rounded-lg hover:text-primary transition-colors shadow-sm"
+                                                            className="p-2 bg-card border border-border rounded-lg hover:text-primary transition-colors"
                                                         >
-                                                            <Edit3 className="h-4 w-4" />
+                                                            <Edit3 className="h-3.5 w-3.5" />
                                                         </button>
                                                         <button
                                                             onClick={() =>
@@ -727,16 +708,16 @@ export default function MyAccount(props: Props) {
                                                                     address.id,
                                                                 )
                                                             }
-                                                            className="p-2 bg-card rounded-lg hover:text-red-500 transition-colors shadow-sm"
+                                                            className="p-2 bg-card border border-border rounded-lg hover:text-primary transition-colors"
                                                         >
-                                                            <Trash2 className="h-4 w-4" />
+                                                            <Trash2 className="h-3.5 w-3.5" />
                                                         </button>
                                                     </div>
                                                 </div>
-                                                <h4 className="font-black text-foreground text-sm italic uppercase mb-2">
+                                                <h4 className="font-bold text-foreground text-sm mb-1.5">
                                                     {address.full_name}
                                                 </h4>
-                                                <p className="text-xs text-muted-foreground font-medium leading-relaxed mb-3 italic">
+                                                <p className="text-xs text-muted-foreground leading-relaxed mb-3">
                                                     {address.address_line_1}
                                                     <br />
                                                     {address.address_line_2 && (
@@ -753,8 +734,8 @@ export default function MyAccount(props: Props) {
                                                     )}
                                                     {address.postal_code}
                                                 </p>
-                                                <div className="flex items-center gap-2 text-[11px] font-bold text-muted-foreground italic">
-                                                    <Phone className="h-3 w-3 text-primary" />{" "}
+                                                <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+                                                    <Phone className="h-3.5 w-3.5 text-primary" />
                                                     {address.phone}
                                                 </div>
                                             </div>
@@ -766,35 +747,35 @@ export default function MyAccount(props: Props) {
 
                         {/* My Orders */}
                         {activeSection === "orders" && (
-                            <div className="bg-card rounded-3xl shadow-sm border border-border p-4 md:p-8">
-                                <div className="flex items-center justify-between mb-8">
+                            <div className="bg-card rounded-2xl shadow-sm border border-border p-6 md:p-8">
+                                <div className="flex items-center justify-between mb-6 pb-4 border-b border-border">
                                     <div>
-                                        <h3 className="text-xl font-black text-foreground uppercase italic">
+                                        <h2 className="text-xl font-extrabold text-foreground">
                                             My Orders
-                                        </h3>
-                                        <p className="text-sm text-muted-foreground mt-1">
-                                            Track and manage your orders
+                                        </h2>
+                                        <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
+                                            Track and manage your recent orders
                                         </p>
                                     </div>
-                                    <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center">
-                                        <Package className="h-5 w-5 text-primary" />
+                                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                                        <Package className="h-4 w-4 text-primary" />
                                     </div>
                                 </div>
 
                                 {orders.length === 0 ? (
                                     <div className="text-center py-16">
-                                        <div className="w-20 h-20 bg-muted/80 rounded-3xl flex items-center justify-center mx-auto mb-4">
-                                            <Package className="h-9 w-9 text-muted-foreground" />
+                                        <div className="w-16 h-16 bg-background border border-border rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                            <Package className="h-7 w-7 text-muted-foreground" />
                                         </div>
-                                        <h4 className="font-black text-foreground text-lg">
+                                        <h3 className="font-bold text-foreground text-base">
                                             No orders yet
-                                        </h4>
-                                        <p className="text-muted-foreground text-sm mt-2">
+                                        </h3>
+                                        <p className="text-muted-foreground text-xs mt-1">
                                             Your order history will appear here.
                                         </p>
                                         <Link href="/">
-                                            <Button className="mt-6 h-12 px-8 bg-primary hover:bg-black text-white rounded-xl font-black gap-2 transition-all">
-                                                Start Shopping{" "}
+                                            <Button className="mt-6 h-11 px-7 bg-primary hover:bg-[#111315] text-white rounded-xl font-bold text-xs uppercase tracking-wider gap-2">
+                                                Start Shopping
                                                 <ArrowRight className="h-4 w-4" />
                                             </Button>
                                         </Link>
@@ -804,7 +785,7 @@ export default function MyAccount(props: Props) {
                                         {orders.map((order) => (
                                             <div
                                                 key={order.id}
-                                                className="group border border-border rounded-2xl sm:rounded-[2rem] p-4 md:p-6 hover:border-primary/30 hover:shadow-xl hover:shadow-orange-50/50 transition-all duration-300"
+                                                className="group border border-border rounded-2xl p-4 md:p-5 bg-background/40 hover:border-primary/40 hover:bg-card transition-all"
                                             >
                                                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                                                     <Link
@@ -812,23 +793,22 @@ export default function MyAccount(props: Props) {
                                                             "account.orders.show",
                                                             order.id,
                                                         )}
-                                                        className="flex items-center gap-4 hover:opacity-80 transition-opacity"
+                                                        className="flex items-center gap-3.5 hover:opacity-85 transition-opacity"
                                                     >
-                                                        <div className="w-12 h-12 rounded-2xl bg-muted flex items-center justify-center font-black text-primary group-hover:bg-primary group-hover:text-white transition-colors italic">
+                                                        <div className="w-11 h-11 rounded-xl bg-[#111315] text-white flex items-center justify-center font-bold text-xs group-hover:bg-primary transition-colors">
                                                             #
                                                             {order.order_number.slice(
                                                                 -4,
                                                             )}
-                                                            
                                                         </div>
                                                         <div>
-                                                            <h4 className="font-black text-foreground text-sm uppercase tracking-tight">
+                                                            <h4 className="font-bold text-foreground text-sm">
                                                                 Order{" "}
                                                                 {
                                                                     order.order_number
                                                                 }
                                                             </h4>
-                                                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">
+                                                            <p className="text-xs text-muted-foreground mt-0.5">
                                                                 {new Date(
                                                                     order.created_at,
                                                                 ).toLocaleDateString(
@@ -844,15 +824,15 @@ export default function MyAccount(props: Props) {
                                                     </Link>
                                                     <div className="flex items-center gap-3">
                                                         <span
-                                                            className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border ${getStatusColor(order.status)}`}
+                                                            className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${getStatusColor(order.status)}`}
                                                         >
                                                             {order.status}
                                                         </span>
                                                         <div className="text-right">
-                                                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">
+                                                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
                                                                 Total
                                                             </p>
-                                                            <p className="text-lg font-black text-foreground">
+                                                            <p className="text-base font-extrabold text-foreground">
                                                                 ৳
                                                                 {Number(
                                                                     order.total_amount,
@@ -865,10 +845,10 @@ export default function MyAccount(props: Props) {
                                                 {order.status.toLowerCase() ===
                                                     "cancelled" &&
                                                     order.cancel_reason && (
-                                                        <div className="mb-4 px-4 py-3 bg-red-50/50 border border-red-100/50 rounded-2xl flex items-center gap-3">
+                                                        <div className="mb-4 px-4 py-2.5 bg-red-50 border border-red-100 rounded-xl flex items-center gap-2.5">
                                                             <AlertCircle className="h-4 w-4 text-red-500 shrink-0" />
-                                                            <p className="text-[11px] font-medium text-red-700 leading-tight">
-                                                                <span className="font-black uppercase italic mr-1 text-[10px]">
+                                                            <p className="text-xs text-red-700 leading-tight">
+                                                                <span className="font-bold mr-1">
                                                                     Cancelled
                                                                     {order.canceller
                                                                         ? ` by ${order.canceller.name}`
@@ -887,9 +867,9 @@ export default function MyAccount(props: Props) {
                                                         "account.orders.show",
                                                         order.id,
                                                     )}
-                                                    className="bg-muted/50 rounded-2xl p-4 flex flex-wrap gap-4 items-center hover:bg-muted transition-all active:scale-[0.99] w-full"
+                                                    className="bg-card rounded-xl border border-border p-3.5 flex flex-wrap gap-3.5 items-center hover:border-primary/40 transition-colors w-full"
                                                 >
-                                                    <div className="flex -space-x-3 overflow-hidden">
+                                                    <div className="flex -space-x-2.5 overflow-hidden">
                                                         {order.items
                                                             .slice(0, 3)
                                                             .map(
@@ -899,15 +879,46 @@ export default function MyAccount(props: Props) {
                                                                 ) => (
                                                                     <div
                                                                         key={i}
-                                                                        className="inline-block h-10 w-10 rounded-xl ring-2 ring-white bg-card overflow-hidden border border-border shadow-sm"
+                                                                        className="inline-block h-10 w-10 rounded-lg ring-2 ring-card bg-background overflow-hidden border border-border"
                                                                     >
                                                                         <img
                                                                             src={
-                                                                                (item.product?.primary_image?.image_path || item.image)
-                                                                                    ? (item.product?.primary_image?.image_path || item.image).startsWith("http") || (item.product?.primary_image?.image_path || item.image).startsWith("/storage/")
-                                                                                        ? (item.product?.primary_image?.image_path || item.image)
-                                                                                        : `/storage/${(item.product?.primary_image?.image_path || item.image)}`
-                                                                                    : `https://placehold.co/100x100?text=${item.product_name[0]}`
+                                                                                item
+                                                                                    .product
+                                                                                    ?.primary_image
+                                                                                    ?.image_path ||
+                                                                                item.image
+                                                                                    ? (
+                                                                                          item
+                                                                                              .product
+                                                                                              ?.primary_image
+                                                                                              ?.image_path ||
+                                                                                          item.image
+                                                                                      ).startsWith(
+                                                                                          "http",
+                                                                                      ) ||
+                                                                                      (
+                                                                                          item
+                                                                                              .product
+                                                                                              ?.primary_image
+                                                                                              ?.image_path ||
+                                                                                          item.image
+                                                                                      ).startsWith(
+                                                                                          "/storage/",
+                                                                                      )
+                                                                                        ? item
+                                                                                              .product
+                                                                                              ?.primary_image
+                                                                                              ?.image_path ||
+                                                                                          item.image
+                                                                                        : `/storage/${
+                                                                                              item
+                                                                                                  .product
+                                                                                                  ?.primary_image
+                                                                                                  ?.image_path ||
+                                                                                              item.image
+                                                                                          }`
+                                                                                    : `https://placehold.co/100x100/f4f5f7/111315?text=${encodeURIComponent(item.product_name[0] || "P")}`
                                                                             }
                                                                             alt={
                                                                                 item.product_name
@@ -919,14 +930,14 @@ export default function MyAccount(props: Props) {
                                                             )}
                                                         {order.items.length >
                                                             3 && (
-                                                            <div className="flex items-center justify-center h-10 w-10 rounded-xl ring-2 ring-white bg-primary text-white text-[10px] font-black">
+                                                            <div className="flex items-center justify-center h-10 w-10 rounded-lg ring-2 ring-card bg-primary text-white text-[10px] font-bold">
                                                                 +
                                                                 {order.items
                                                                     .length - 3}
                                                             </div>
                                                         )}
                                                     </div>
-                                                    <p className="text-xs font-bold text-muted-foreground">
+                                                    <p className="text-xs font-medium text-muted-foreground">
                                                         {order.items
                                                             .map(
                                                                 (it: any) =>
@@ -945,53 +956,55 @@ export default function MyAccount(props: Props) {
                                                             : ""}
                                                     </p>
                                                 </Link>
-                                                <div className="flex flex-wrap items-center gap-2 mt-2">
-                                                        {order.status.toLowerCase() ===
-                                                            "pending" && (
-                                                            <Button
-                                                                variant="outline"
-                                                                size="sm"
-                                                                onClick={() =>
-                                                                    handleCancelOrder(
-                                                                        order.id,
-                                                                    )
-                                                                }
-                                                                className="h-8 rounded-lg border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 font-bold text-[10px] uppercase tracking-wider transition-all"
-                                                            >
-                                                                Cancel
-                                                            </Button>
-                                                        )}
+
+                                                <div className="flex flex-wrap items-center gap-3 mt-3 pt-1">
+                                                    {order.status.toLowerCase() ===
+                                                        "pending" && (
                                                         <Button
-                                                            asChild
-                                                            variant="ghost"
-                                                            className="text-xs font-black text-primary hover:text-black hover:bg-transparent group/btn p-0 h-auto"
-                                                        >
-                                                            <Link
-                                                                href={route(
-                                                                    "account.orders.show",
+                                                            variant="outline"
+                                                            size="sm"
+                                                            onClick={() =>
+                                                                handleCancelOrder(
                                                                     order.id,
-                                                                )}
-                                                                className="flex items-center gap-1"
-                                                            >
-                                                                VIEW DETAILS{" "}
-                                                                <ArrowRight className="h-3.5 w-3.5 ml-1 transition-transform group-hover/btn:translate-x-1" />
-                                                            </Link>
+                                                                )
+                                                            }
+                                                            className="h-8 rounded-lg border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 font-bold text-[11px] uppercase tracking-wider"
+                                                        >
+                                                            Cancel
                                                         </Button>
-                                                        <Button
-                                                            variant="ghost"
-                                                            onClick={(e) => {
-                                                                e.stopPropagation();
-                                                                window.location.href = route(
+                                                    )}
+                                                    <Button
+                                                        asChild
+                                                        variant="ghost"
+                                                        className="text-xs font-bold text-primary hover:text-foreground hover:bg-transparent group/btn p-0 h-auto"
+                                                    >
+                                                        <Link
+                                                            href={route(
+                                                                "account.orders.show",
+                                                                order.id,
+                                                            )}
+                                                            className="flex items-center gap-1"
+                                                        >
+                                                            View Details
+                                                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1" />
+                                                        </Link>
+                                                    </Button>
+                                                    <Button
+                                                        variant="ghost"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            window.location.href =
+                                                                route(
                                                                     "account.orders.invoice",
                                                                     order.id,
                                                                 );
-                                                            }}
-                                                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 text-primary hover:bg-primary hover:text-white transition-all font-black text-[10px] uppercase tracking-wider h-auto"
-                                                        >
-                                                            <Download className="h-3.5 w-3.5" />
-                                                            <span className="hidden xs:inline">Download </span>Invoice
-                                                        </Button>
-                                                    </div>
+                                                        }}
+                                                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors font-bold text-[11px] uppercase tracking-wider h-auto ml-auto"
+                                                    >
+                                                        <Download className="h-3.5 w-3.5" />
+                                                        <span>Invoice</span>
+                                                    </Button>
+                                                </div>
                                             </div>
                                         ))}
                                     </div>
@@ -1007,9 +1020,9 @@ export default function MyAccount(props: Props) {
                 open={isAddressModalOpen}
                 onOpenChange={setIsAddressModalOpen}
             >
-                <DialogContent className="sm:max-w-[500px] rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
-                    <DialogHeader className="p-8 bg-muted/50">
-                        <DialogTitle className="text-2xl font-black italic uppercase italic">
+                <DialogContent className="sm:max-w-[500px] rounded-2xl p-0 overflow-hidden border border-border shadow-2xl">
+                    <DialogHeader className="p-6 bg-[#111315] text-white">
+                        <DialogTitle className="text-xl font-extrabold text-white">
                             {editingAddress ? "Edit" : "Add"}{" "}
                             <span className="text-primary">Address</span>
                         </DialogTitle>
@@ -1017,15 +1030,15 @@ export default function MyAccount(props: Props) {
 
                     <form
                         onSubmit={handleAddressSubmit}
-                        className="p-8 space-y-5"
+                        className="p-6 space-y-4 bg-card"
                     >
                         <div className="grid grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                            <div className="space-y-1.5">
+                                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                     Address Type
                                 </Label>
                                 <select
-                                    className="w-full h-12 px-4 rounded-xl border border-border focus:ring-2 focus:ring-[#FF4E00]/20 focus:border-primary outline-none font-bold text-sm bg-card"
+                                    className="w-full h-11 px-3 rounded-xl border border-border focus:border-primary outline-none font-medium text-sm bg-background"
                                     value={addressForm.data.type}
                                     onChange={(e) =>
                                         addressForm.setData(
@@ -1039,12 +1052,12 @@ export default function MyAccount(props: Props) {
                                     <option value="shipping">Shipping</option>
                                 </select>
                             </div>
-                            <div className="space-y-2">
-                                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                            <div className="space-y-1.5">
+                                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                     Full Name
                                 </Label>
                                 <Input
-                                    className="h-12 rounded-xl"
+                                    className="h-11 rounded-xl bg-background"
                                     value={addressForm.data.full_name}
                                     onChange={(e) =>
                                         addressForm.setData(
@@ -1058,12 +1071,12 @@ export default function MyAccount(props: Props) {
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                            <div className="space-y-1.5">
+                                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                     Phone
                                 </Label>
                                 <Input
-                                    className="h-12 rounded-xl"
+                                    className="h-11 rounded-xl bg-background"
                                     value={addressForm.data.phone}
                                     onChange={(e) =>
                                         addressForm.setData(
@@ -1074,12 +1087,12 @@ export default function MyAccount(props: Props) {
                                     required
                                 />
                             </div>
-                            <div className="space-y-2">
-                                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                            <div className="space-y-1.5">
+                                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                     Email (Optional)
                                 </Label>
                                 <Input
-                                    className="h-12 rounded-xl"
+                                    className="h-11 rounded-xl bg-background"
                                     type="email"
                                     value={addressForm.data.email}
                                     onChange={(e) =>
@@ -1092,12 +1105,12 @@ export default function MyAccount(props: Props) {
                             </div>
                         </div>
 
-                        <div className="space-y-2">
-                            <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                        <div className="space-y-1.5">
+                            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                 Address Line 1
                             </Label>
                             <Input
-                                className="h-12 rounded-xl"
+                                className="h-11 rounded-xl bg-background"
                                 value={addressForm.data.address_line_1}
                                 onChange={(e) =>
                                     addressForm.setData(
@@ -1110,12 +1123,12 @@ export default function MyAccount(props: Props) {
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                            <div className="space-y-1.5">
+                                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                     City
                                 </Label>
                                 <Input
-                                    className="h-12 rounded-xl"
+                                    className="h-11 rounded-xl bg-background"
                                     value={addressForm.data.city}
                                     onChange={(e) =>
                                         addressForm.setData(
@@ -1126,12 +1139,12 @@ export default function MyAccount(props: Props) {
                                     required
                                 />
                             </div>
-                            <div className="space-y-2">
-                                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                            <div className="space-y-1.5">
+                                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                     Postal Code
                                 </Label>
                                 <Input
-                                    className="h-12 rounded-xl"
+                                    className="h-11 rounded-xl bg-background"
                                     value={addressForm.data.postal_code}
                                     onChange={(e) =>
                                         addressForm.setData(
@@ -1143,11 +1156,11 @@ export default function MyAccount(props: Props) {
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-2 pt-2">
+                        <div className="flex items-center gap-2 pt-1">
                             <input
                                 type="checkbox"
                                 id="is_default"
-                                className="w-4 h-4 rounded border-border text-primary focus:ring-[#FF4E00]"
+                                className="w-4 h-4 rounded border-border accent-primary"
                                 checked={addressForm.data.is_default}
                                 onChange={(e) =>
                                     addressForm.setData(
@@ -1158,7 +1171,7 @@ export default function MyAccount(props: Props) {
                             />
                             <Label
                                 htmlFor="is_default"
-                                className="text-xs font-bold text-muted-foreground cursor-pointer"
+                                className="text-xs font-semibold text-muted-foreground cursor-pointer"
                             >
                                 Set as default address
                             </Label>
@@ -1169,13 +1182,13 @@ export default function MyAccount(props: Props) {
                                 type="button"
                                 variant="ghost"
                                 onClick={() => setIsAddressModalOpen(false)}
-                                className="flex-1 h-12 rounded-xl font-black uppercase tracking-widest text-xs"
+                                className="flex-1 h-11 rounded-xl font-bold uppercase tracking-wider text-xs"
                             >
                                 Cancel
                             </Button>
                             <Button
                                 disabled={addressForm.processing}
-                                className="flex-1 h-12 bg-black hover:bg-primary text-white rounded-xl font-black uppercase tracking-widest text-xs transition-all"
+                                className="flex-1 h-11 bg-[#111315] hover:bg-primary text-white rounded-xl font-bold uppercase tracking-wider text-xs transition-colors"
                             >
                                 {editingAddress ? "Update" : "Save"} Address
                             </Button>
@@ -1183,17 +1196,18 @@ export default function MyAccount(props: Props) {
                     </form>
                 </DialogContent>
             </Dialog>
+
             <Dialog open={cancelModalOpen} onOpenChange={setCancelModalOpen}>
-                <DialogContent className="sm:max-w-[425px]">
+                <DialogContent className="sm:max-w-[425px] rounded-2xl">
                     <DialogHeader>
-                        <DialogTitle className="text-xl font-black italic uppercase">
+                        <DialogTitle className="text-xl font-extrabold">
                             Cancel <span className="text-primary">Order</span>
                         </DialogTitle>
                     </DialogHeader>
-                    <div className="py-4">
+                    <div className="py-3">
                         <Label
                             htmlFor="reason"
-                            className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-2 block"
+                            className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2 block"
                         >
                             Reason for Cancellation
                         </Label>
@@ -1202,22 +1216,22 @@ export default function MyAccount(props: Props) {
                             placeholder="Please tell us why you want to cancel..."
                             value={cancelReason}
                             onChange={(e) => setCancelReason(e.target.value)}
-                            className="h-32 rounded-2xl border-border focus:border-primary focus:ring-[#FF4E00]/10 transition-all font-medium text-sm"
+                            className="h-28 rounded-xl border-border focus:border-primary text-sm"
                         />
                     </div>
-                    <DialogFooter className="gap-2 sm:gap-0">
+                    <DialogFooter className="gap-2 sm:gap-2">
                         <Button
                             variant="ghost"
                             onClick={() => setCancelModalOpen(false)}
-                            className="font-bold text-xs uppercase tracking-widest rounded-xl h-12"
+                            className="font-bold text-xs uppercase tracking-wider rounded-xl h-11"
                         >
-                            Wait, Keep it
+                            Keep Order
                         </Button>
                         <Button
                             onClick={submitCancellation}
-                            className="bg-black hover:bg-red-600 text-white font-black text-xs uppercase tracking-widest rounded-xl h-12 transition-all px-8"
+                            className="bg-primary hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl h-11 px-6"
                         >
-                            Cancel Order
+                            Confirm Cancel
                         </Button>
                     </DialogFooter>
                 </DialogContent>

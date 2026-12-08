@@ -1,8 +1,7 @@
 import { jsxs, jsx, Fragment } from "react/jsx-runtime";
 import React__default, { useState } from "react";
 import { Link, router } from "@inertiajs/react";
-import { S as SeoHead } from "./SeoHead-B22vpE2p.js";
-import { S as ShopLayout } from "./ShopLayout-DJPs5wk3.js";
+import { S as ShopLayout, a as SeoHead } from "./ShopLayout-61H_YGx-.js";
 import { P as ProductCard } from "./ProductCard-BajvgdyR.js";
 import { B as Button } from "./button-2vTAXPs7.js";
 import { B as Badge } from "./badge-B8ph6SKh.js";
@@ -220,33 +219,33 @@ function ProductDetails({
   const activeSku = selectedVariant?.sku || product.sku;
   return /* @__PURE__ */ jsxs(ShopLayout, { children: [
     /* @__PURE__ */ jsx(SeoHead, { title: `${product.name} | CarMart` }),
-    /* @__PURE__ */ jsx("div", { className: "bg-card border-b border-border", children: /* @__PURE__ */ jsx("div", { className: "max-w-[100rem] mx-auto px-4 py-3", children: /* @__PURE__ */ jsxs("nav", { className: "flex items-center gap-1.5 text-xs md:text-sm text-muted-foreground overflow-x-auto whitespace-nowrap", children: [
-      /* @__PURE__ */ jsx(
-        Link,
-        {
-          href: "/",
-          className: "hover:text-primary transition-colors font-medium",
-          children: "Home"
-        }
-      ),
-      /* @__PURE__ */ jsx(ChevronRight, { className: "h-3.5 w-3.5 shrink-0 text-muted-foreground/60" }),
-      product.category && /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx("div", { className: "bg-background py-6 md:py-10", children: /* @__PURE__ */ jsxs("div", { className: "max-w-[100rem] mx-auto px-4 space-y-6 md:space-y-8", children: [
+      /* @__PURE__ */ jsxs("nav", { className: "flex items-center gap-1.5 text-xs md:text-sm text-muted-foreground overflow-x-auto whitespace-nowrap", children: [
         /* @__PURE__ */ jsx(
           Link,
           {
-            href: route(
-              "shop.category",
-              product.category.slug || ""
-            ),
+            href: "/",
             className: "hover:text-primary transition-colors font-medium",
-            children: product.category.name
+            children: "Home"
           }
         ),
-        /* @__PURE__ */ jsx(ChevronRight, { className: "h-3.5 w-3.5 shrink-0 text-muted-foreground/60" })
+        /* @__PURE__ */ jsx(ChevronRight, { className: "h-3.5 w-3.5 shrink-0 text-muted-foreground/60" }),
+        product.category && /* @__PURE__ */ jsxs(Fragment, { children: [
+          /* @__PURE__ */ jsx(
+            Link,
+            {
+              href: route(
+                "shop.category",
+                product.category.slug || ""
+              ),
+              className: "hover:text-primary transition-colors font-medium",
+              children: product.category.name
+            }
+          ),
+          /* @__PURE__ */ jsx(ChevronRight, { className: "h-3.5 w-3.5 shrink-0 text-muted-foreground/60" })
+        ] }),
+        /* @__PURE__ */ jsx("span", { className: "text-foreground font-semibold truncate", children: product.name })
       ] }),
-      /* @__PURE__ */ jsx("span", { className: "text-foreground font-semibold truncate", children: product.name })
-    ] }) }) }),
-    /* @__PURE__ */ jsx("div", { className: "bg-background py-8 md:py-10", children: /* @__PURE__ */ jsxs("div", { className: "max-w-[100rem] mx-auto px-4 space-y-8 md:space-y-10", children: [
       /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start", children: [
         /* @__PURE__ */ jsxs("div", { className: "lg:col-span-6 bg-card rounded-2xl border border-border p-4 md:p-6 shadow-sm space-y-4", children: [
           /* @__PURE__ */ jsxs("div", { className: "relative aspect-square bg-background rounded-xl overflow-hidden border border-border/60 group", children: [

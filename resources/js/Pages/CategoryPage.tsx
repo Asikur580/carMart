@@ -10,6 +10,7 @@ import {
     ArrowUpDown,
     Filter,
     Check,
+    Layers,
 } from "lucide-react";
 import {
     Sheet,
@@ -58,7 +59,6 @@ interface CategoryPageProps {
 }
 
 const CategoryPage = (props: CategoryPageProps) => {
-    // Explicit null/undefined checks
     const category =
         props && props.category ? props.category : ({} as Category);
     const products =
@@ -122,7 +122,6 @@ const CategoryPage = (props: CategoryPageProps) => {
         setCurrentSort(value);
     };
 
-    // Auto apply sort change
     useEffect(() => {
         if (currentSort !== (filters?.sort || "default")) {
             applyFilters();
@@ -133,20 +132,23 @@ const CategoryPage = (props: CategoryPageProps) => {
         setMinPrice("");
         setMaxPrice("");
         setSelectedBrands([]);
-        router.get(route("shop.category", category.slug), {}, {
-            preserveState: false,
-            preserveScroll: true,
-        });
+        router.get(
+            route("shop.category", category.slug),
+            {},
+            {
+                preserveState: false,
+                preserveScroll: true,
+            },
+        );
     };
 
     const filterContent = (
-        <div className="space-y-8">
-            {/* Clear All Filters Button */}
+        <div className="space-y-6">
             {(filters?.min_price || filters?.max_price || filters?.brands) && (
                 <Button
                     variant="ghost"
                     onClick={clearFilters}
-                    className="w-full flex items-center justify-center gap-2 text-red-500 hover:text-red-600 hover:bg-red-50 font-bold border border-red-100 rounded-xl py-6 underline underline-offset-4"
+                    className="w-full flex items-center justify-center gap-2 text-primary hover:text-primary hover:bg-primary/5 font-bold border border-primary/20 rounded-xl py-2.5"
                 >
                     Clear All Filters
                 </Button>
@@ -154,10 +156,10 @@ const CategoryPage = (props: CategoryPageProps) => {
 
             {/* Price Filter */}
             <div>
-                <h3 className="text-lg font-black text-foreground uppercase tracking-tight mb-4 border-b pb-2">
+                <h3 className="text-xs font-extrabold text-foreground uppercase tracking-wider mb-3 pb-2 border-b border-border">
                     Filter By Price
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-3">
                     <div className="flex items-center gap-2">
                         <div className="relative flex-1">
                             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xs font-bold">
@@ -168,12 +170,10 @@ const CategoryPage = (props: CategoryPageProps) => {
                                 placeholder="Min"
                                 value={minPrice}
                                 onChange={(e) => setMinPrice(e.target.value)}
-                                className="w-full pl-7 pr-3 py-2 border-border rounded-lg text-sm focus:ring-primary focus:border-primary bg-muted/30"
+                                className="w-full pl-7 pr-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:border-primary bg-background"
                             />
                         </div>
-                        <span className="text-muted-foreground font-bold">
-                            -
-                        </span>
+                        <span className="text-muted-foreground font-bold">-</span>
                         <div className="relative flex-1">
                             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xs font-bold">
                                 ৳
@@ -183,13 +183,13 @@ const CategoryPage = (props: CategoryPageProps) => {
                                 placeholder="Max"
                                 value={maxPrice}
                                 onChange={(e) => setMaxPrice(e.target.value)}
-                                className="w-full pl-7 pr-3 py-2 border-border rounded-lg text-sm focus:ring-primary focus:border-primary bg-muted/30"
+                                className="w-full pl-7 pr-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:border-primary bg-background"
                             />
                         </div>
                     </div>
                     <Button
                         onClick={applyFilters}
-                        className="w-full bg-primary text-white py-2.5 rounded-lg text-sm font-black hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+                        className="w-full bg-primary text-white py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-primary/90 transition-all"
                     >
                         Apply Price
                     </Button>
@@ -199,16 +199,16 @@ const CategoryPage = (props: CategoryPageProps) => {
             {/* Brand Filter */}
             {brands.length > 0 && (
                 <div>
-                    <h3 className="text-lg font-black text-foreground uppercase tracking-tight mb-4 border-b pb-2">
+                    <h3 className="text-xs font-extrabold text-foreground uppercase tracking-wider mb-3 pb-2 border-b border-border">
                         Filter By Brand
                     </h3>
-                    <div className="space-y-2 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
+                    <div className="space-y-1 max-h-64 overflow-y-auto pr-1 custom-scrollbar">
                         {brands.map((brand) => (
                             <label
                                 key={brand.id}
-                                className="flex items-center justify-between p-2 rounded-lg hover:bg-muted transition-colors cursor-pointer group"
+                                className="flex items-center justify-between p-2 rounded-lg hover:bg-background transition-colors cursor-pointer group"
                             >
-                                <span className="text-sm font-bold text-muted-foreground group-hover:text-primary transition-colors">
+                                <span className="text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors">
                                     {brand.name}
                                 </span>
                                 <div className="relative">
@@ -232,7 +232,7 @@ const CategoryPage = (props: CategoryPageProps) => {
                     </div>
                     <Button
                         onClick={applyFilters}
-                        className="w-full mt-4 bg-gray-900 text-white font-black hover:bg-gray-800"
+                        className="w-full mt-3 bg-[#111315] hover:bg-primary text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors"
                     >
                         Apply Brands
                     </Button>
@@ -261,43 +261,22 @@ const CategoryPage = (props: CategoryPageProps) => {
         <ShopLayout>
             <SeoHead title={`${category.name} | CarMart`} />
 
-            {/* Desktop Header Section (Hidden on Mobile) */}
-            <div className="hidden lg:block bg-[#F8F9FA] py-8 border-b">
-                <div className="max-w-[100rem] mx-auto px-4">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-                        <Link href="/" className="hover:text-primary">
-                            Home
-                        </Link>
-                        <ChevronRight className="h-4 w-4" />
-                        <span className="text-foreground font-medium">
-                            {category.name}
-                        </span>
-                    </div>
-                    <h1 className="text-2xl md:text-3xl font-black text-foreground uppercase italic tracking-tighter">
-                        Best {category.name} in Bangladesh | Mods with Best
-                        Price
-                    </h1>
-                    <p className="text-muted-foreground font-medium mt-1 max-w-4xl">
-                        Upgrade your ride with premium{" "}
-                        {category.name.toLowerCase()} in Bangladesh. Explore
-                        stylish mods, stickers, covers, and care items at the
-                        best price.
+            {/* Mobile Sticky Header */}
+            <div className="lg:hidden sticky top-16 z-30 bg-card border-b border-border px-4 py-3.5 shadow-sm">
+                <div className="flex items-center justify-between mb-3">
+                    <p className="text-base font-extrabold text-foreground truncate">
+                        {category.name}
                     </p>
+                    <span className="text-xs font-semibold text-muted-foreground shrink-0">
+                        {products.total} items
+                    </span>
                 </div>
-            </div>
-
-            {/* Mobile Header Section (Sticky) */}
-            <div className="lg:hidden sticky top-16 z-30 bg-card border-b px-4 py-4 shadow-sm transform-gpu translate-z-0">
-                <p className="text-lg font-black text-foreground mb-4">
-                    {category.name}
-                </p>
                 <div className="flex items-center gap-3">
-                    {/* Mobile Sort Dropdown */}
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button
                                 variant="outline"
-                                className="flex-1 bg-card border-border text-[#333] font-bold h-10 rounded-lg flex items-center justify-center gap-2"
+                                className="flex-1 bg-card border-border text-foreground font-bold h-10 rounded-xl flex items-center justify-center gap-2"
                             >
                                 Sort <ArrowUpDown className="h-4 w-4" />
                             </Button>
@@ -309,7 +288,11 @@ const CategoryPage = (props: CategoryPageProps) => {
                                 <DropdownMenuItem
                                     key={opt.value}
                                     onClick={() => handleSortChange(opt.value)}
-                                    className={`font-bold ${currentSort === opt.value ? "text-primary bg-primary/5" : ""}`}
+                                    className={`font-semibold ${
+                                        currentSort === opt.value
+                                            ? "text-primary bg-primary/5"
+                                            : ""
+                                    }`}
                                 >
                                     {opt.label}
                                 </DropdownMenuItem>
@@ -317,10 +300,9 @@ const CategoryPage = (props: CategoryPageProps) => {
                         </DropdownMenuContent>
                     </DropdownMenu>
 
-                    {/* Mobile Filter Sheet */}
                     <Sheet>
                         <SheetTrigger asChild>
-                            <Button className="flex-1 bg-primary hover:bg-primary/90 text-white font-black h-10 rounded-lg flex items-center justify-center gap-2 shadow-lg shadow-orange-100">
+                            <Button className="flex-1 bg-primary hover:bg-primary/90 text-white font-bold h-10 rounded-xl flex items-center justify-center gap-2">
                                 Filter{" "}
                                 <SlidersHorizontal className="h-4 w-4" />
                             </Button>
@@ -330,9 +312,9 @@ const CategoryPage = (props: CategoryPageProps) => {
                             className="w-[300px] sm:w-[400px] overflow-y-auto"
                         >
                             <SheetHeader className="mb-6">
-                                <SheetTitle className="text-left flex items-center gap-2 font-black">
-                                    <Filter className="h-5 w-5 text-primary" />{" "}
-                                    FILTERS
+                                <SheetTitle className="text-left flex items-center gap-2 font-bold">
+                                    <Filter className="h-5 w-5 text-primary" />
+                                    Filters
                                 </SheetTitle>
                                 <SheetDescription className="text-left">
                                     Refine your results for {category.name}.
@@ -344,34 +326,39 @@ const CategoryPage = (props: CategoryPageProps) => {
                 </div>
             </div>
 
-            <div className="py-6 lg:py-12 bg-card min-h-screen">
+            {/* Platinum Main Catalog */}
+            <div className="py-8 lg:py-10 bg-background min-h-screen">
                 <div className="max-w-[100rem] mx-auto px-4">
                     <div className="flex flex-col lg:flex-row gap-8">
-                        {/* Sidebar Filters (Hidden on Mobile) */}
+                        {/* Sidebar Card */}
                         <aside className="hidden lg:block w-72 shrink-0">
-                            {filterContent}
+                            <div className="bg-card rounded-2xl border border-border p-5 shadow-sm sticky top-24">
+                                {filterContent}
+                            </div>
                         </aside>
 
-                        {/* Main Content */}
+                        {/* Main Product Grid */}
                         <div className="flex-1">
-                            {/* Desktop Toolbar (Hidden on Mobile) */}
-                            <div className="hidden lg:flex flex-col sm:flex-row sm:items-center justify-between mb-8 bg-muted p-4 rounded-2xl border border-border gap-4">
-                                <div className="text-sm font-bold text-card-foreground">
-                                    Showing{" "}
-                                    <span className="text-primary">
-                                        {products.data.length}
-                                    </span>{" "}
-                                    of{" "}
-                                    <span className="text-primary">
-                                        {products.total}
-                                    </span>{" "}
-                                    results for{" "}
-                                    <span className="italic">
-                                        "{category.name}"
-                                    </span>
+                            {/* Desktop Toolbar */}
+                            <div className="hidden lg:flex items-center justify-between mb-6 bg-card p-4 rounded-2xl border border-border shadow-sm gap-4">
+                                <div>
+                                    <h1 className="text-xl font-extrabold text-foreground tracking-tight">
+                                        {category.name}
+                                    </h1>
+                                    <p className="text-xs font-medium text-muted-foreground mt-0.5">
+                                        Showing{" "}
+                                        <span className="font-bold text-foreground">
+                                            {products.data.length}
+                                        </span>{" "}
+                                        of{" "}
+                                        <span className="font-bold text-primary">
+                                            {products.total}
+                                        </span>{" "}
+                                        results
+                                    </p>
                                 </div>
-                                <div className="flex items-center gap-4">
-                                    <span className="text-xs font-black text-muted-foreground uppercase tracking-wider">
+                                <div className="flex items-center gap-3">
+                                    <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                                         Sort By:
                                     </span>
                                     <select
@@ -379,7 +366,7 @@ const CategoryPage = (props: CategoryPageProps) => {
                                         onChange={(e) =>
                                             handleSortChange(e.target.value)
                                         }
-                                        className="border-border bg-card rounded-lg text-sm font-bold text-foreground focus:ring-[#FF4E00] focus:border-primary cursor-pointer h-9 px-3"
+                                        className="border border-border bg-background rounded-xl text-sm font-semibold text-foreground focus:outline-none focus:border-primary cursor-pointer h-9 px-3"
                                     >
                                         {SortOptions.map((opt) => (
                                             <option
@@ -393,8 +380,7 @@ const CategoryPage = (props: CategoryPageProps) => {
                                 </div>
                             </div>
 
-                            {/* Product Grid - 2 columns on mobile */}
-                            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+                            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5">
                                 {products.data.length > 0 ? (
                                     products.data.map((product) => (
                                         <ProductCard
@@ -403,22 +389,20 @@ const CategoryPage = (props: CategoryPageProps) => {
                                         />
                                     ))
                                 ) : (
-                                    <div className="col-span-full py-20 text-center bg-muted rounded-3xl border border-dashed border-border px-4">
-                                        <h4 className="text-xl font-bold text-muted-foreground">
-                                            No products found for this category
-                                            or filter
+                                    <div className="col-span-full py-20 text-center bg-card rounded-2xl border border-dashed border-border px-4">
+                                        <h4 className="text-lg font-bold text-foreground">
+                                            No products found for this category or filter
                                         </h4>
-                                        <p className="text-sm text-muted-foreground mt-2">
-                                            Try adjusting your filters.
+                                        <p className="text-sm text-muted-foreground mt-1.5">
+                                            Try adjusting your price or brand filters.
                                         </p>
                                     </div>
                                 )}
                             </div>
 
-                            {/* Pagination */}
                             {products.data.length > 0 &&
                                 products.links.length > 3 && (
-                                    <div className="mt-12 md:mt-16 flex justify-center gap-2 flex-wrap">
+                                    <div className="mt-12 flex justify-center gap-2 flex-wrap">
                                         {products.links.map((link, i) => (
                                             <Link
                                                 key={i}
@@ -426,11 +410,11 @@ const CategoryPage = (props: CategoryPageProps) => {
                                                 dangerouslySetInnerHTML={{
                                                     __html: link.label,
                                                 }}
-                                                className={`px-3 md:px-4 py-2 rounded-lg font-bold text-[13px] md:text-sm transition-all ${
+                                                className={`px-3.5 py-2 rounded-xl font-bold text-xs md:text-sm transition-all ${
                                                     link.active
-                                                        ? "bg-primary text-white shadow-lg shadow-primary/25"
+                                                        ? "bg-primary text-white shadow-sm"
                                                         : "bg-card text-muted-foreground border border-border hover:border-primary hover:text-primary"
-                                                } ${!link.url && "opacity-50 cursor-not-allowed"}`}
+                                                } ${!link.url && "opacity-50 pointer-events-none"}`}
                                             />
                                         ))}
                                     </div>

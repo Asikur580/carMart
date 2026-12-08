@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "@inertiajs/react";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { SeoHead } from "@/components/seo/SeoHead";
-import { BookOpen, Calendar, ChevronRight, User } from "lucide-react";
+import { BookOpen, Calendar, ChevronRight, User, ArrowRight } from "lucide-react";
 
 interface BlogPost {
     id: number;
@@ -25,63 +25,69 @@ interface BlogIndexProps {
     activeCategory?: string;
 }
 
-const BlogIndex = ({ blogs, categories = [], activeCategory = "" }: BlogIndexProps) => {
+const BlogIndex = ({
+    blogs,
+    categories = [],
+    activeCategory = "",
+}: BlogIndexProps) => {
     return (
         <ShopLayout>
             <SeoHead title="Car Care Guides & Blog | CarMart" />
 
-            <div className="bg-[#F8F9FA] py-8 border-b">
-                <div className="max-w-[100rem] mx-auto px-4">
-                    <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-                        <Link href="/" className="hover:text-primary">
-                            Home
-                        </Link>
-                        <ChevronRight className="h-4 w-4" />
-                        <span className="text-foreground font-medium">
-                            Blog &amp; Buying Guides
-                        </span>
-                    </nav>
-                    <h1 className="text-2xl md:text-3xl font-black text-foreground uppercase italic tracking-tighter">
-                        Car Care Guides &amp; Buying Advice
-                    </h1>
-                    <p className="text-muted-foreground font-medium mt-1 max-w-3xl">
-                        Helpful comparisons, installation tips, and product buying guides for car owners in Bangladesh.
-                    </p>
+            <div className="py-8 md:py-12 bg-background min-h-[65vh]">
+                <div className="max-w-[100rem] mx-auto px-4 space-y-6">
+                    <div className="bg-card p-5 md:p-6 rounded-2xl border border-border shadow-sm space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <h1 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
+                                    Car Care Guides &amp; Buying Advice
+                                </h1>
+                                <p className="text-xs md:text-sm text-muted-foreground mt-1">
+                                    Helpful comparisons, installation walkthroughs, and maintenance guides for car owners in Bangladesh.
+                                </p>
+                            </div>
+                            <nav className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                                <Link href="/" className="hover:text-primary transition-colors">
+                                    Home
+                                </Link>
+                                <ChevronRight className="h-3.5 w-3.5" />
+                                <span className="text-foreground font-semibold">
+                                    Blog &amp; Guides
+                                </span>
+                            </nav>
+                        </div>
 
-                    {categories.length > 0 && (
-                        <div className="flex flex-wrap gap-2 mt-5">
-                            <Link
-                                href={route("blog.index")}
-                                className={`px-4 py-1.5 rounded-full text-xs font-bold border transition-colors ${
-                                    !activeCategory
-                                        ? "bg-primary text-white border-primary"
-                                        : "bg-card text-foreground border-border hover:border-primary"
-                                }`}
-                            >
-                                All Guides
-                            </Link>
-                            {categories.map((cat) => (
+                        {categories.length > 0 && (
+                            <div className="flex flex-wrap gap-2 pt-2 border-t border-border">
                                 <Link
-                                    key={cat}
-                                    href={`${route("blog.index")}?category=${encodeURIComponent(cat)}`}
+                                    href={route("blog.index")}
                                     className={`px-4 py-1.5 rounded-full text-xs font-bold border transition-colors ${
-                                        activeCategory === cat
+                                        !activeCategory
                                             ? "bg-primary text-white border-primary"
-                                            : "bg-card text-foreground border-border hover:border-primary"
+                                            : "bg-background text-foreground border-border hover:border-primary"
                                     }`}
                                 >
-                                    {cat}
+                                    All Guides
                                 </Link>
-                            ))}
-                        </div>
-                    )}
-                </div>
-            </div>
+                                {categories.map((cat) => (
+                                    <Link
+                                        key={cat}
+                                        href={`${route("blog.index")}?category=${encodeURIComponent(cat)}`}
+                                        className={`px-4 py-1.5 rounded-full text-xs font-bold border transition-colors ${
+                                            activeCategory === cat
+                                                ? "bg-primary text-white border-primary"
+                                                : "bg-background text-foreground border-border hover:border-primary"
+                                        }`}
+                                    >
+                                        {cat}
+                                    </Link>
+                                ))}
+                            </div>
+                        )}
+                    </div>
 
-            <div className="py-10 md:py-14 bg-card">
-                <div className="max-w-[100rem] mx-auto px-4">
                     {blogs.data.length === 0 ? (
-                        <div className="text-center py-16 border border-dashed rounded-2xl">
+                        <div className="text-center py-20 bg-card border border-dashed border-border rounded-2xl">
                             <BookOpen className="h-12 w-12 text-muted-foreground/40 mx-auto mb-3" />
                             <h2 className="text-xl font-bold text-foreground">
                                 No articles published yet
@@ -96,9 +102,9 @@ const BlogIndex = ({ blogs, categories = [], activeCategory = "" }: BlogIndexPro
                                 <Link
                                     key={post.id}
                                     href={route("blog.show", post.slug)}
-                                    className="group rounded-2xl border border-border overflow-hidden bg-background hover:shadow-lg transition-all flex flex-col"
+                                    className="group rounded-2xl border border-border overflow-hidden bg-card hover:border-primary/40 hover:shadow-lg transition-all flex flex-col"
                                 >
-                                    <div className="aspect-[16/9] bg-muted overflow-hidden">
+                                    <div className="aspect-[16/9] bg-background overflow-hidden">
                                         <img
                                             src={
                                                 post.featured_image ||
@@ -112,8 +118,8 @@ const BlogIndex = ({ blogs, categories = [], activeCategory = "" }: BlogIndexPro
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                         />
                                     </div>
-                                    <div className="p-5 flex-1 flex flex-col">
-                                        <span className="text-[11px] font-black uppercase tracking-wider text-primary mb-2">
+                                    <div className="p-6 flex-1 flex flex-col">
+                                        <span className="text-[11px] font-bold uppercase tracking-wider text-primary mb-2">
                                             {post.category}
                                         </span>
                                         <h2 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-2">
@@ -124,17 +130,22 @@ const BlogIndex = ({ blogs, categories = [], activeCategory = "" }: BlogIndexPro
                                                 {post.excerpt}
                                             </p>
                                         )}
-                                        <div className="flex items-center justify-between text-xs text-muted-foreground pt-3 border-t border-border mt-auto">
-                                            <span className="flex items-center gap-1">
-                                                <User className="h-3.5 w-3.5" />
-                                                {post.author?.name || "CarMart Team"}
-                                            </span>
-                                            {post.published_at && (
+                                        <div className="flex items-center justify-between text-xs text-muted-foreground pt-4 border-t border-border mt-auto">
+                                            <div className="flex items-center gap-3">
                                                 <span className="flex items-center gap-1">
-                                                    <Calendar className="h-3.5 w-3.5" />
-                                                    {new Date(post.published_at).toLocaleDateString()}
+                                                    <User className="h-3.5 w-3.5" />
+                                                    {post.author?.name || "CarMart Team"}
                                                 </span>
-                                            )}
+                                                {post.published_at && (
+                                                    <span className="flex items-center gap-1">
+                                                        <Calendar className="h-3.5 w-3.5" />
+                                                        {new Date(
+                                                            post.published_at,
+                                                        ).toLocaleDateString()}
+                                                    </span>
+                                                )}
+                                            </div>
+                                            <ArrowRight className="h-4 w-4 text-primary group-hover:translate-x-1 transition-transform" />
                                         </div>
                                     </div>
                                 </Link>
@@ -149,18 +160,22 @@ const BlogIndex = ({ blogs, categories = [], activeCategory = "" }: BlogIndexPro
                                     <Link
                                         key={idx}
                                         href={link.url}
-                                        className={`px-3.5 py-2 rounded-lg text-sm font-bold border ${
+                                        className={`px-3.5 py-2 rounded-xl text-sm font-bold border transition-all ${
                                             link.active
                                                 ? "bg-primary text-white border-primary"
-                                                : "bg-background text-foreground border-border hover:border-primary"
+                                                : "bg-card text-foreground border-border hover:border-primary"
                                         }`}
-                                        dangerouslySetInnerHTML={{ __html: link.label }}
+                                        dangerouslySetInnerHTML={{
+                                            __html: link.label,
+                                        }}
                                     />
                                 ) : (
                                     <span
                                         key={idx}
-                                        className="px-3.5 py-2 rounded-lg text-sm text-muted-foreground border border-border opacity-50"
-                                        dangerouslySetInnerHTML={{ __html: link.label }}
+                                        className="px-3.5 py-2 rounded-xl text-sm text-muted-foreground border border-border opacity-50 bg-card"
+                                        dangerouslySetInnerHTML={{
+                                            __html: link.label,
+                                        }}
                                     />
                                 ),
                             )}

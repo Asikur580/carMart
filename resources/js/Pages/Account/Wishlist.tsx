@@ -1,8 +1,8 @@
 import React from "react";
-import { Link, usePage } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
-import { Heart, ShoppingCart, Trash2, ArrowRight, Star } from "lucide-react";
+import { Heart, ShoppingCart, Trash2, ArrowRight, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface WishlistItem {
@@ -15,8 +15,8 @@ interface WishlistItem {
         primary_image?: {
             image_path: string;
         };
-        variants: {
-            primary_image: {
+        variants?: {
+            primary_image?: {
                 image_path: string;
             };
         }[];
@@ -31,51 +31,57 @@ export default function Wishlist({
 }: {
     wishlistItems: WishlistItem[];
 }) {
+    const getImageUrl = (item: WishlistItem) => {
+        const raw =
+            item.product.primary_image?.image_path ||
+            item.product.variants?.[0]?.primary_image?.image_path;
+        if (!raw) {
+            return `https://placehold.co/600x450/f4f5f7/111315?text=${encodeURIComponent(item.product.name)}`;
+        }
+        if (raw.startsWith("http") || raw.startsWith("/")) return raw;
+        return `/storage/${raw}`;
+    };
+
     return (
         <ShopLayout>
             <SeoHead title="My Wishlist | CarMart" robots="noindex, nofollow" />
 
-            <div className="bg-card min-h-screen py-12 px-4 md:px-6 lg:px-12">
-                <div className="max-w-7xl mx-auto">
-                    {/* Header */}
-                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                        <div>                           
-                            <h1 className="text-4xl md:text-5xl font-black italic tracking-tighter text-foreground">
-                                My{" "}
-                                <span className="text-primary">Wishlist</span>
-                            </h1>
-                        </div>
-                        <p className="text-muted-foreground font-bold">
-                            {wishlistItems.length} items saved
-                        </p>
+            <div className="bg-background min-h-[70vh] py-8 md:py-12">
+                <div className="max-w-[100rem] mx-auto px-4 space-y-6">
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                        <h1 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight">
+                            My Saved Wishlist
+                        </h1>
+                        <span className="px-3.5 py-1.5 rounded-full bg-card border border-border text-xs font-bold text-muted-foreground">
+                            {wishlistItems.length} Saved Items
+                        </span>
                     </div>
 
                     {wishlistItems.length === 0 ? (
-                        <div className="text-center py-24 bg-muted rounded-[40px] border-2 border-dashed border-border">
-                            <div className="w-24 h-24 bg-card rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl shadow-black/5">
-                                <Heart className="h-10 w-10 text-muted-foreground" />
+                        <div className="text-center py-20 bg-card rounded-2xl border border-dashed border-border max-w-2xl mx-auto px-4 shadow-sm">
+                            <div className="w-16 h-16 bg-background border border-border rounded-2xl flex items-center justify-center mx-auto mb-5">
+                                <Heart className="h-8 w-8 text-primary" />
                             </div>
-                            <h3 className="text-2xl font-black italic text-foreground mb-2">
+                            <h2 className="text-2xl font-extrabold text-foreground mb-2">
                                 Your wishlist is empty
-                            </h3>
-                            <p className="text-muted-foreground font-medium mb-8">
-                                Save items you love to build your dream fleet.
+                            </h2>
+                            <p className="text-sm text-muted-foreground mb-8">
+                                Save accessories and parts you love to quickly revisit them later.
                             </p>
                             <Link href="/">
-                                <Button className="bg-primary hover:bg-primary/90 text-white h-14 px-8 rounded-2xl font-black gap-2 transition-all active:scale-95 shadow-xl shadow-primary/20">
-                                    Explore Products{" "}
-                                    <ArrowRight className="h-5 w-5" />
+                                <Button className="bg-primary hover:bg-primary/90 text-white h-12 px-8 rounded-xl font-bold text-xs uppercase tracking-wider gap-2">
+                                    Explore Products
+                                    <ArrowRight className="h-4 w-4" />
                                 </Button>
                             </Link>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                             {wishlistItems.map((item) => (
                                 <div
                                     key={item.id}
-                                    className="group bg-card rounded-[32px] overflow-hidden border border-border hover:border-primary/30 hover:shadow-2xl hover:shadow-[#FF4E00]/10 transition-all duration-500 relative"
+                                    className="group bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/40 hover:shadow-lg transition-all duration-300 relative flex flex-col"
                                 >
-                                    {/* Remove Button */}
                                     <Link
                                         method="delete"
                                         href={route(
@@ -83,55 +89,51 @@ export default function Wishlist({
                                             item.id,
                                         )}
                                         as="button"
-                                        className="absolute top-4 right-4 z-10 w-10 h-10 bg-card/90 backdrop-blur-md rounded-full flex items-center justify-center text-muted-foreground hover:text-red-500 hover:bg-card transition-all shadow-lg active:scale-9"
+                                        aria-label="Remove from wishlist"
+                                        className="absolute top-3 right-3 z-10 w-9 h-9 bg-card/90 backdrop-blur-sm border border-border rounded-full flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-all shadow-xs"
                                     >
-                                        <Trash2 className="h-5 w-5" />
+                                        <Trash2 className="h-4 w-4" />
                                     </Link>
 
-                                    {/* Image */}
                                     <Link
                                         href={route(
                                             "shop.product.show",
                                             item.product.slug,
                                         )}
-                                        className="block aspect-[4/3] overflow-hidden bg-muted"
+                                        className="block aspect-[4/3] overflow-hidden bg-background p-4 border-b border-border/60"
                                     >
                                         <img
-                                            src={
-                                                item.product.primary_image
-                                                    ?.image_path
-                                                    ? `${item.product.primary_image.image_path}`
-                                                    : `${item.product.variants[0].primary_image.image_path}`
-                                            }
+                                            src={getImageUrl(item)}
                                             alt={item.product.name}
-                                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                                         />
                                     </Link>
 
-                                    {/* Content */}
-                                    <div className="p-6">
-                                        <p className="text-[10px] font-black text-primary uppercase tracking-widest mb-1">
-                                            {item.product.category?.name ||
-                                                "Premium Car"}
-                                        </p>
-                                        <Link
-                                            href={route(
-                                                "shop.product.show",
-                                                item.product.slug,
-                                            )}
-                                        >
-                                            <h3 className="text-xl font-black italic tracking-tight text-foreground mb-4 group-hover:text-primary transition-colors line-clamp-1">
-                                                {item.product.name}
-                                            </h3>
-                                        </Link>
+                                    <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                                        <div>
+                                            <p className="text-[11px] font-bold text-primary uppercase tracking-wider mb-1">
+                                                {item.product.category?.name ||
+                                                    "CarMart Studio"}
+                                            </p>
+                                            <Link
+                                                href={route(
+                                                    "shop.product.show",
+                                                    item.product.slug,
+                                                )}
+                                            >
+                                                <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                                                    {item.product.name}
+                                                </h3>
+                                            </Link>
+                                        </div>
 
-                                        <div className="flex items-center justify-between gap-4">
-                                            <div className="flex flex-col">
-                                                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                                        <div className="flex items-center justify-between gap-4 pt-3 border-t border-border">
+                                            <div>
+                                                <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider block">
                                                     Price
                                                 </span>
-                                                <span className="text-2xl font-black italic text-foreground">
-                                                    $
+                                                <span className="text-lg font-extrabold text-foreground">
+                                                    ৳
                                                     {Number(
                                                         item.product.base_price,
                                                     ).toLocaleString()}
@@ -145,9 +147,11 @@ export default function Wishlist({
                                                     quantity: 1,
                                                 }}
                                                 as="button"
-                                                className="w-12 h-12 bg-black text-white rounded-2xl flex items-center justify-center hover:bg-primary transition-all active:scale-95 shadow-lg shadow-black/10 hover:shadow-[#FF4E00]/20"
+                                                aria-label="Add to cart"
+                                                className="h-10 px-4 bg-[#111315] hover:bg-primary text-white rounded-xl flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
                                             >
-                                                <ShoppingCart className="h-5 w-5" />
+                                                <ShoppingCart className="h-4 w-4" />
+                                                Add
                                             </Link>
                                         </div>
                                     </div>

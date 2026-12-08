@@ -21,77 +21,91 @@ interface BlogShowProps {
     featuredProducts: any[];
 }
 
-const BlogShow = ({ blog, relatedPosts = [], featuredProducts = [] }: BlogShowProps) => {
+const BlogShow = ({
+    blog,
+    relatedPosts = [],
+    featuredProducts = [],
+}: BlogShowProps) => {
     return (
         <ShopLayout>
             <SeoHead title={`${blog.title} | CarMart Blog`} />
 
-            <article className="bg-card py-8 md:py-12">
-                <div className="max-w-5xl mx-auto px-4">
-                    <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6 overflow-x-auto whitespace-nowrap">
-                        <Link href="/" className="hover:text-primary">
+            <article className="bg-background py-8 md:py-12">
+                <div className="max-w-5xl mx-auto px-4 space-y-5">
+                    <nav className="flex items-center gap-1.5 text-xs md:text-sm text-muted-foreground overflow-x-auto whitespace-nowrap">
+                        <Link href="/" className="hover:text-primary transition-colors">
                             Home
                         </Link>
-                        <ChevronRight className="h-4 w-4 shrink-0" />
-                        <Link href={route("blog.index")} className="hover:text-primary">
+                        <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+                        <Link
+                            href={route("blog.index")}
+                            className="hover:text-primary transition-colors"
+                        >
                             Blog
                         </Link>
-                        <ChevronRight className="h-4 w-4 shrink-0" />
-                        <span className="text-foreground font-medium truncate">
+                        <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+                        <span className="text-foreground font-semibold truncate">
                             {blog.title}
                         </span>
                     </nav>
 
-                    <span className="inline-block text-xs font-black uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full mb-3">
-                        {blog.category}
-                    </span>
-
-                    <h1 className="text-2xl md:text-4xl font-black text-foreground leading-tight mb-4">
-                        {blog.title}
-                    </h1>
-
-                    <div className="flex flex-wrap items-center gap-4 text-xs md:text-sm text-muted-foreground mb-8 pb-6 border-b border-border">
-                        <span className="flex items-center gap-1.5">
-                            <User className="h-4 w-4 text-primary" />
-                            {blog.author?.name || "CarMart Editorial Team"}
+                    <div className="bg-card rounded-2xl border border-border p-6 md:p-10 shadow-sm">
+                        <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full mb-3">
+                            {blog.category}
                         </span>
-                        {blog.published_at && (
-                            <span className="flex items-center gap-1.5">
-                                <Calendar className="h-4 w-4 text-primary" />
-                                {new Date(blog.published_at).toLocaleDateString()}
+
+                        <h1 className="text-2xl md:text-4xl font-extrabold text-foreground leading-tight tracking-tight mb-4">
+                            {blog.title}
+                        </h1>
+
+                        <div className="flex flex-wrap items-center gap-4 text-xs md:text-sm text-muted-foreground mb-8 pb-6 border-b border-border">
+                            <span className="flex items-center gap-1.5 font-medium">
+                                <User className="h-4 w-4 text-primary" />
+                                {blog.author?.name || "CarMart Editorial Team"}
                             </span>
-                        )}
-                    </div>
-
-                    {blog.featured_image && (
-                        <div className="aspect-[16/9] rounded-2xl overflow-hidden mb-8 border border-border bg-muted">
-                            <img
-                                src={blog.featured_image}
-                                alt={blog.title}
-                                width={1200}
-                                height={675}
-                                loading="eager"
-                                decoding="async"
-                                fetchPriority="high"
-                                className="w-full h-full object-cover"
-                            />
+                            {blog.published_at && (
+                                <span className="flex items-center gap-1.5 font-medium">
+                                    <Calendar className="h-4 w-4 text-primary" />
+                                    {new Date(
+                                        blog.published_at,
+                                    ).toLocaleDateString()}
+                                </span>
+                            )}
                         </div>
-                    )}
 
-                    <div
-                        className="prose prose-orange max-w-none text-foreground leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: blog.content }}
-                    />
+                        {blog.featured_image && (
+                            <div className="aspect-[16/9] rounded-xl overflow-hidden mb-8 border border-border bg-background">
+                                <img
+                                    src={blog.featured_image}
+                                    alt={blog.title}
+                                    width={1200}
+                                    height={675}
+                                    loading="eager"
+                                    decoding="async"
+                                    fetchPriority="high"
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+                        )}
+
+                        <div
+                            className="prose prose-slate max-w-none text-foreground leading-relaxed"
+                            dangerouslySetInnerHTML={{ __html: blog.content }}
+                        />
+                    </div>
                 </div>
             </article>
 
             {featuredProducts.length > 0 && (
-                <section className="bg-[#F8F9FA] py-10 border-t border-border">
+                <section className="bg-card py-10 border-t border-border">
                     <div className="max-w-[100rem] mx-auto px-4">
-                        <h2 className="text-xl md:text-2xl font-black uppercase italic mb-6">
+                        <span className="text-xs font-bold uppercase tracking-widest text-primary">
+                            Studio Picks
+                        </span>
+                        <h2 className="text-xl md:text-2xl font-extrabold tracking-tight text-foreground mb-6">
                             Recommended Products
                         </h2>
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
                             {featuredProducts.map((product) => (
                                 <ProductCard key={product.id} product={product} />
                             ))}
@@ -101,9 +115,9 @@ const BlogShow = ({ blog, relatedPosts = [], featuredProducts = [] }: BlogShowPr
             )}
 
             {relatedPosts.length > 0 && (
-                <section className="bg-card py-10 border-t border-border">
+                <section className="bg-background py-10 border-t border-border">
                     <div className="max-w-5xl mx-auto px-4">
-                        <h2 className="text-xl font-black uppercase italic mb-6">
+                        <h2 className="text-xl font-extrabold tracking-tight text-foreground mb-6">
                             Related Guides
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -111,12 +125,12 @@ const BlogShow = ({ blog, relatedPosts = [], featuredProducts = [] }: BlogShowPr
                                 <Link
                                     key={post.id}
                                     href={route("blog.show", post.slug)}
-                                    className="p-4 rounded-xl border border-border hover:border-primary transition-colors"
+                                    className="p-5 rounded-2xl bg-card border border-border hover:border-primary transition-colors shadow-xs"
                                 >
-                                    <span className="text-[11px] font-bold text-primary uppercase">
+                                    <span className="text-[11px] font-bold text-primary uppercase tracking-wider">
                                         {post.category}
                                     </span>
-                                    <h3 className="font-bold text-foreground mt-1 line-clamp-2">
+                                    <h3 className="font-bold text-foreground mt-1.5 line-clamp-2">
                                         {post.title}
                                     </h3>
                                 </Link>

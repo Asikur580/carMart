@@ -295,9 +295,8 @@ export default function ProductDetails({
         <ShopLayout>
             <SeoHead title={`${product.name} | CarMart`} />
 
-            {/* Breadcrumb Bar */}
-            <div className="bg-card border-b border-border">
-                <div className="max-w-[100rem] mx-auto px-4 py-3">
+            <div className="bg-background py-6 md:py-10">
+                <div className="max-w-[100rem] mx-auto px-4 space-y-6 md:space-y-8">
                     <nav className="flex items-center gap-1.5 text-xs md:text-sm text-muted-foreground overflow-x-auto whitespace-nowrap">
                         <Link
                             href="/"
@@ -324,11 +323,7 @@ export default function ProductDetails({
                             {product.name}
                         </span>
                     </nav>
-                </div>
-            </div>
 
-            <div className="bg-background py-8 md:py-10">
-                <div className="max-w-[100rem] mx-auto px-4 space-y-8 md:space-y-10">
                     {/* Main Product Studio Split */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
                         {/* Left 6/12: Image Gallery Studio */}
