@@ -11,6 +11,7 @@ use App\Http\Controllers\HRM\PayrollController;
 use App\Http\Controllers\Web\AccountController;
 use App\Http\Controllers\Web\AttributeController;
 use App\Http\Controllers\Web\AuthController;
+use App\Http\Controllers\Web\BlogController;
 use App\Http\Controllers\Web\BrandController;
 use App\Http\Controllers\Web\CategoryController;
 use App\Http\Controllers\Web\CheckoutController;
@@ -22,6 +23,8 @@ use App\Http\Controllers\Web\PageController;
 use App\Http\Controllers\Web\PermissionController;
 use App\Http\Controllers\Web\PosController;
 use App\Http\Controllers\Web\ProductController;
+use App\Http\Controllers\Web\ProductReviewController;
+use App\Http\Controllers\Web\RedirectController;
 use App\Http\Controllers\Web\ReportController;
 use App\Http\Controllers\Web\RestockOrderController;
 use App\Http\Controllers\Web\RoleController;
@@ -46,6 +49,8 @@ Route::get('/brand/{brand:slug}', [ShopController::class, 'brandProducts'])->nam
 Route::get('/category/{category:slug}', [ShopController::class, 'categoryProducts'])->name('shop.category');
 Route::get('/product/{product:slug}', [ShopController::class, 'show'])->name('shop.product.show');
 Route::get('/search', [ShopController::class, 'search'])->name('shop.search');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{blog:slug}', [BlogController::class, 'show'])->name('blog.show');
 
 // Informational & Policy Pages
 Route::get('/about-us', [PageController::class, 'show'])->name('page.about');
@@ -61,6 +66,7 @@ Route::get('/sitemap-pages.xml', [SitemapController::class, 'pages'])->name('sit
 Route::get('/sitemap-categories.xml', [SitemapController::class, 'categories'])->name('sitemap.categories');
 Route::get('/sitemap-brands.xml', [SitemapController::class, 'brands'])->name('sitemap.brands');
 Route::get('/sitemap-products.xml', [SitemapController::class, 'products'])->name('sitemap.products');
+Route::get('/sitemap-posts.xml', [SitemapController::class, 'posts'])->name('sitemap.posts');
 
 
 Route::middleware('guest')->group(function () {
@@ -117,6 +123,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/wishlist/toggle', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
     Route::delete('/wishlist/{id}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
 
+    // Product Reviews
+    Route::post('/product/{product:slug}/reviews', [ProductReviewController::class, 'store'])->name('shop.product.reviews.store');
+
     // Admin/Staff only routes
     Route::middleware('role:super-admin|admin|sales|accountant')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -134,6 +143,22 @@ Route::middleware('auth')->group(function () {
         Route::resource('brands', BrandController::class)->middleware('permission:brand.view');
 
         Route::resource('categories', CategoryController::class)->middleware('permission:category.view');
+
+        // Blog / Content SEO Management
+        Route::prefix('admin/blogs')->name('blogs.')->middleware('permission:product.view')->group(function () {
+            Route::get('/', [BlogController::class, 'adminIndex'])->name('index');
+            Route::post('/', [BlogController::class, 'store'])->name('store')->middleware('permission:product.create');
+            Route::put('/{blog}', [BlogController::class, 'update'])->name('update')->middleware('permission:product.edit');
+            Route::delete('/{blog}', [BlogController::class, 'destroy'])->name('destroy')->middleware('permission:product.delete');
+        });
+
+        // SEO Redirect Manager
+        Route::prefix('admin/redirects')->name('redirects.')->middleware('permission:product.view')->group(function () {
+            Route::get('/', [RedirectController::class, 'index'])->name('index');
+            Route::post('/', [RedirectController::class, 'store'])->name('store')->middleware('permission:product.edit');
+            Route::patch('/{redirect}/toggle', [RedirectController::class, 'toggle'])->name('toggle')->middleware('permission:product.edit');
+            Route::delete('/{redirect}', [RedirectController::class, 'destroy'])->name('destroy')->middleware('permission:product.delete');
+        });
 
         // Point of Sale (POS)
         Route::get('/pos', [PosController::class, 'index'])->name('pos.index')->middleware('permission:pos.view');
@@ -231,4 +256,10 @@ Route::middleware('auth')->group(function () {
 
     });
 
+});
+
+Route::fallback(function (\Illuminate\Http\Request $request) {
+    return Inertia::render('NotFound')
+        ->toResponse($request)
+        ->setStatusCode(404);
 });

@@ -1,18 +1,14 @@
 import React from "react";
-import { Link } from "@inertiajs/react";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { ShopHero } from "@/components/shop/ShopHero";
+import { TrustStrip } from "@/components/shop/TrustStrip";
 import { CategoryGrid } from "@/components/shop/CategoryGrid";
-import { NewArrivals } from "@/components/shop/NewArrivals";
-import { PopularBrands } from "@/components/shop/PopularBrands";
-import { YouMayLike } from "@/components/shop/YouMayLike";
+import { CuratedProducts } from "@/components/shop/CuratedProducts";
 import { Service } from "@/components/shop/Service";
-import { PromotionalBanners } from "@/components/shop/PromotionalBanners";
-import { ProductCard } from "@/components/shop/ProductCard";
-import { Button } from "@/components/ui/button";
-
 import { FlashSale } from "@/components/shop/FlashSale";
+import { PopularBrands } from "@/components/shop/PopularBrands";
+import { LatestGuides } from "@/components/shop/LatestGuides";
 
 interface IndexProps {
     flashSaleProducts: any[];
@@ -20,42 +16,48 @@ interface IndexProps {
     youMayLike: any[];
     categories: any[];
     brands: any[];
+    latestBlogs?: any[];
 }
 
 const Index = ({
-    flashSaleProducts,
-    newArrivals,
-    youMayLike,
-    categories,
-    brands,
+    flashSaleProducts = [],
+    newArrivals = [],
+    youMayLike = [],
+    categories = [],
+    brands = [],
+    latestBlogs = [],
 }: IndexProps) => {
     return (
         <ShopLayout>
             <SeoHead title="CarMart | Premium Car Accessories & Ceramic Coating" />
 
-            {/* Hero Section */}
+            {/* 1. Asymmetric Editorial Split Hero */}
             <ShopHero categories={categories} />
 
-            {/* Top Categories */}
+            {/* 2. Compact Trust & Value Strip */}
+            <TrustStrip />
+
+            {/* 3. Bento Category Showcase */}
             <CategoryGrid categories={categories} />
 
-            {/* Flash Sale Section */}
-            <FlashSale products={flashSaleProducts} />
+            {/* 4. Tabbed Curated Product Grid */}
+            <CuratedProducts
+                newArrivals={newArrivals}
+                flashSaleProducts={flashSaleProducts}
+                youMayLike={youMayLike}
+            />
 
-            {/* New Arrivals Section */}
-            <NewArrivals products={newArrivals} />
-
-            {/* Popular Brands Section (Matched to Screenshot) */}
-            <PopularBrands brands={brands} />
-
-            {/* You May Like Section */}
-            <YouMayLike products={youMayLike} />
-
-            {/* Services Section - Ceramic Coating */}
+            {/* 5. Obsidian Ceramic Coating & Detailing Studio */}
             <Service />
 
-            {/* Promotional Banners */}
-            <PromotionalBanners />
+            {/* 6. Limited-Time Flash Deals */}
+            <FlashSale products={flashSaleProducts} />
+
+            {/* 7. Minimalist Brand Partners Strip */}
+            <PopularBrands brands={brands} />
+
+            {/* 8. Latest Car Care Guides & Reviews */}
+            <LatestGuides blogs={latestBlogs} />
         </ShopLayout>
     );
 };

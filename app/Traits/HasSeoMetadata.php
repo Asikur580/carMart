@@ -4,6 +4,7 @@ namespace App\Traits;
 
 use App\Models\Redirect;
 use App\Services\SitemapService;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -71,8 +72,16 @@ trait HasSeoMetadata
             );
         });
 
-        static::saved(fn () => SitemapService::clearCache());
-        static::deleted(fn () => SitemapService::clearCache());
+        static::saved(function () {
+            SitemapService::clearCache();
+            Cache::forget('seo.nav.categories');
+            Cache::forget('seo.home.catalog');
+        });
+        static::deleted(function () {
+            SitemapService::clearCache();
+            Cache::forget('seo.nav.categories');
+            Cache::forget('seo.home.catalog');
+        });
     }
 
     public function initializeHasSeoMetadata(): void

@@ -3,12 +3,15 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\Blog;
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\Brand;
+use App\Models\Wishlist;
 use App\Services\SchemaService;
 use App\Services\SEOService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Auth;
 
@@ -22,60 +25,67 @@ class ShopController extends Controller
 
     public function index()
     {
-        $baseQuery = Product::with(['category', 'brand', 'primaryImage', 'variants.primaryImage'])
-            ->where('is_active', true);
+        $catalog = Cache::remember('seo.home.catalog', 300, function () {
+            $baseQuery = Product::with(['category', 'brand', 'primaryImage', 'variants.primaryImage'])
+                ->where('is_active', true);
 
-        $flashSaleProducts = (clone $baseQuery)
-            ->inRandomOrder()
-            ->take(6)
-            ->get();
+            $flashSaleProducts = (clone $baseQuery)
+                ->orderByDesc('stock')
+                ->latest('id')
+                ->take(6)
+                ->get()
+                ->each(fn ($p) => $p->setAppends(['price', 'old_price']));
 
-        $flashSaleProducts->each(function ($p) {
-            $p->setAppends(['price', 'old_price']);
-            if (Auth::check()) {
-                $p->is_wishlisted = $p->wishlists()->where('user_id', Auth::id())->exists();
-            }
+            $newArrivals = (clone $baseQuery)
+                ->latest('id')
+                ->take(10)
+                ->get()
+                ->each(fn ($p) => $p->setAppends(['price', 'old_price']));
+
+            $youMayLike = (clone $baseQuery)
+                ->orderBy('id')
+                ->take(12)
+                ->get()
+                ->each(fn ($p) => $p->setAppends(['price', 'old_price']));
+
+            $categories = Category::with('children.children')
+                ->withCount(['products' => fn ($q) => $q->where('is_active', true)])
+                ->whereNull('parent_id')
+                ->where('is_active', true)
+                ->orderBy('order')
+                ->get();
+
+            $brands = Brand::where('is_active', true)->orderBy('order')->take(20)->get();
+
+            $latestBlogs = Blog::query()
+                ->with('author:id,name')
+                ->published()
+                ->orderByDesc('published_at')
+                ->orderByDesc('id')
+                ->take(3)
+                ->get(['id', 'author_id', 'title', 'slug', 'category', 'excerpt', 'featured_image', 'published_at']);
+
+            return compact('flashSaleProducts', 'newArrivals', 'youMayLike', 'categories', 'brands', 'latestBlogs');
         });
 
-        $newArrivals = (clone $baseQuery)
-            ->latest()
-            ->take(10)
-            ->get();
+        $flashSaleProducts = $catalog['flashSaleProducts']->map(fn ($p) => clone $p);
+        $newArrivals = $catalog['newArrivals']->map(fn ($p) => clone $p);
+        $youMayLike = $catalog['youMayLike']->map(fn ($p) => clone $p);
 
-        $newArrivals->each(function ($p) {
-            $p->setAppends(['price', 'old_price']);
-            if (Auth::check()) {
-                $p->is_wishlisted = $p->wishlists()->where('user_id', Auth::id())->exists();
+        if (Auth::check()) {
+            $wishlistedIds = Wishlist::where('user_id', Auth::id())->pluck('product_id')->flip();
+            foreach ([$flashSaleProducts, $newArrivals, $youMayLike] as $collection) {
+                $collection->each(fn ($p) => $p->is_wishlisted = $wishlistedIds->has($p->id));
             }
-        });
-
-        $youMayLike = (clone $baseQuery)
-            ->inRandomOrder()
-            ->take(12)
-            ->get();
-
-        $youMayLike->each(function ($p) {
-            $p->setAppends(['price', 'old_price']);
-            if (Auth::check()) {
-                $p->is_wishlisted = $p->wishlists()->where('user_id', Auth::id())->exists();
-            }
-        });
-
-        $categories = Category::with('children.children')
-            ->whereNull('parent_id')
-            ->where('is_active', true)
-            ->orderBy('order')
-            ->get();
-
-        $brands = Brand::where('is_active', true)->orderBy('order')->take(20)->get();
-
+        }
 
         return Inertia::render('Index', [
             'flashSaleProducts' => $flashSaleProducts,
             'newArrivals' => $newArrivals,
             'youMayLike' => $youMayLike,
-            'categories' => $categories,
-            'brands' => $brands,
+            'categories' => $catalog['categories'],
+            'brands' => $catalog['brands'],
+            'latestBlogs' => $catalog['latestBlogs'],
             'seo' => $this->seo->forHome(),
             'schemas' => [
                 $this->schema->organizationSchema(),
@@ -117,7 +127,10 @@ class ShopController extends Controller
 
     public function allBrands()
     {
-        $brands = Brand::where('is_active', true)->orderBy('order')->get();
+        $brands = Brand::where('is_active', true)
+            ->withCount(['products' => fn ($q) => $q->where('is_active', true)])
+            ->orderBy('order')
+            ->get();
 
         return Inertia::render('BrandsPage', [
             'brands' => $brands,
@@ -289,7 +302,15 @@ class ShopController extends Controller
     {
         abort_unless($product->is_active, 404);
 
-        $product->load(['category', 'brand', 'variants.attributeValues.attribute', 'variants.primaryImage', 'images', 'primaryImage']);
+        $product->load([
+            'category',
+            'brand',
+            'variants.attributeValues.attribute',
+            'variants.primaryImage',
+            'images',
+            'primaryImage',
+            'approvedReviews.user:id,name',
+        ]);
         $product->setAppends(['price', 'old_price']);
 
         if (Auth::check()) {
@@ -332,9 +353,26 @@ class ShopController extends Controller
         }
         $breadcrumbs[] = ['name' => $product->name];
 
+        $reviews = $product->approvedReviews->map(fn ($r) => [
+            'id' => $r->id,
+            'rating' => $r->rating,
+            'title' => $r->title,
+            'comment' => $r->comment,
+            'is_verified_purchase' => $r->is_verified_purchase,
+            'author' => $r->user?->name ?? 'Customer',
+            'created_at' => $r->created_at?->toFormattedDateString(),
+        ])->values();
+
+        $reviewStats = [
+            'count' => $reviews->count(),
+            'average' => $reviews->count() > 0 ? round((float) $reviews->avg('rating'), 1) : null,
+        ];
+
         return Inertia::render('ProductDetails', [
             'product' => $product,
             'relatedProducts' => $relatedProducts,
+            'reviews' => $reviews,
+            'reviewStats' => $reviewStats,
             'seo' => $this->seo->forProduct($product),
             'schemas' => [
                 $this->schema->productSchema($product),

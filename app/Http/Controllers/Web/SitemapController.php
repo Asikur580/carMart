@@ -37,6 +37,11 @@ class SitemapController extends Controller
         return $this->xmlResponse($this->sitemaps->productsXml());
     }
 
+    public function posts(): Response
+    {
+        return $this->xmlResponse($this->sitemaps->postsXml());
+    }
+
     public function robots(): Response
     {
         if (app()->environment('staging')) {

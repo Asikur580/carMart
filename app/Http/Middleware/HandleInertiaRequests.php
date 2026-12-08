@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Models\Cart;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
 
@@ -56,17 +57,20 @@ class HandleInertiaRequests extends Middleware
                 'success' => $request->session()->get('success'),
                 'error' => $request->session()->get('error'),
                 'message' => $request->session()->get('message'),
+                'ga4_purchase' => $request->session()->get('ga4_purchase'),
             ],
-            'categories' => Category::with(['children' => function($q) {
-                $q->withCount('products')->with(['children' => function($q2) {
-                    $q2->withCount('products');
-                }]);
-            }])
-                ->withCount('products')
-                ->whereNull('parent_id')
-                ->where('is_active', true)
-                ->orderBy('order')
-                ->get(),
+            'categories' => Cache::remember('seo.nav.categories', 3600, function () {
+                return Category::with(['children' => function ($q) {
+                    $q->withCount('products')->with(['children' => function ($q2) {
+                        $q2->withCount('products');
+                    }]);
+                }])
+                    ->withCount('products')
+                    ->whereNull('parent_id')
+                    ->where('is_active', true)
+                    ->orderBy('order')
+                    ->get();
+            }),
             'cart' => (function () use ($request) {
                 if ($request->user()) {
                     $dbItems = Cart::with(['product', 'variant'])

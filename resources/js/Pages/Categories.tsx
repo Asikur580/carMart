@@ -88,6 +88,7 @@ interface Category {
     meta_robots?: string | null;
     og_title?: string | null;
     og_description?: string | null;
+    og_image?: string | null;
 }
 
 interface CategoriesProps {
@@ -121,6 +122,7 @@ const defaultForm = {
     meta_robots: "index, follow",
     og_title: "",
     og_description: "",
+    og_image: "",
 };
 
 // ---------------------------------------------------------------------------
@@ -267,6 +269,7 @@ const Categories = ({
                 meta_robots: category.meta_robots ?? "index, follow",
                 og_title: category.og_title ?? "",
                 og_description: category.og_description ?? "",
+                og_image: category.og_image ?? "",
             });
             setPreviewUrl(category.image);
             slugManuallyEdited.current = true;
@@ -316,6 +319,7 @@ const Categories = ({
             meta_robots: form.meta_robots,
             og_title: form.og_title,
             og_description: form.og_description,
+            og_image: form.og_image,
         };
 
         if (form.image instanceof File) {
@@ -990,6 +994,7 @@ const Categories = ({
                                     meta_robots: form.meta_robots,
                                     og_title: form.og_title,
                                     og_description: form.og_description,
+                                    og_image: form.og_image,
                                 }}
                                 onChange={(field, val) => {
                                     if (field !== "slug") {

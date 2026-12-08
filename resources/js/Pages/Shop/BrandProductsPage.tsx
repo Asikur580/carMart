@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, router } from "@inertiajs/react";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
+import { toGa4Item, trackEcommerceEvent } from "@/lib/analytics";
 import { ProductCard } from "@/components/shop/ProductCard";
 import {
     ChevronRight,
@@ -156,7 +157,7 @@ const BrandProductsPage = (props: BrandProductsPageProps) => {
                     </div>
                     <Button
                         onClick={applyFilters}
-                        className="w-full bg-primary text-white py-2.5 rounded-lg text-sm font-black hover:bg-orange-600 transition-all shadow-lg shadow-orange-100"
+                        className="w-full bg-primary text-white py-2.5 rounded-lg text-sm font-black hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
                     >
                         Apply Filters
                     </Button>
@@ -172,53 +173,74 @@ const BrandProductsPage = (props: BrandProductsPageProps) => {
         { label: "Price: High to Low", value: "price_high" },
     ];
 
+    useEffect(() => {
+        if (products?.data?.length) {
+            trackEcommerceEvent("view_item_list", {
+                item_list_name: brand.name,
+                items: products.data.slice(0, 12).map((p: any) => toGa4Item(p, 1)),
+            });
+        }
+    }, [brand.id]);
+
     return (
         <ShopLayout>
             <SeoHead title={`${brand.name} | CarMart`} />
 
-            {/* Desktop Header Section (Hidden on Mobile) */}
-            <div className="hidden lg:block bg-[#F8F9FA] py-8 border-b">
-                <div className="max-w-[100rem] mx-auto px-4">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-                        <Link href="/" className="hover:text-primary">
+            {/* Desktop Header Section (Obsidian Studio) */}
+            <div className="hidden lg:block bg-[#111315] text-white py-10 border-b border-white/10 relative overflow-hidden">
+                <div className="pointer-events-none absolute -top-20 right-0 w-72 h-72 bg-primary/15 rounded-full blur-3xl" />
+                <div className="max-w-[100rem] mx-auto px-4 md:px-8 relative z-10">
+                    <div className="flex items-center gap-2 text-sm text-white/60 mb-5">
+                        <Link href="/" className="hover:text-white transition-colors">
                             Home
                         </Link>
                         <ChevronRight className="h-4 w-4" />
                         <Link
                             href={route("shop.all-brands")}
-                            className="hover:text-primary"
+                            className="hover:text-white transition-colors"
                         >
                             Brands
                         </Link>
                         <ChevronRight className="h-4 w-4" />
-                        <span className="text-foreground font-medium">
+                        <span className="text-white font-semibold">
                             {brand.name}
                         </span>
                     </div>
 
-                    <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
-                        <div className="w-24 h-24 rounded-2xl bg-card border border-border shadow-sm flex items-center justify-center p-2 shrink-0 overflow-hidden">
-                            <img
-                                src={
-                                    brand.logo
-                                        ? brand.logo.startsWith("http") ||
-                                          brand.logo.startsWith("/storage/")
-                                            ? brand.logo
-                                            : `/storage/${brand.logo}`
-                                        : `https://ui-avatars.com/api/?name=${encodeURIComponent(brand.name)}&background=f9fafb&color=ff4e00&bold=true`
-                                }
-                                alt={brand.name}
-                                className="max-w-full max-h-full object-contain"
-                            />
+                    <div className="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
+                        <div className="flex items-center gap-6">
+                            <div className="w-24 h-24 rounded-2xl bg-white border border-white/15 shadow-lg flex items-center justify-center p-3 shrink-0 overflow-hidden">
+                                <img
+                                    src={
+                                        brand.logo
+                                            ? brand.logo.startsWith("http") ||
+                                              brand.logo.startsWith("/storage/")
+                                                ? brand.logo
+                                                : `/storage/${brand.logo}`
+                                            : `https://ui-avatars.com/api/?name=${encodeURIComponent(brand.name)}&background=f4f5f7&color=dc2626&bold=true`
+                                    }
+                                    alt={brand.name}
+                                    width={96}
+                                    height={96}
+                                    className="max-w-full max-h-full object-contain"
+                                />
+                            </div>
+                            <div>
+                                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-primary">
+                                    Official Brand Store
+                                </span>
+                                <h1 className="text-3xl md:text-4xl font-black text-white uppercase italic tracking-tight mt-0.5">
+                                    {brand.name} Products
+                                </h1>
+                                <p className="text-white/70 font-medium mt-1.5 max-w-3xl text-sm md:text-base">
+                                    {brand.description ||
+                                        `Explore authentic car accessories and care gear from ${brand.name} in Bangladesh.`}
+                                </p>
+                            </div>
                         </div>
-                        <div>
-                            <h1 className="text-2xl md:text-3xl font-black text-foreground uppercase italic tracking-tighter">
-                                {brand.name} Products
-                            </h1>
-                            <p className="text-muted-foreground font-medium mt-1 max-w-4xl">
-                                {brand.description ||
-                                    `Explore the best quality car accessories from ${brand.name}. Check out our top products at the best prices.`}
-                            </p>
+
+                        <div className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider text-white/80 shrink-0">
+                            {products.total} Products
                         </div>
                     </div>
                 </div>
@@ -258,7 +280,7 @@ const BrandProductsPage = (props: BrandProductsPageProps) => {
                     {/* Mobile Filter Sheet */}
                     <Sheet>
                         <SheetTrigger asChild>
-                            <Button className="flex-1 bg-primary hover:bg-primary/90 text-white font-black h-10 rounded-lg flex items-center justify-center gap-2 shadow-lg shadow-orange-100">
+                            <Button className="flex-1 bg-primary hover:bg-primary/90 text-white font-black h-10 rounded-lg flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
                                 Filter{" "}
                                 <SlidersHorizontal className="h-4 w-4" />
                             </Button>
@@ -282,7 +304,7 @@ const BrandProductsPage = (props: BrandProductsPageProps) => {
                 </div>
             </div>
 
-            <div className="py-6 lg:py-12 bg-card min-h-screen">
+            <div className="py-6 lg:py-12 bg-background min-h-screen">
                 <div className="max-w-[100rem] mx-auto px-4">
                     <div className="flex flex-col lg:flex-row gap-8">
                         {/* Sidebar Filters (Hidden on Mobile) */}
@@ -293,7 +315,7 @@ const BrandProductsPage = (props: BrandProductsPageProps) => {
                         {/* Main Content */}
                         <div className="flex-1">
                             {/* Desktop Toolbar (Hidden on Mobile) */}
-                            <div className="hidden lg:flex flex-col sm:flex-row sm:items-center justify-between mb-8 bg-muted p-4 rounded-2xl border border-border gap-4">
+                            <div className="hidden lg:flex flex-col sm:flex-row sm:items-center justify-between mb-8 bg-card p-4 rounded-2xl border border-border gap-4">
                                 <div className="text-sm font-bold text-card-foreground">
                                     Showing{" "}
                                     <span className="text-primary">
@@ -317,7 +339,7 @@ const BrandProductsPage = (props: BrandProductsPageProps) => {
                                         onChange={(e) =>
                                             handleSortChange(e.target.value)
                                         }
-                                        className="border-border bg-card rounded-lg text-sm font-bold text-foreground focus:ring-[#FF4E00] focus:border-primary cursor-pointer h-9 px-3"
+                                        className="border-border bg-background rounded-lg text-sm font-bold text-foreground focus:ring-primary focus:border-primary cursor-pointer h-9 px-3"
                                     >
                                         {SortOptions.map((opt) => (
                                             <option
@@ -365,7 +387,7 @@ const BrandProductsPage = (props: BrandProductsPageProps) => {
                                                 }}
                                                 className={`px-3 md:px-4 py-2 rounded-lg font-bold text-[13px] md:text-sm transition-all ${
                                                     link.active
-                                                        ? "bg-primary text-white shadow-lg shadow-orange-200"
+                                                        ? "bg-primary text-white shadow-lg shadow-primary/25"
                                                         : "bg-card text-muted-foreground border border-border hover:border-primary hover:text-primary"
                                                 } ${!link.url && "opacity-50 cursor-not-allowed"}`}
                                             />

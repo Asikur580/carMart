@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, router } from "@inertiajs/react";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
+import { toGa4Item, trackEcommerceEvent } from "@/lib/analytics";
 import { ProductCard } from "@/components/shop/ProductCard";
 import {
     ChevronRight,
@@ -167,7 +168,7 @@ const CategoryPage = (props: CategoryPageProps) => {
                                 placeholder="Min"
                                 value={minPrice}
                                 onChange={(e) => setMinPrice(e.target.value)}
-                                className="w-full pl-7 pr-3 py-2 border-border rounded-lg text-sm focus:ring-[#FF4E00] focus:border-primary bg-muted/30"
+                                className="w-full pl-7 pr-3 py-2 border-border rounded-lg text-sm focus:ring-primary focus:border-primary bg-muted/30"
                             />
                         </div>
                         <span className="text-muted-foreground font-bold">
@@ -182,13 +183,13 @@ const CategoryPage = (props: CategoryPageProps) => {
                                 placeholder="Max"
                                 value={maxPrice}
                                 onChange={(e) => setMaxPrice(e.target.value)}
-                                className="w-full pl-7 pr-3 py-2 border-border rounded-lg text-sm focus:ring-[#FF4E00] focus:border-primary bg-muted/30"
+                                className="w-full pl-7 pr-3 py-2 border-border rounded-lg text-sm focus:ring-primary focus:border-primary bg-muted/30"
                             />
                         </div>
                     </div>
                     <Button
                         onClick={applyFilters}
-                        className="w-full bg-primary text-white py-2.5 rounded-lg text-sm font-black hover:bg-orange-600 transition-all shadow-lg shadow-orange-100"
+                        className="w-full bg-primary text-white py-2.5 rounded-lg text-sm font-black hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
                     >
                         Apply Price
                     </Button>
@@ -246,6 +247,15 @@ const CategoryPage = (props: CategoryPageProps) => {
         { label: "Price: Low to High", value: "price_low" },
         { label: "Price: High to Low", value: "price_high" },
     ];
+
+    useEffect(() => {
+        if (products?.data?.length) {
+            trackEcommerceEvent("view_item_list", {
+                item_list_name: category.name,
+                items: products.data.slice(0, 12).map((p: any) => toGa4Item(p, 1)),
+            });
+        }
+    }, [category.id]);
 
     return (
         <ShopLayout>
@@ -418,7 +428,7 @@ const CategoryPage = (props: CategoryPageProps) => {
                                                 }}
                                                 className={`px-3 md:px-4 py-2 rounded-lg font-bold text-[13px] md:text-sm transition-all ${
                                                     link.active
-                                                        ? "bg-primary text-white shadow-lg shadow-orange-200"
+                                                        ? "bg-primary text-white shadow-lg shadow-primary/25"
                                                         : "bg-card text-muted-foreground border border-border hover:border-primary hover:text-primary"
                                                 } ${!link.url && "opacity-50 cursor-not-allowed"}`}
                                             />

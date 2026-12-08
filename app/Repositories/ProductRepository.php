@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Repositories\Interfaces\ProductRepositoryInterface;
+use App\Services\ImageOptimizationService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
@@ -14,8 +15,10 @@ use Illuminate\Support\Str;
 
 class ProductRepository implements ProductRepositoryInterface
 {
-    public function __construct(protected Product $model)
-    {
+    public function __construct(
+        protected Product $model,
+        protected ImageOptimizationService $imageOptimizer
+    ) {
     }
 
     public function paginate(array $filters = [], int $perPage = 15): LengthAwarePaginator
@@ -228,9 +231,13 @@ class ProductRepository implements ProductRepositoryInterface
 
         foreach ($images as $index => $file) {
             if ($file instanceof UploadedFile) {
-                $path = $file->store('products', 'public');
+                $imagePath = $this->imageOptimizer->storeOptimized(
+                    $file,
+                    'products',
+                    $product->slug ?: $product->name
+                );
                 $product->images()->create([
-                    'image_path' => '/storage/' . $path,
+                    'image_path' => $imagePath,
                     'is_primary' => $index === 0 && !$product->images()->where('is_primary', true)->exists(),
                     'sort_order' => $index,
                 ]);
@@ -251,11 +258,13 @@ class ProductRepository implements ProductRepositoryInterface
 
     private function syncVariantImages(ProductVariant $variant, array $images, bool $append = false)
     {
+        $seoName = $variant->product?->slug ?: ($variant->sku ?: 'variant-' . $variant->id);
+
         foreach ($images as $index => $file) {
             if ($file instanceof UploadedFile) {
-                $path = $file->store('variants', 'public');
+                $imagePath = $this->imageOptimizer->storeOptimized($file, 'variants', $seoName);
                 $variant->images()->create([
-                    'image_path' => '/storage/' . $path,
+                    'image_path' => $imagePath,
                     'is_primary' => $index === 0 && !$variant->images()->where('is_primary', true)->exists(),
                     'sort_order' => $index,
                 ]);

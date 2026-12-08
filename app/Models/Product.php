@@ -120,6 +120,16 @@ class Product extends Model
         return $this->hasMany(Wishlist::class);
     }
 
+    public function reviews()
+    {
+        return $this->hasMany(ProductReview::class)->latest();
+    }
+
+    public function approvedReviews()
+    {
+        return $this->hasMany(ProductReview::class)->where('is_approved', true)->latest();
+    }
+
     public function getIsLowStockAttribute()
     {
         if ($this->low_stock_alert === null) {

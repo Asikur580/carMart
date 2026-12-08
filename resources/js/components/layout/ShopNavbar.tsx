@@ -135,7 +135,7 @@ function MegaDropdown({
                         onMouseEnter={() => setActiveSub(sub)}
                         className={`px-4 py-3 flex items-center justify-between cursor-pointer transition-all group ${
                             activeSub?.id === sub.id
-                                ? "bg-orange-50 border-l-4 border-primary"
+                                ? "bg-accent border-l-4 border-primary"
                                 : "hover:bg-muted border-l-4 border-transparent"
                         }`}
                     >
@@ -267,22 +267,22 @@ export function ShopNavbar() {
 
     return (
         <header className="w-full fixed top-0 left-0 right-0 z-50 shadow-md transition-all duration-300 transform-gpu translate-z-0 pt-[env(safe-area-inset-top)]">
-            {/* Main Orange Header */}
-            <div className="bg-primary text-white py-3 px-4 md:px-6 lg:px-12 flex items-center justify-between gap-4 md:gap-8 lg:gap-12">
+            {/* Main Obsidian Header */}
+            <div className="bg-[#111315] text-white py-3 px-4 md:px-6 lg:px-12 flex items-center justify-between gap-4 md:gap-8 lg:gap-12 border-b border-white/10">
                 {/* Logo - Now Leftmost */}
                 <Link
                     href="/"
                     className="flex items-center gap-2 group shrink-0"
                 >
-                    <div className="w-8 h-8 md:w-10 md:h-10 border-[2.5px] border-white rounded-full flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
+                    <div className="w-8 h-8 md:w-10 md:h-10 border-[2.5px] border-primary rounded-full flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
                         <div className="w-5 h-5 md:w-6 md:h-6 rounded-full border-[2px] border-white relative flex items-center justify-center">
-                            <div className="w-[1.5px] h-full bg-card absolute" />
-                            <div className="w-full h-[1.5px] bg-card absolute" />
-                            <div className="w-2 h-2 rounded-full bg-card z-10" />
+                            <div className="w-[1.5px] h-full bg-white absolute" />
+                            <div className="w-full h-[1.5px] bg-white absolute" />
+                            <div className="w-2 h-2 rounded-full bg-primary z-10" />
                         </div>
                     </div>
                     <span className="text-xl md:text-2xl lg:text-3xl font-black italic tracking-tighter">
-                        CarMart
+                        Car<span className="text-primary">Mart</span>
                     </span>
                 </Link>
 
@@ -300,7 +300,7 @@ export function ShopNavbar() {
                     />
                     <button
                         type="submit"
-                        className="h-11 px-7 bg-black text-white rounded-r-full hover:bg-gray-800 transition-colors flex items-center justify-center shrink-0"
+                        className="h-11 px-7 bg-primary text-white rounded-r-full hover:bg-primary/90 transition-colors flex items-center justify-center shrink-0"
                     >
                         <Search className="h-5 w-5" />
                     </button>
@@ -311,11 +311,11 @@ export function ShopNavbar() {
                     {/* Wishlist – guarded */}
                     <button
                         onClick={() => handleAuthNav(route("wishlist.index"))}
-                        className="hover:scale-110 transition-transform relative"
+                        className="hover:text-primary transition-colors relative"
                     >
                         <Heart className="h-6 w-6 stroke-[2.5px]" />
                         {(usePage().props as any).wishlist_count > 0 && (
-                            <span className="absolute -top-1.5 -right-1.5 bg-card text-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-black shadow-sm">
+                            <span className="absolute -top-1.5 -right-1.5 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-black shadow-sm">
                                 {(usePage().props as any).wishlist_count}
                             </span>
                         )}
@@ -324,11 +324,11 @@ export function ShopNavbar() {
                     {/* Cart – guarded */}
                     <button
                         onClick={() => handleAuthNav(route("cart.index"))}
-                        className="hover:scale-110 transition-transform relative"
+                        className="hover:text-primary transition-colors relative"
                     >
                         <ShoppingCart className="h-6 w-6 stroke-[2.5px]" />
                         {(usePage().props as any).cart?.count > 0 && (
-                            <span className="absolute -top-1.5 -right-1.5 bg-card text-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-black shadow-sm">
+                            <span className="absolute -top-1.5 -right-1.5 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-black shadow-sm">
                                 {(usePage().props as any).cart.count}
                             </span>
                         )}
@@ -490,6 +490,12 @@ export function ShopNavbar() {
                         >
                             Offers
                         </Link>
+                        <Link
+                            href={route("blog.index")}
+                            className="text-[14px] font-black text-foreground hover:text-primary transition-colors"
+                        >
+                            Blog &amp; Guides
+                        </Link>
                     </div>
                 </div>
 
@@ -557,14 +563,23 @@ export function ShopNavbar() {
                                 Offers
                             </Link>
                             <Link
-                                href="/help"
+                                href={route("blog.index")}
+                                onClick={() => setIsMenuOpen(false)}
+                                className="font-bold text-foreground border-b pb-2"
+                            >
+                                Blog &amp; Guides
+                            </Link>
+                            <Link
+                                href={route("page.contact")}
+                                onClick={() => setIsMenuOpen(false)}
                                 className="flex items-center gap-2 font-bold text-foreground border-b pb-2"
                             >
                                 <Headphones className="h-4 w-4 text-primary" />{" "}
-                                Help
+                                Help &amp; Contact
                             </Link>
                             <Link
-                                href="/login"
+                                href={route("login")}
+                                onClick={() => setIsMenuOpen(false)}
                                 className="flex items-center gap-2 font-bold text-foreground"
                             >
                                 <User className="h-4 w-4 text-primary" /> Sign

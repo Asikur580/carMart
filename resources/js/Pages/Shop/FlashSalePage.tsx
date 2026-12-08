@@ -3,7 +3,7 @@ import { Link } from "@inertiajs/react";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { ShopLayout } from "@/Layouts/ShopLayout";
 import { ProductCard } from "@/components/shop/ProductCard";
-import { ChevronRight, Zap, Clock } from "lucide-react";
+import { ArrowRight, ChevronRight, Clock, Zap } from "lucide-react";
 
 interface FlashSalePageProps {
     products: {
@@ -44,117 +44,119 @@ const FlashSalePage = ({ products }: FlashSalePageProps) => {
         <ShopLayout>
             <SeoHead title="Flash Sale | CarMart" />
 
-            <div className="bg-[#121212] py-6 lg:py-10 border-b border-white/5 relative overflow-hidden">
-                {/* Decorative blobs */}
-                <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-                <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+            {/* Obsidian Studio Deal Header */}
+            <section className="bg-[#111315] text-white py-10 md:py-14 border-b border-white/10 relative overflow-hidden">
+                <div className="pointer-events-none absolute top-0 right-0 w-80 h-80 bg-primary/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
 
-                <div className="max-w-[100rem] mx-auto px-4 relative z-10">
-                    <div className="flex items-center gap-2 text-xs md:text-sm text-white/50 mb-3 font-bold">
+                <div className="max-w-[100rem] mx-auto px-4 md:px-8 relative z-10">
+                    <nav className="flex items-center gap-2 text-xs md:text-sm text-white/60 mb-4 font-semibold">
                         <Link href="/" className="hover:text-white transition-colors">
                             Home
                         </Link>
-                        <ChevronRight className="h-3 w-3 md:h-4 md:w-4" />
-                        <span className="text-white/90">
-                            Flash Sale
-                        </span>
-                    </div>
+                        <ChevronRight className="h-4 w-4" />
+                        <span className="text-white">Offers &amp; Flash Sale</span>
+                    </nav>
 
-                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-1.5 md:gap-4">
-                        <div>
-                            <div className="flex items-center gap-3 mb-2">
-                                <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center border border-primary/30">
-                                    <Zap className="h-6 w-6 text-primary fill-primary" />
-                                </div>
-                                <h1 className="text-4xl md:text-6xl font-black text-white uppercase italic tracking-tighter leading-none skew-x-[-6deg]">
-                                    FLASH SALE
-                                </h1>
-                            </div>
-                            <p className="text-white/70 font-medium text-[13px] md:text-lg max-w-xl leading-relaxed mb-3 md:mb-4">
-                                Hurry up! Don't miss out on these limited-time
-                                premium car accessory deals.
+                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                        <div className="space-y-2">
+                            <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-primary">
+                                <Zap className="h-3.5 w-3.5 fill-primary" />
+                                Limited-Time Deals
+                            </span>
+                            <h1 className="text-3xl md:text-5xl font-black uppercase italic tracking-tight">
+                                Flash Sale &amp;{" "}
+                                <span className="text-primary">Special Offers</span>
+                            </h1>
+                            <p className="text-white/70 text-sm md:text-base max-w-xl">
+                                Save on curated automotive accessories, LED lighting, dash cameras, and detailing essentials while stock lasts.
                             </p>
                         </div>
 
-                        {/* Styled Countdown Timer (As per image) */}
-                        <div className="inline-flex items-center gap-3 bg-[#1e1e1e] p-3 rounded-[2rem] border border-white/5 shadow-2xl">
-                            <Clock className="h-5 w-5 text-[#00a651]" />
+                        {/* Crimson Countdown Timer */}
+                        <div className="inline-flex items-center gap-3.5 bg-white/5 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-white/10 self-start lg:self-auto">
+                            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/70">
+                                <Clock className="h-4 w-4 text-primary" />
+                                <span className="hidden sm:inline">Ends In</span>
+                            </div>
                             <div className="flex items-center gap-2">
                                 <div className="flex flex-col items-center">
-                                    <div className="bg-[#00a651] text-white w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg shadow-lg">
+                                    <div className="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-black text-base shadow-lg shadow-primary/25">
                                         {String(timeLeft.hours).padStart(2, "0")}
                                     </div>
-                                    <span className="text-[7px] text-muted-foreground/60 font-black uppercase mt-1 tracking-widest">
-                                        Hours
-                                    </span>
-                                </div>
-                                <span className="text-white font-black text-lg mb-4 text-center">:</span>
-                                <div className="flex flex-col items-center">
-                                    <div className="bg-[#00a651] text-white w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg shadow-lg">
-                                        {String(timeLeft.minutes).padStart(2, "0")}
-                                    </div>
-                                    <span className="text-[7px] text-muted-foreground/60 font-black uppercase mt-1 tracking-widest">
-                                        Mins
+                                    <span className="text-[9px] text-white/55 font-bold uppercase mt-1 tracking-widest">
+                                        Hrs
                                     </span>
                                 </div>
                                 <span className="text-white font-black text-lg mb-4">:</span>
                                 <div className="flex flex-col items-center">
-                                    <div className="bg-white text-black w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg shadow-lg">
+                                    <div className="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-black text-base shadow-lg shadow-primary/25">
+                                        {String(timeLeft.minutes).padStart(2, "0")}
+                                    </div>
+                                    <span className="text-[9px] text-white/55 font-bold uppercase mt-1 tracking-widest">
+                                        Min
+                                    </span>
+                                </div>
+                                <span className="text-white font-black text-lg mb-4">:</span>
+                                <div className="flex flex-col items-center">
+                                    <div className="bg-white text-[#111315] w-10 h-10 rounded-xl flex items-center justify-center font-black text-base shadow-lg">
                                         {String(timeLeft.seconds).padStart(2, "0")}
                                     </div>
-                                    <span className="text-[7px] text-muted-foreground/60 font-black uppercase mt-1 tracking-widest">
-                                        Secs
+                                    <span className="text-[9px] text-white/55 font-bold uppercase mt-1 tracking-widest">
+                                        Sec
                                     </span>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <div className="py-16 bg-card">
-                <div className="max-w-[100rem] mx-auto px-4">
-                    <div className="flex items-center justify-between mb-8">
-                        <h2 className="text-xl font-black text-foreground uppercase tracking-tight flex items-center gap-2">
-                            All Flash Deals{" "}
-                            <span className="text-muted-foreground text-sm font-medium">
-                                ({products.total} products)
+            {/* Offers Product Grid */}
+            <section className="py-10 md:py-14 bg-background min-h-[50vh]">
+                <div className="max-w-[100rem] mx-auto px-4 md:px-8">
+                    <div className="flex flex-wrap items-center justify-between gap-4 mb-8 bg-card px-5 py-4 rounded-2xl border border-border">
+                        <h2 className="text-base md:text-lg font-black text-foreground uppercase tracking-tight flex items-center gap-2">
+                            Active Offers
+                            <span className="px-2.5 py-0.5 rounded-full bg-accent text-primary text-xs font-black">
+                                {products.total} Items
                             </span>
                         </h2>
+                        <Link
+                            href={route("shop.new-arrivals")}
+                            className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors"
+                        >
+                            Browse New Arrivals
+                            <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
                         {products.data.length > 0 ? (
                             products.data.map((product) => (
-                                <div
-                                    key={product.id}
-                                    className="relative group"
-                                >
+                                <div key={product.id} className="relative group">
                                     <ProductCard product={product} />
-                                    <div className="absolute top-2 left-2 z-10 pointer-events-none">
-                                        <div className="bg-primary text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg uppercase tracking-wider">
-                                            Flash Sale
-                                        </div>
+                                    <div className="absolute top-3 right-3 z-10 pointer-events-none">
+                                        <span className="bg-[#111315] text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md uppercase tracking-wider border border-white/10">
+                                            Deal
+                                        </span>
                                     </div>
                                 </div>
                             ))
                         ) : (
-                            <div className="col-span-full py-24 text-center bg-muted rounded-[2.5rem] border-2 border-dashed border-border">
+                            <div className="col-span-full py-20 text-center bg-card rounded-3xl border border-dashed border-border">
                                 <Zap className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                                <h4 className="text-xl font-bold text-muted-foreground">
-                                    No flash sales at the moment.
-                                </h4>
-                                <p className="text-muted-foreground mt-1">
-                                    Check back later for exciting car accessory
-                                    deals!
+                                <h3 className="text-xl font-bold text-foreground">
+                                    No flash sales at the moment
+                                </h3>
+                                <p className="text-sm text-muted-foreground mt-1">
+                                    Check back later for new car accessory offers.
                                 </p>
                             </div>
                         )}
                     </div>
 
-                    {/* Pagination */}
                     {products.data.length > 0 && products.links.length > 3 && (
-                        <div className="mt-12 md:mt-20 flex flex-wrap justify-center gap-2 md:gap-3">
+                        <div className="mt-12 flex flex-wrap justify-center gap-2">
                             {products.links.map((link, i) => (
                                 <Link
                                     key={i}
@@ -162,17 +164,17 @@ const FlashSalePage = ({ products }: FlashSalePageProps) => {
                                     dangerouslySetInnerHTML={{
                                         __html: link.label,
                                     }}
-                                    className={`px-3 py-1.5 md:px-6 md:py-3 min-w-[36px] md:min-w-[44px] flex items-center justify-center rounded-lg md:rounded-xl font-black text-xs md:text-sm transition-all shadow-sm ${
+                                    className={`px-3.5 py-2 min-w-[40px] flex items-center justify-center rounded-xl font-bold text-xs md:text-sm transition-all ${
                                         link.active
-                                            ? "bg-primary text-white shadow-lg shadow-orange-200"
+                                            ? "bg-primary text-white shadow-lg shadow-primary/25"
                                             : "bg-card text-muted-foreground border border-border hover:border-primary hover:text-primary"
-                                    } ${!link.url && "opacity-40 cursor-not-allowed cursor-default"}`}
+                                    } ${!link.url && "opacity-40 cursor-not-allowed"}`}
                                 />
                             ))}
                         </div>
                     )}
                 </div>
-            </div>
+            </section>
         </ShopLayout>
     );
 };

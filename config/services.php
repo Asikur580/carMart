@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'seo' => [
+        'ga4_measurement_id' => env('GA4_MEASUREMENT_ID'),
+        'gtm_id' => env('GTM_ID'),
+        'gsc_verification' => env('GSC_VERIFICATION'),
+        'bing_verification' => env('BING_VERIFICATION'),
+    ],
+
 ];

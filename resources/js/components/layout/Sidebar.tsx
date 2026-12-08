@@ -23,6 +23,8 @@ import {
     ClipboardList,
     History,
     Settings,
+    BookOpen,
+    ArrowRightLeft,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -48,6 +50,8 @@ const navigation = [
     { name: "Products", href: "/products", icon: Package },
     { name: "Attributes", href: "/attributes", icon: Layers },
     { name: "Units", href: "/units", icon: Layers },
+    { name: "Blog & Guides", href: "/admin/blogs", icon: BookOpen },
+    { name: "SEO Redirects", href: "/admin/redirects", icon: ArrowRightLeft },
 ];
 
 const rolePermissionItems = [
@@ -130,6 +134,10 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                                 if (item.name === "Categories")
                                     return hasPermission("category.view");
                                 if (item.name === "Products")
+                                    return hasPermission("product.view");
+                                if (item.name === "Blog & Guides")
+                                    return hasPermission("product.view");
+                                if (item.name === "SEO Redirects")
                                     return hasPermission("product.view");
                                 if (item.name === "Attributes")
                                     return hasPermission("product.view"); // Share permission for now

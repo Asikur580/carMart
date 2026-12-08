@@ -34,7 +34,7 @@ export function NewArrivals({ products = [] }: NewArrivalsProps) {
                     </h2>
                     <Link
                         href={route("shop.new-arrivals")}
-                        className="bg-primary hover:bg-orange-600 text-white px-4 py-1.5 rounded-md text-xs font-bold transition-colors uppercase"
+                        className="bg-primary hover:bg-primary/90 text-white px-4 py-1.5 rounded-md text-xs font-bold transition-colors uppercase"
                     >
                         View all
                     </Link>

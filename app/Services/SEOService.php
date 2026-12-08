@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Blog;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
@@ -161,6 +162,35 @@ class SEOService
             'description' => $pageData['subtitle'] ?? self::DEFAULT_DESCRIPTION,
             'canonical' => route($routeName),
             'robots' => 'index, follow',
+        ]);
+    }
+
+    public function forBlogIndex(Request $request): array
+    {
+        $hasCategoryFilter = !empty($request->query('category'));
+        $baseUrl = route('blog.index');
+
+        return $this->build([
+            'title' => 'Car Care Guides, Reviews & Blog | CarMart Bangladesh',
+            'description' => 'Read car accessory buying guides, ceramic coating tips, and product comparisons from CarMart Bangladesh.',
+            'canonical' => $this->resolveListingCanonical(null, $baseUrl, $request, $hasCategoryFilter),
+            'robots' => $hasCategoryFilter ? 'noindex, follow' : 'index, follow',
+        ]);
+    }
+
+    public function forBlog(Blog $blog): array
+    {
+        $fallbackDesc = $blog->excerpt ?: $blog->content;
+
+        return $this->build([
+            'title' => $blog->meta_title ?: "{$blog->title} | CarMart Blog",
+            'description' => $blog->meta_description ?: $fallbackDesc,
+            'canonical' => $blog->canonical_url ?: route('blog.show', $blog->slug),
+            'robots' => $blog->meta_robots ?: 'index, follow',
+            'og_title' => $blog->og_title,
+            'og_description' => $blog->og_description,
+            'og_image' => $blog->og_image ?: $blog->featured_image,
+            'og_type' => 'article',
         ]);
     }
 

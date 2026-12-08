@@ -87,6 +87,7 @@ interface Brand {
     meta_robots?: string | null;
     og_title?: string | null;
     og_description?: string | null;
+    og_image?: string | null;
 }
 
 interface BrandsProps {
@@ -134,6 +135,7 @@ const Brands = ({ initialBrands, filters }: BrandsProps) => {
         meta_robots: "index, follow",
         og_title: "",
         og_description: "",
+        og_image: "",
     });
 
     /** When true, the user has manually edited the slug – stop auto-generating. */
@@ -238,6 +240,7 @@ const Brands = ({ initialBrands, filters }: BrandsProps) => {
                 meta_robots: brand.meta_robots ?? "index, follow",
                 og_title: brand.og_title ?? "",
                 og_description: brand.og_description ?? "",
+                og_image: brand.og_image ?? "",
             });
             setPreviewUrl(brand.logo);
             // Editing an existing brand – slug is already set, treat as manual
@@ -283,6 +286,7 @@ const Brands = ({ initialBrands, filters }: BrandsProps) => {
             meta_robots: data.meta_robots,
             og_title: data.og_title,
             og_description: data.og_description,
+            og_image: data.og_image,
         };
 
         if (data.logo instanceof File) {
@@ -821,6 +825,7 @@ const Brands = ({ initialBrands, filters }: BrandsProps) => {
                                     meta_robots: data.meta_robots,
                                     og_title: data.og_title,
                                     og_description: data.og_description,
+                                    og_image: data.og_image,
                                 }}
                                 onChange={(field, val) => {
                                     if (field !== "slug") {

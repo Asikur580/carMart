@@ -4,14 +4,17 @@ namespace App\Repositories;
 
 use App\Models\Brand;
 use App\Repositories\Interfaces\BrandRepositoryInterface;
+use App\Services\ImageOptimizationService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class BrandRepository implements BrandRepositoryInterface
 {
-    public function __construct(protected Brand $model)
-    {
+    public function __construct(
+        protected Brand $model,
+        protected ImageOptimizationService $imageOptimizer
+    ) {
     }
 
     /*
@@ -123,8 +126,8 @@ class BrandRepository implements BrandRepositoryInterface
                 $this->deleteLogo($brand->logo);
             }
 
-            $path = $data['logo']->store('brands', 'public');
-            $data['logo'] = '/storage/' . $path;
+            $seoName = $data['slug'] ?? $brand?->slug ?? $data['name'] ?? 'brand';
+            $data['logo'] = $this->imageOptimizer->storeOptimized($data['logo'], 'brands', $seoName, 600);
         }
 
         return $data;

@@ -19,6 +19,7 @@ export interface SeoFormValues {
     meta_robots: string;
     og_title: string;
     og_description: string;
+    og_image?: string;
 }
 
 interface SeoFieldsSectionProps {
@@ -27,7 +28,7 @@ interface SeoFieldsSectionProps {
     errors?: Record<string, string>;
     fallbackTitle: string;
     fallbackDescription?: string;
-    pathPrefix: "/product/" | "/category/" | "/brand/";
+    pathPrefix: "/product/" | "/category/" | "/brand/" | "/blog/";
     showSlug?: boolean;
     defaultOpen?: boolean;
 }
@@ -278,6 +279,25 @@ export function SeoFieldsSection({
                                 </p>
                             )}
                         </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                        <Label htmlFor="seo-og-image">
+                            Open Graph Image URL (Optional)
+                        </Label>
+                        <Input
+                            id="seo-og-image"
+                            value={values.og_image ?? ""}
+                            onChange={(e) =>
+                                onChange("og_image", e.target.value)
+                            }
+                            placeholder="https://carmart.bd/storage/... or /storage/..."
+                        />
+                        {errors.og_image && (
+                            <p className="text-xs text-red-500">
+                                {errors.og_image}
+                            </p>
+                        )}
                     </div>
                 </div>
             )}

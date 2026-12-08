@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Blog;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
@@ -17,6 +18,7 @@ class SitemapService
         'seo.sitemap.categories',
         'seo.sitemap.brands',
         'seo.sitemap.products',
+        'seo.sitemap.posts',
     ];
 
     public static function clearCache(): void
@@ -34,6 +36,7 @@ class SitemapService
                 route('sitemap.categories'),
                 route('sitemap.brands'),
                 route('sitemap.products'),
+                route('sitemap.posts'),
             ];
 
             $items = '';
@@ -130,6 +133,29 @@ class SitemapService
                     'lastmod' => $product->updated_at?->toAtomString(),
                     'changefreq' => 'daily',
                     'priority' => '0.9',
+                ])
+                ->all();
+
+            return $this->renderUrlSet($urls);
+        });
+    }
+
+    public function postsXml(): string
+    {
+        return Cache::remember('seo.sitemap.posts', self::CACHE_TTL_SECONDS, function () {
+            $urls = Blog::query()
+                ->published()
+                ->where(function ($q) {
+                    $q->whereNull('meta_robots')
+                        ->orWhere('meta_robots', 'not like', 'noindex%');
+                })
+                ->latest('updated_at')
+                ->get(['slug', 'updated_at'])
+                ->map(fn ($post) => [
+                    'loc' => route('blog.show', $post->slug),
+                    'lastmod' => $post->updated_at?->toAtomString(),
+                    'changefreq' => 'weekly',
+                    'priority' => '0.7',
                 ])
                 ->all();
 

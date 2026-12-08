@@ -69,7 +69,7 @@ const NewArrivalsPage = ({ products }: NewArrivalsPageProps) => {
                                     }}
                                     className={`px-4 py-2 rounded-lg font-bold text-sm transition-all ${
                                         link.active
-                                            ? "bg-primary text-white shadow-lg shadow-orange-200"
+                                            ? "bg-primary text-white shadow-lg shadow-primary/25"
                                             : "bg-card text-muted-foreground border border-border hover:border-primary hover:text-primary"
                                     } ${!link.url && "opacity-50 cursor-not-allowed"}`}
                                 />

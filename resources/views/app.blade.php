@@ -12,6 +12,20 @@
 
     <title inertia>{{ $seo['title'] ?? config('app.name', 'CarMart') }}</title>
 
+    @if (config('services.seo.gsc_verification'))
+        <meta name="google-site-verification" content="{{ config('services.seo.gsc_verification') }}">
+    @endif
+    @if (config('services.seo.bing_verification'))
+        <meta name="msvalidate.01" content="{{ config('services.seo.bing_verification') }}">
+    @endif
+
+    @if (config('services.seo.gtm_id'))
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ config('services.seo.gtm_id') }}');</script>
+    @elseif (config('services.seo.ga4_measurement_id'))
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ config('services.seo.ga4_measurement_id') }}"></script>
+        <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ config('services.seo.ga4_measurement_id') }}');</script>
+    @endif
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
@@ -63,6 +77,9 @@
 </head>
 
 <body class="font-sans antialiased">
+    @if (config('services.seo.gtm_id'))
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ config('services.seo.gtm_id') }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    @endif
     @inertia
 </body>
 

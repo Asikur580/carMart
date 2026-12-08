@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { toGa4Item, trackEcommerceEvent } from "@/lib/analytics";
 
 interface ProductCardProps {
     product: any;
@@ -43,6 +44,10 @@ export function ProductCard({ product }: ProductCardProps) {
             {
                 preserveScroll: true,
                 onSuccess: () => {
+                    trackEcommerceEvent("add_to_cart", {
+                        value: Number(product.price ?? product.base_price ?? 0) || 0,
+                        items: [toGa4Item(product, 1)],
+                    });
                     toast({
                         title: "Added to Cart",
                         description: `${product.name} has been added to your cart.`,
@@ -103,7 +108,7 @@ export function ProductCard({ product }: ProductCardProps) {
         `https://placehold.co/400x400/f5f5f5/333333?text=${product.name}`;
 
     return (
-        <div className="bg-card rounded-2xl border border-border/50 overflow-hidden group hover:shadow-2xl hover:shadow-orange-100 transition-all duration-500 flex flex-col relative h-full">
+        <div className="bg-card rounded-2xl border border-border/50 overflow-hidden group hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 flex flex-col relative h-full">
             {/* Badges */}
             <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5">
                 {product.old_price > product.price && (
@@ -126,11 +131,24 @@ export function ProductCard({ product }: ProductCardProps) {
                         ? route("shop.product.show", product.slug)
                         : "#"
                 }
+                onClick={() =>
+                    trackEcommerceEvent("select_item", {
+                        items: [toGa4Item(product, 1)],
+                    })
+                }
                 className="relative aspect-[4/5] sm:aspect-square bg-[#F9F9F9] overflow-hidden block group/img"
             >
                 <img
                     src={displayImage}
-                    alt={product.name}
+                    alt={
+                        product.brand?.name
+                            ? `${product.name} - ${product.brand.name}`
+                            : product.name
+                    }
+                    width={400}
+                    height={400}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 p-0"
                 />
 
@@ -157,7 +175,7 @@ export function ProductCard({ product }: ProductCardProps) {
             <div className="p-3 md:p-4 flex flex-col flex-1">
                 <div className="flex items-center justify-between mb-1">
                     <span className="text-[9px] font-black text-primary uppercase tracking-[0.1em]">
-                        {product.category?.name || "OrenMart"}
+                        {product.category?.name || "CarMart"}
                     </span>
                 </div>
                 <Link
@@ -165,6 +183,11 @@ export function ProductCard({ product }: ProductCardProps) {
                         product.slug
                             ? route("shop.product.show", product.slug)
                             : "#"
+                    }
+                    onClick={() =>
+                        trackEcommerceEvent("select_item", {
+                            items: [toGa4Item(product, 1)],
+                        })
                     }
                 >
                     <h4 className="font-bold text-[13px] md:text-sm text-[#333] line-clamp-2 mb-2 min-h-[36px] md:min-h-[40px] group-hover:text-primary transition-colors leading-tight">
@@ -193,7 +216,7 @@ export function ProductCard({ product }: ProductCardProps) {
                     <Button
                         disabled={product.stock <= 0 || isAdding}
                         onClick={handleAddToCart}
-                        className={`w-full bg-orange-50 hover:bg-primary text-primary hover:text-white rounded-lg transition-all shadow-none h-9 text-xs font-black uppercase tracking-wider gap-2 ${isAdding ? "opacity-50" : ""}`}
+                        className={`w-full bg-accent hover:bg-primary text-primary hover:text-white rounded-lg transition-all shadow-none h-9 text-xs font-black uppercase tracking-wider gap-2 ${isAdding ? "opacity-50" : ""}`}
                     >
                         {isAdding ? (
                             "Adding..."

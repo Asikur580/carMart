@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\Category;
 use App\Repositories\Interfaces\CategoryRepositoryInterface;
+use App\Services\ImageOptimizationService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
@@ -12,8 +13,10 @@ use Illuminate\Support\Str;
 
 class CategoryRepository implements CategoryRepositoryInterface
 {
-    public function __construct(protected Category $model)
-    {
+    public function __construct(
+        protected Category $model,
+        protected ImageOptimizationService $imageOptimizer
+    ) {
     }
 
     /*
@@ -144,8 +147,8 @@ class CategoryRepository implements CategoryRepositoryInterface
                 $this->deleteImage($category->image);
             }
 
-            $path = $data['image']->store('categories', 'public');
-            $data['image'] = '/storage/' . $path;
+            $seoName = $data['slug'] ?? $category?->slug ?? $data['name'] ?? 'category';
+            $data['image'] = $this->imageOptimizer->storeOptimized($data['image'], 'categories', $seoName, 800);
         }
 
         return $data;

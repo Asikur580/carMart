@@ -17,6 +17,7 @@ import {
     ShoppingBag,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { trackEcommerceEvent } from "@/lib/analytics";
 
 interface Address {
     id: number;
@@ -61,11 +62,23 @@ export default function Checkout({
     );
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    // Initial default address setup
+    // Initial default address setup & GA4 begin_checkout
     React.useEffect(() => {
         const defaultAddress = addresses.find((a) => a.is_default);
         if (defaultAddress) {
             handleSelectAddress(defaultAddress);
+        }
+
+        if (items.length > 0) {
+            trackEcommerceEvent("begin_checkout", {
+                value: Number(cart?.total ?? 0) || 0,
+                items: items.map((item: any) => ({
+                    item_id: item.product_id,
+                    item_name: item.name,
+                    price: Number(item.price ?? 0) || 0,
+                    quantity: Number(item.quantity ?? 1) || 1,
+                })),
+            });
         }
     }, []);
 
@@ -169,7 +182,7 @@ export default function Checkout({
                             {/* Shipping Information */}
                             <div className="bg-card rounded-[2.5rem] p-8 md:p-10 shadow-sm border border-border">
                                 <div className="flex items-center gap-3 mb-8">
-                                    <div className="w-10 h-10 rounded-2xl bg-orange-50 flex items-center justify-center shadow-inner">
+                                    <div className="w-10 h-10 rounded-2xl bg-accent flex items-center justify-center shadow-inner">
                                         <Truck className="h-5 w-5 text-primary" />
                                     </div>
                                     <h2 className="text-xl font-black italic uppercase tracking-tight">
@@ -195,7 +208,7 @@ export default function Checkout({
                                                     className={`p-5 rounded-3xl border-2 text-left transition-all relative overflow-hidden group ${
                                                         selectedAddressId ===
                                                         address.id
-                                                            ? "border-primary bg-orange-50/30"
+                                                            ? "border-primary bg-accent/50"
                                                             : "border-border hover:border-border"
                                                     }`}
                                                 >
@@ -233,7 +246,7 @@ export default function Checkout({
                                                 }
                                                 className={`p-5 rounded-3xl border-2 border-dashed flex flex-col items-center justify-center gap-2 transition-all group ${
                                                     selectedAddressId === "new"
-                                                        ? "border-primary bg-orange-50/30 text-primary"
+                                                        ? "border-primary bg-accent/50 text-primary"
                                                         : "border-border text-muted-foreground hover:border-primary hover:text-primary"
                                                 }`}
                                             >
@@ -360,7 +373,7 @@ export default function Checkout({
                             {/* Payment Method */}
                             <div className="bg-card rounded-[2.5rem] p-8 md:p-10 shadow-sm border border-border">
                                 <div className="flex items-center gap-3 mb-8">
-                                    <div className="w-10 h-10 rounded-2xl bg-orange-50 flex items-center justify-center shadow-inner">
+                                    <div className="w-10 h-10 rounded-2xl bg-accent flex items-center justify-center shadow-inner">
                                         <CreditCard className="h-5 w-5 text-primary" />
                                     </div>
                                     <h2 className="text-xl font-black italic uppercase tracking-tight">
@@ -379,7 +392,7 @@ export default function Checkout({
                                         }
                                         className={`p-6 rounded-3xl border-2 transition-all text-left flex items-start gap-4 ${
                                             formData.payment_method === "cod"
-                                                ? "border-primary bg-orange-50/30"
+                                                ? "border-primary bg-accent/50"
                                                 : "border-border hover:border-border"
                                         }`}
                                     >
@@ -417,7 +430,7 @@ export default function Checkout({
                                         }
                                         className={`p-6 rounded-3xl border-2 transition-all text-left flex items-start gap-4 ${
                                             formData.payment_method === "online"
-                                                ? "border-primary bg-orange-50/30"
+                                                ? "border-primary bg-accent/50"
                                                 : "border-border hover:border-border"
                                         }`}
                                     >
@@ -533,7 +546,7 @@ export default function Checkout({
                                 <Button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="w-full bg-primary hover:bg-black text-white py-8 rounded-[1.5rem] text-lg font-black tracking-tight transition-all shadow-xl shadow-orange-100 group overflow-hidden relative"
+                                    className="w-full bg-primary hover:bg-[#111315] text-white py-8 rounded-[1.5rem] text-lg font-black tracking-tight transition-all shadow-xl shadow-primary/20 group overflow-hidden relative"
                                 >
                                     {isSubmitting ? (
                                         <div className="flex items-center gap-2">

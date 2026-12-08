@@ -141,7 +141,22 @@ class CheckoutController extends Controller
             $admins = User::role(['super-admin', 'admin'])->get();
             Notification::send($admins, new OrderCreatedNotification($order));
 
-            return redirect()->route('shop.index')->with('success', 'Order placed successfully! Order #' . $order->order_number);
+            $purchasePayload = [
+                'transaction_id' => $order->order_number ?? (string) $order->id,
+                'value' => (float) $total,
+                'currency' => 'BDT',
+                'items' => array_map(fn ($item) => [
+                    'item_id' => $item['product_id'],
+                    'item_name' => $item['name'] ?? 'Product',
+                    'price' => (float) $item['price'],
+                    'quantity' => (int) $item['quantity'],
+                ], $cartItems),
+            ];
+
+            return redirect()
+                ->route('shop.index')
+                ->with('success', 'Order placed successfully! Order #' . $order->order_number)
+                ->with('ga4_purchase', $purchasePayload);
 
         } catch (\Exception $e) {
             DB::rollBack();

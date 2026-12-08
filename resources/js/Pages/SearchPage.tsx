@@ -224,7 +224,7 @@ const SearchPage = ({
                     </div>
                     <Button
                         onClick={applyFilters}
-                        className="w-full bg-primary text-white py-2.5 rounded-lg text-sm font-black hover:bg-orange-600 transition-all shadow-lg shadow-orange-100"
+                        className="w-full bg-primary text-white py-2.5 rounded-lg text-sm font-black hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
                     >
                         Filter Results
                     </Button>
@@ -448,7 +448,7 @@ const SearchPage = ({
                                                 }}
                                                 className={`px-3 md:px-4 py-2 rounded-lg font-bold text-[13px] md:text-sm transition-all ${
                                                     link.active
-                                                        ? "bg-primary text-white shadow-lg shadow-orange-200"
+                                                        ? "bg-primary text-white shadow-lg shadow-primary/25"
                                                         : "bg-card text-muted-foreground border border-border hover:border-primary hover:text-primary"
                                                 } ${!link.url && "opacity-50 cursor-not-allowed"}`}
                                             />

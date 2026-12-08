@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Blog;
 use App\Models\Product;
 use Illuminate\Support\Str;
 
@@ -115,8 +116,58 @@ class SchemaService
 
         $schema['offers'] = $this->buildProductOffers($product, $productUrl);
 
+        $approvedReviews = $product->relationLoaded('approvedReviews')
+            ? $product->approvedReviews
+            : $product->approvedReviews()->get(['rating']);
+
+        if ($approvedReviews->count() > 0) {
+            $schema['aggregateRating'] = [
+                '@type' => 'AggregateRating',
+                'ratingValue' => number_format((float) $approvedReviews->avg('rating'), 1, '.', ''),
+                'reviewCount' => $approvedReviews->count(),
+            ];
+        }
+
         if (is_array($product->schema_data) && !empty($product->schema_data)) {
             $schema = array_merge($schema, $product->schema_data);
+        }
+
+        return $schema;
+    }
+
+    public function articleSchema(Blog $blog): array
+    {
+        $url = $blog->canonical_url ?: route('blog.show', $blog->slug);
+        $description = trim((string) preg_replace(
+            '/\s+/',
+            ' ',
+            html_entity_decode(strip_tags((string) ($blog->excerpt ?: $blog->content)), ENT_QUOTES | ENT_HTML5, 'UTF-8')
+        ));
+
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Article',
+            'headline' => $blog->title,
+            'description' => Str::limit($description, 300, ''),
+            'mainEntityOfPage' => [
+                '@type' => 'WebPage',
+                '@id' => $url,
+            ],
+            'datePublished' => ($blog->published_at ?? $blog->created_at)?->toAtomString(),
+            'dateModified' => $blog->updated_at?->toAtomString(),
+            'author' => [
+                '@type' => 'Person',
+                'name' => $blog->author?->name ?? 'CarMart Editorial Team',
+            ],
+            'publisher' => [
+                '@type' => 'Organization',
+                'name' => 'CarMart',
+                'url' => route('shop.index'),
+            ],
+        ];
+
+        if (!empty($blog->featured_image)) {
+            $schema['image'] = [$this->toAbsoluteUrl($blog->featured_image)];
         }
 
         return $schema;

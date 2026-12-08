@@ -55,6 +55,7 @@ export default function CreateProduct({
         meta_robots: "index, follow",
         og_title: "",
         og_description: "",
+        og_image: "",
         images: [] as any[],
         variants: [] as any[],
     });
@@ -421,6 +422,7 @@ export default function CreateProduct({
                             meta_robots: data.meta_robots,
                             og_title: data.og_title,
                             og_description: data.og_description,
+                            og_image: data.og_image,
                         }}
                         onChange={(field, val) => setData(field, val)}
                         errors={errors}

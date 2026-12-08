@@ -33,7 +33,7 @@ export default function Cart({ cart }: CartProps) {
                     </p>
                     <Button
                         onClick={() => router.visit(route("login"))}
-                        className="mt-4 bg-primary hover:bg-black text-white px-10 py-7 rounded-2xl font-black uppercase italic tracking-tighter shadow-xl shadow-orange-100"
+                        className="mt-4 bg-primary hover:bg-[#111315] text-white px-10 py-7 rounded-2xl font-black uppercase italic tracking-tighter shadow-xl shadow-primary/20"
                     >
                         Sign In Now
                     </Button>
@@ -94,7 +94,7 @@ export default function Cart({ cart }: CartProps) {
 
                     {items.length === 0 ? (
                         <div className="bg-white rounded-[3rem] p-12 text-center shadow-xl border border-white/20">
-                            <div className="w-24 h-24 bg-orange-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <div className="w-24 h-24 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
                                 <ShoppingBag className="h-12 w-12 text-primary" />
                             </div>
                             <h2 className="text-2xl font-black uppercase italic tracking-tight text-foreground mb-2">
@@ -106,7 +106,7 @@ export default function Cart({ cart }: CartProps) {
                             </p>
                             <Button
                                 asChild
-                                className="bg-primary hover:bg-black text-white px-10 py-7 rounded-2xl font-black italic uppercase tracking-tighter shadow-lg shadow-orange-100"
+                                className="bg-primary hover:bg-[#111315] text-white px-10 py-7 rounded-2xl font-black italic uppercase tracking-tighter shadow-lg shadow-primary/20"
                             >
                                 <Link href="/">Start Shopping</Link>
                             </Button>

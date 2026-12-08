@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { usePage } from '@inertiajs/react';
 import { useToast } from '@/hooks/use-toast';
+import { trackEcommerceEvent } from '@/lib/analytics';
 
 export function FlashHandler() {
     const { props } = usePage();
@@ -28,6 +29,10 @@ export function FlashHandler() {
                 title: "Information",
                 description: flash.message,
             });
+        }
+
+        if (flash?.ga4_purchase) {
+            trackEcommerceEvent('purchase', flash.ga4_purchase);
         }
     }, [flash]);
 

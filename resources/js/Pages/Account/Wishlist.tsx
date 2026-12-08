@@ -62,7 +62,7 @@ export default function Wishlist({
                                 Save items you love to build your dream fleet.
                             </p>
                             <Link href="/">
-                                <Button className="bg-primary hover:bg-orange-600 text-white h-14 px-8 rounded-2xl font-black gap-2 transition-all active:scale-95 shadow-xl shadow-orange-500/20">
+                                <Button className="bg-primary hover:bg-primary/90 text-white h-14 px-8 rounded-2xl font-black gap-2 transition-all active:scale-95 shadow-xl shadow-primary/20">
                                     Explore Products{" "}
                                     <ArrowRight className="h-5 w-5" />
                                 </Button>

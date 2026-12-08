@@ -89,6 +89,7 @@ export default function EditProduct({
         meta_robots: product.meta_robots || "index, follow",
         og_title: product.og_title || "",
         og_description: product.og_description || "",
+        og_image: product.og_image || "",
         images: initialImages as any[],
         delete_images: [] as number[],
         variants: initialVariants as any[],
@@ -480,6 +481,7 @@ export default function EditProduct({
                             meta_robots: data.meta_robots,
                             og_title: data.og_title,
                             og_description: data.og_description,
+                            og_image: data.og_image,
                         }}
                         onChange={(field, val) => setData(field, val)}
                         errors={errors}
