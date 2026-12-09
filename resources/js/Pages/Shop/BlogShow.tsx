@@ -31,7 +31,7 @@ const BlogShow = ({
             <SeoHead title={`${blog.title} | CarMart Blog`} />
 
             <article className="bg-background py-8 md:py-12">
-                <div className="max-w-5xl mx-auto px-4 space-y-5">
+                <div className="max-w-[100rem] mx-auto px-4 space-y-5">
                     <nav className="flex items-center gap-1.5 text-xs md:text-sm text-muted-foreground overflow-x-auto whitespace-nowrap">
                         <Link href="/" className="hover:text-primary transition-colors">
                             Home
@@ -74,7 +74,7 @@ const BlogShow = ({
                         </div>
 
                         {blog.featured_image && (
-                            <div className="aspect-[16/9] rounded-xl overflow-hidden mb-8 border border-border bg-background">
+                            <div className="aspect-[16/9] md:aspect-[21/9] max-h-[540px] w-full rounded-xl overflow-hidden mb-8 border border-border bg-background">
                                 <img
                                     src={blog.featured_image}
                                     alt={blog.title}
@@ -116,7 +116,7 @@ const BlogShow = ({
 
             {relatedPosts.length > 0 && (
                 <section className="bg-background py-10 border-t border-border">
-                    <div className="max-w-5xl mx-auto px-4">
+                    <div className="max-w-[100rem] mx-auto px-4">
                         <h2 className="text-xl font-extrabold tracking-tight text-foreground mb-6">
                             Related Guides
                         </h2>

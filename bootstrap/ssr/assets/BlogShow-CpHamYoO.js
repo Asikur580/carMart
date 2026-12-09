@@ -30,7 +30,7 @@ const BlogShow = ({
 }) => {
   return /* @__PURE__ */ jsxs(ShopLayout, { children: [
     /* @__PURE__ */ jsx(SeoHead, { title: `${blog.title} | CarMart Blog` }),
-    /* @__PURE__ */ jsx("article", { className: "bg-background py-8 md:py-12", children: /* @__PURE__ */ jsxs("div", { className: "max-w-5xl mx-auto px-4 space-y-5", children: [
+    /* @__PURE__ */ jsx("article", { className: "bg-background py-8 md:py-12", children: /* @__PURE__ */ jsxs("div", { className: "max-w-[100rem] mx-auto px-4 space-y-5", children: [
       /* @__PURE__ */ jsxs("nav", { className: "flex items-center gap-1.5 text-xs md:text-sm text-muted-foreground overflow-x-auto whitespace-nowrap", children: [
         /* @__PURE__ */ jsx(Link, { href: "/", className: "hover:text-primary transition-colors", children: "Home" }),
         /* @__PURE__ */ jsx(ChevronRight, { className: "h-3.5 w-3.5 shrink-0" }),
@@ -60,7 +60,7 @@ const BlogShow = ({
             ).toLocaleDateString()
           ] })
         ] }),
-        blog.featured_image && /* @__PURE__ */ jsx("div", { className: "aspect-[16/9] rounded-xl overflow-hidden mb-8 border border-border bg-background", children: /* @__PURE__ */ jsx(
+        blog.featured_image && /* @__PURE__ */ jsx("div", { className: "aspect-[16/9] md:aspect-[21/9] max-h-[540px] w-full rounded-xl overflow-hidden mb-8 border border-border bg-background", children: /* @__PURE__ */ jsx(
           "img",
           {
             src: blog.featured_image,
@@ -87,7 +87,7 @@ const BlogShow = ({
       /* @__PURE__ */ jsx("h2", { className: "text-xl md:text-2xl font-extrabold tracking-tight text-foreground mb-6", children: "Recommended Products" }),
       /* @__PURE__ */ jsx("div", { className: "grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5", children: featuredProducts.map((product) => /* @__PURE__ */ jsx(ProductCard, { product }, product.id)) })
     ] }) }),
-    relatedPosts.length > 0 && /* @__PURE__ */ jsx("section", { className: "bg-background py-10 border-t border-border", children: /* @__PURE__ */ jsxs("div", { className: "max-w-5xl mx-auto px-4", children: [
+    relatedPosts.length > 0 && /* @__PURE__ */ jsx("section", { className: "bg-background py-10 border-t border-border", children: /* @__PURE__ */ jsxs("div", { className: "max-w-[100rem] mx-auto px-4", children: [
       /* @__PURE__ */ jsx("h2", { className: "text-xl font-extrabold tracking-tight text-foreground mb-6", children: "Related Guides" }),
       /* @__PURE__ */ jsx("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-5", children: relatedPosts.map((post) => /* @__PURE__ */ jsxs(
         Link,
